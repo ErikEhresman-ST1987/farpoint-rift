@@ -1,5 +1,5 @@
 # Farpoint Rift — World Bible
-Version 1.3 | 2026-11-30
+Version 1.4 | 2026-11-30
 Consolidates November 8 v0.1 and November 9 addendum with revised Goal Box. Accepted direction below; proposals and open questions explicitly marked. Not implementation authorization.
 
 ## Premise and geography
@@ -27,6 +27,9 @@ Jurisdiction extends only to actual spheres of influence; claimed and controlled
 ## Player and family
 Ordinary station maintenance/labor worker experienced in repairs, supplies and necessary unglamorous work; not chosen hero. Living uncle passes on modest functional spacecraft when retiring or otherwise unable to fly. Uncle remains recurring adviser/contact with independent life; knowledge may be limited/outdated; player may help financially/personally. Player is niece or nephew; gender/presentation may be chosen. The inherited ship is a basic dependable utility vessel, initially operated by the captain alone with comfortable starting funds. Up to three permanent crew may be recruited initially; temporary specialists and passengers are separate. Names, retirement reason, opening scene, exact credits/cargo/location and ship identity open.
 Independent captain can freely combine delivery, commerce, engineering, rescue, investigation, mining/refining, survey and logistics. Starter ship remains credible long-term; new ships and upgrades expand capabilities. Possible home base, storage, remote operations and production remain proposals. Money supports independence and helping people, not ultimate victory.
+
+## Commerce and technical institutions
+Settlements have distinct economic roles and trade needs; shortages, local development and technical failures can change markets and create work. Independent commercial, scientific and engineering facilities may collaborate with captains through relationships, partnerships and commissioned work. Research can reveal new applications; engineering can modify existing equipment and construct prototypes, with field testing and eventual wider adoption where appropriate. Facilities remain independently operated and can innovate without the player. Specific institutions, technologies and economic values remain open.
 
 ## Exploration and independent development
 Known and unknown locations can contain overlooked discoveries. Finding a site does not confer exclusive ownership or prevent others from finding it. Inhabitants pursue their own opportunities over fictional time; for example, an uninvestigated mineral deposit may become a small mining base before the captain returns. Such changes can create new contacts, jobs and stories. Scientific, commercial, historical, humanitarian, personal, astronomical and technological discoveries are all appropriate. Exact sites, ownership rules, development timelines and outcomes are not established canon.
