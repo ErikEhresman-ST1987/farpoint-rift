@@ -1,5 +1,5 @@
 # Farpoint Rift — World Bible
-Version 1.1 | 2026-11-30
+Version 1.2 | 2026-11-30
 Consolidates November 8 v0.1 and November 9 addendum with revised Goal Box. Accepted direction below; proposals and open questions explicitly marked. Not implementation authorization.
 
 ## Premise and geography
@@ -27,6 +27,9 @@ Jurisdiction extends only to actual spheres of influence; claimed and controlled
 ## Player and family
 Ordinary station maintenance/labor worker experienced in repairs, supplies and necessary unglamorous work; not chosen hero. Living uncle passes on modest functional spacecraft when retiring or otherwise unable to fly. Uncle remains recurring adviser/contact with independent life; knowledge may be limited/outdated; player may help financially/personally. Player is niece or nephew; gender/presentation may be chosen. The inherited ship is a basic dependable utility vessel, initially operated by the captain alone with comfortable starting funds. Up to three permanent crew may be recruited initially; temporary specialists and passengers are separate. Names, retirement reason, opening scene, exact credits/cargo/location and ship identity open.
 Independent captain can freely combine delivery, commerce, engineering, rescue, investigation, mining/refining, survey and logistics. Starter ship remains credible long-term; new ships and upgrades expand capabilities. Possible home base, storage, remote operations and production remain proposals. Money supports independence and helping people, not ultimate victory.
+
+## Exploration and independent development
+Known and unknown locations can contain overlooked discoveries. Finding a site does not confer exclusive ownership or prevent others from finding it. Inhabitants pursue their own opportunities over fictional time; for example, an uninvestigated mineral deposit may become a small mining base before the captain returns. Such changes can create new contacts, jobs and stories. Scientific, commercial, historical, humanitarian, personal, astronomical and technological discoveries are all appropriate. Exact sites, ownership rules, development timelines and outcomes are not established canon.
 
 ## Danger, stories and continuity
 Crime, deceptive distress calls, false contracts, exploitation, technical failures, environmental hazards, shortages, conflicting interests, family problems, missing persons, strange signals, wrecks and lost expeditions. Most people are not villains. Pirates may disable engines to steal cargo. Player uses defensive systems and nonlethal stunners, not lethal weapons or tactical combat progression. Real losses and imperfect outcomes persist. Recurring people remember specific actions; gratitude not guaranteed or reduced to universal favor points. Crew may leave, be dismissed or pursue new careers while remaining part of the world. Settlements and businesses can evolve independently or through player actions.
