@@ -1,5 +1,5 @@
 # Farpoint Rift — Project Foundation
-v1.4 | 2026-11-30
+v1.5 | 2026-11-30
 GOAL-BOX.md governs creative direction. This document is research and planning, not implementation authorization.
 
 ## Architecture
@@ -10,6 +10,9 @@ Approved experience constraints: captain starts alone; initial maximum three per
 
 ## Interface contract — approved experience, implementation open
 Bridge-centered diegetic/hybrid interface: interactive environmental objects expose functional panels, conversations or location transitions. Stable semantic actions should be independent of ship appearance and visual coordinates; this is a proposed implementation boundary, not a selected renderer. Main viewscreen handles travel, encounters and communications; local and Rift navigation, cargo/active missions/credits, engineering layout/modules/damage, personnel and docked broadcast contracts/services are accessible from bridge controls. Remote routine port services coexist with purposeful physical visits. Preserve consistent functions across ships, obvious touch affordances, usable menus and return to bridge. Avoid hidden-pixel hunting and unnecessary navigation. Verify representative controls, panel open/close, touch on iPhone/iPad, context-appropriate services, viewscreen transitions and persistence of gameplay state. Existing Workshop hotspot contracts may be evaluated for selected scenes; no new workflow or Workshop modification approved. Exact layout, renderer and accessibility implementation remain open.
+
+## Ship and property contracts
+Approved hybrid dedicated-system/flexible-module architecture, hull compatibility, installation requirements, secondhand markets, reusable equipment, multiple owned ships with one active, physical docking/storage/retrieval, finite global caps and fictional-time fees. Initial balancing targets four owned ships and twelve uninstalled modules, excluding installed equipment; exact values adjustable. Proposed implementation: stable vessel and equipment identities, authoritative ownership/location/installation records, validated capacity and compatibility checks, atomic purchase/sale/transfer/switch actions, and no inactive ship autonomous income. Verify cap enforcement across locations, switching only at appropriate locations, preservation of configurations and condition, equipment transfer without duplication, fee accounting and save/reopen. Exact schemas, slot counts, costs and compatibility rules open.
 
 ## Exploration and world development
 Approved experience: partial discoveries, capability-dependent investigation, return visits, persistent consequences and independent discoveries/development by inhabitants. Proposed technical approach: stable location/discovery identities, separate player knowledge from actual world state, validated capability checks and bounded fictional-time world transitions. Do not require a full NPC or construction simulation. Candidate discovery journal and staged development are not approved implementations. Verify a partial discovery, save/reopen, later investigation with suitable capabilities, and an independently developed site that offers changed interactions. Avoid routine urgency; exact triggers, eligibility, story protection and reward rules remain open.
