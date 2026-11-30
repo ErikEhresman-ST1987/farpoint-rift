@@ -1,26 +1,12 @@
 # Farpoint Rift
 
-Personal offline-first, noncombat space-frontier adventure. Technical Foundation approved; implementation is incremental.
+Personal, nonlethal, decision-driven space-frontier adventure. Explore, help others, build relationships and operate an independent starship in an evolving handcrafted universe.
 
-## Increment 1 — scene integration (in progress)
+## Current documentation
+- [Game Design](docs/GAME_DESIGN.md) — authoritative current creative direction, including initial universe, encounters, boarding, crew, upgrades and lightweight economy.
+- [Technical Direction](docs/TECHNICAL_DIRECTION.md) — architecture, research, prior prototype status and verification boundaries.
 
-Plain JavaScript + Vite + PixiJS v8. The included scene is a **synthetic fixture following the Workshop game-placement v1 contract**, with deliberately simple placeholder SVG artwork. It is **not** an actual export from the Scene Editor and **not** the final cockpit.
+Read both before proposing development. Approved creative direction does not authorize implementation. Earlier brainstorming is historical, not competing requirements. Preserve compatible original worldbuilding; recover missing canon before defining new lore.
 
-Local commands:
-
-```sh
-npm install
-npm run dev
-npm test
-npm run build
-```
-
-The adapter accepts `game-graphics-placement` version 1: background, ordered sprites, absolute sprite touch rectangles, and background hotspots. Game asset references are resolved separately. The editor's editable project JSON is not runtime placement data.
-
-## Next verification gate
-
-1. Replace the fixture with an **actual exported** `game-placement.json` and its image files; verify appearance and touch on iPhone/iPad.
-2. Verify the Vite build and GitHub Pages deployment; offline installation is not yet implemented.
-3. Add cockpit viewscreen behavior and persistence in later increments.
-
-No Ink, IndexedDB, PWA service worker, or save data is implemented yet. This initial scene is a technical demonstration, not gameplay.
+## Repository status
+Design consolidation complete; revised implementation plan not yet approved. Existing JS/Vite/PixiJS scene prototype, assets and tests remain intact for evaluation. It is not the new playable game. See Technical Direction for prior verification status and commands.
