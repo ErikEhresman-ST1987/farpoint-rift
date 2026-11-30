@@ -1,9 +1,12 @@
 # Farpoint Rift — Project Foundation
-v1.1 | 2026-11-29
+v1.2 | 2026-11-30
 GOAL-BOX.md governs creative direction. This document is research and planning, not implementation authorization.
 
 ## Architecture
 Four independently expandable foundations: gameplay engine (authoritative actions/state), graphics library (presentation), universe library (persistent entities, encounters and contracts), story library (authored narrative). Ordinary content additions should not require engine changes. Stable IDs, versioned schemas, reference/dependency validation, migrations, compatible saves, idempotent rewards/effects, safe missing-content behavior and bounded event chains. No arbitrary executable story content. Exact directories and schemas open.
+
+## Crew and fictional time contracts
+Approved experience constraints: captain starts alone; initial maximum three permanent crew besides captain; temporary specialists and passengers separate. Basic ship operation must not require specialists. Persistent NPC identity survives recruitment, departure and temporary assignments. Exact slot specialization, accommodations and payroll rules remain open. One authoritative fictional clock advances only through qualifying gameplay actions, not wall-clock time, animations, menus or absence. Proposed implementation: store clock and mission deadlines in durable state, evaluate deadline consequences and payroll through controlled state transitions, prevent duplicate effects on reload/retry, expose known deadlines before acceptance. Verify boundary cases, save/reopen, no offline advancement, crew capacity and temporary personnel separation. Exact units, durations, ordering and schema are not selected.
 
 ## Story integration
 Ink/inkjs remains the previously approved narrative runtime; structured registry integration is the preferred research direction. Little Field Farm README, PROJECT-CONTINUITY.md and scene-rebuild/story-ink-registry.js were previously inspected: active Ink runtime, two three-chapter stories, objective registry, iPad playthrough/reload and preservation of farm progress. Older catalog-only runtime superseded. Offline story play and full backup/restore not specifically verified. Inspect active compiler, registry, host integration, tests and Story Engine Test Lab before implementation. Ink handles branching narrative; registry conditions/objectives; engine validated gameplay and world effects. Human/AI brainstorm, approve narrative and objectives, author package, validate references/actions/branches, test and distribute. No dedicated editor or hot loading assumed. Compare alternatives only where necessary. Test delivery, branching rescue, recurring NPC occupation/location change and new content in existing saves.
