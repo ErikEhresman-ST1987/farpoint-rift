@@ -1,5 +1,5 @@
 # Farpoint Rift — World Bible
-Version 1.5 | 2026-11-30
+Version 1.6 | 2026-11-30
 Consolidates November 8 v0.1 and November 9 addendum with revised Goal Box. Accepted direction below; proposals and open questions explicitly marked. Not implementation authorization.
 
 ## Premise and geography
@@ -36,6 +36,7 @@ Known and unknown locations can contain overlooked discoveries. Finding a site d
 
 ## Danger, stories and continuity
 Crime, deceptive distress calls, false contracts, exploitation, technical failures, environmental hazards, shortages, conflicting interests, family problems, missing persons, strange signals, wrecks and lost expeditions. Most people are not villains. Pirates may disable engines to steal cargo or information; stolen information is no longer available to the captain unless recovered or reacquired. Player uses defensive systems and nonlethal stunners, not lethal weapons or tactical combat progression. Real losses and imperfect outcomes persist. Crew may suffer temporary or lasting injuries without routine gameplay mortality. Space is dangerous; good judgment, preparation and friendships are the captain's safety net, not purchasable insurance. Assistance depends on circumstances and relationships. Risk advice is conversational and characterful, not precise numerical forecasts. Recurring people remember specific actions; trust, friendship and disagreement emerge through experiences and are expressed in behavior and conversation, not visible affection scores. Captain and NPCs can develop expertise through work, training and mentorship; species does not prescribe skills. Gratitude is not guaranteed. Crew may leave, be dismissed or pursue new careers while remaining part of the world. Settlements and businesses can evolve independently or through player actions.
+Crew can challenge decisions, refuse exceptionally, leave or return; injuries may lead to changed careers, station-side contacts, renewed space travel or gradual separation. Compassionate assistance is part of frontier life: a captain who loses everything and cannot obtain a replacement ship is rescued to the nearest accessible outpost and given a worn but workable old vessel by someone willing to help. This is a guaranteed last-resort gameplay path, not insurance or a named canonical benefactor.
 Illustrative seeds, not canon: drifting freighter requiring repair/tow/supplies; pirate demand; incompatible refinery equipment and engineers blaming each other; missing shipment due to theft/error/misunderstanding; passing captain offering rumor or ordinary conversation. Handcrafted stories, reusable and continuing encounters, and new regions extend existing saves.
 
 ## Presentation continuity
