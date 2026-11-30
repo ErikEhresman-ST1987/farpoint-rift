@@ -1,5 +1,5 @@
 # Farpoint Rift — Project Foundation
-v1.9 | 2026-11-30
+v1.10 | 2026-11-30
 GOAL-BOX.md governs creative direction. This document is research and planning, not implementation authorization.
 
 ## Architecture
@@ -31,6 +31,10 @@ Optional NPC-managed partnerships and relationship-gated custom commissions, ind
 
 ## Exploration and world development
 Approved experience: partial discoveries, capability-dependent investigation, return visits, persistent consequences and independent discoveries/development by inhabitants. Proposed technical approach: stable location/discovery identities, separate player knowledge from actual world state, validated capability checks and bounded fictional-time world transitions. Do not require a full NPC or construction simulation. Candidate discovery journal and staged development are not approved implementations. Verify a partial discovery, save/reopen, later investigation with suitable capabilities, and an independently developed site that offers changed interactions. Avoid routine urgency; exact triggers, eligibility, story protection and reward rules remain open.
+
+## Living universe feasibility gate
+Approved conditional direction: controlled dynamic, moderate ordinary development with occasional justified major changes. Maintain persistent entity state, not individual daily schedules, journeys, transactions or physical simulations. Evaluate curated reusable eligible events at controlled fictional-time intervals with bounded significant changes, no offline advancement, durable history, story compatibility protection and communications derived from recorded events. Exact scheduling, eligibility, conflict resolution, state schemas and event limits remain open.
+Approved future feasibility fixture: two systems, four locations, ten persistent NPCs, three independent captains, four businesses and eight development event types. Counts are test scope, not release scope. Accelerate fictional time over hundreds of days; assess plausible changes, identity and relationship continuity, conflicting events, active story protection, save/reopen and save size, extensibility without core engine changes, and iPad/iPhone performance. Apply 90% Success Rule; retain simpler proven foundation if advanced development is impractical. No prototype, benchmark or implementation increment authorized by this design approval.
 
 ## Story integration
 Ink/inkjs remains the previously approved narrative runtime; structured registry integration is the preferred research direction. Little Field Farm README, PROJECT-CONTINUITY.md and scene-rebuild/story-ink-registry.js were previously inspected: active Ink runtime, two three-chapter stories, objective registry, iPad playthrough/reload and preservation of farm progress. Older catalog-only runtime superseded. Offline story play and full backup/restore not specifically verified. Inspect active compiler, registry, host integration, tests and Story Engine Test Lab before implementation. Ink handles branching narrative; registry conditions/objectives; engine validated gameplay and world effects. Human/AI brainstorm, approve narrative and objectives, author package, validate references/actions/branches, test and distribute. No dedicated editor or hot loading assumed. Compare alternatives only where necessary. Test delivery, branching rescue, recurring NPC occupation/location change and new content in existing saves.
