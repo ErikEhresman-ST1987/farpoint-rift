@@ -23,6 +23,6 @@ export async function verify(report){
  await check('Initialization cannot overwrite',async()=> (await initializeCampaign(db,seed,domain)).revision===2);
  await check('Valid campaign cannot be recovered over',()=>rejects(recoverCampaign(db,domain)));
  await check('Recovery restores previous valid checkpoint',async()=>{const p=await readCampaign(db,'previous');await new Promise((resolve,reject)=>{const t=db.transaction('campaign','readwrite');t.oncomplete=resolve;t.onabort=()=>reject(t.error);t.objectStore('campaign').put({bad:true},'current');});await recoverCampaign(db,domain);return eq(p,await readCampaign(db));});
- }finally{db?.close();await new Promise((resolve,reject)=>{const r=indexedDB.deleteDatabase(name);r.onsuccess=resolve;r.onerror=()=>reject(r.error);r.onblocked=()=>reject(Error('Test cleanup blocked'));});}
+ }finally{db?.close();await new Promise((resolve,reject)=>{const r=indexedDB.deleteDatabase(name);r.onsuccess=resolve;r.onerror=()=>reject(r.error);const timeout=setTimeout(()=>reject(Error('Test cleanup did not complete within 15 seconds')),15000);r.onsuccess=()=>{clearTimeout(timeout);resolve();};r.onerror=()=>{clearTimeout(timeout);reject(r.error);};r.onblocked=()=>report(results.join('\n')+'\nWaiting for temporary database connections to close…');});}
  report(results.join('\n')+'\n\n'+results.filter(x=>x.startsWith('PASS')).length+'/'+results.length+' passed. Temporary database removed.');
 }
