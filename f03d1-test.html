@@ -1,0 +1,69 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>F03d-1 Modular stations</title><style>
+*{box-sizing:border-box}body{margin:0;background:#101b29;color:#e3edf6;font:16px system-ui}main{max-width:1200px;margin:auto;padding:20px}h1,h2{margin:12px 0}p{color:#adc2d3}button,select{font:inherit;color:inherit;background:#253d50;border:1px solid #527087;border-radius:7px;padding:10px;margin:5px}label{display:inline-block}.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}.card{background:radial-gradient(ellipse,#233c50,#152334 75%);border:1px solid #354d63;border-radius:12px;padding:12px;text-align:center}.card svg{width:100%;display:block}.small svg{max-width:120px;margin:auto}.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.spin{transform-origin:0 0;animation:spin 9s linear infinite}.beacon{animation:blink 1.6s steps(1) infinite}.flow{animation:flow 1.5s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}@keyframes blink{50%{opacity:.15}}@keyframes flow{to{stroke-dashoffset:-24}}.still .spin,.still .beacon,.still .flow{animation:none}@media(prefers-reduced-motion:reduce){.spin,.beacon,.flow{animation:none}}pre{white-space:pre-wrap;overflow-wrap:anywhere}
+</style><main><h1>F03d-1 — Modular orbital stations</h1><p>Six experimental civilian stations. Compare silhouettes, materials and functional equipment. Not canonical locations.</p><button id="motion">Toggle motion</button><h2>Station gallery</h2><div id="gallery" class="gallery"></div><h2>Navigation-scale preview</h2><div id="small" class="gallery small"></div><h2>Component replacement</h2><div id="controls"></div><button id="reset">Restore original</button><div class="pair"><div class="card" id="original"></div><div class="card" id="current"></div></div><h2>Automated checks</h2><pre id="results"></pre></main><script>
+const $=id=>document.getElementById(id), own=(o,k)=>Object.prototype.hasOwnProperty.call(o,k);
+const metal='url(#@-metal)',dark='url(#@-dark)',glass='url(#@-glass)',accent='var(--accent)';
+const rect=(x,y,w,h,r=3,f=metal)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+r+'" fill="'+f+'" stroke="#263747" stroke-width="1.5"/>';
+const path=(d,f=metal)=>'<path d="'+d+'" fill="'+f+'" stroke="#263747" stroke-width="1.5" stroke-linejoin="round"/>';
+const circle=(x,y,r,f=metal)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+f+'" stroke="#263747" stroke-width="1.5"/>';
+const line=(d,w=5,c='#8298a8')=>'<path d="'+d+'" fill="none" stroke="'+c+'" stroke-width="'+w+'" stroke-linecap="round"/>';
+const group=(x,y,s)=>'<g transform="translate('+x+' '+y+')">'+s+'</g>';
+const windows=(x,y,n,step=9)=>Array.from({length:n},(_,i)=>rect(x+i*step,y,5,4,1,glass)).join('');
+const ribs=(x,y,n,step=10)=>Array.from({length:n},(_,i)=>line('M'+(x+i*step)+' '+y+'v12',1.5,'#455a6c')).join('');
+const ring=(r,w)=>'<circle r="'+r+'" fill="none" stroke="#263747" stroke-width="'+(w+4)+'"/><circle r="'+r+'" fill="none" stroke="'+metal+'" stroke-width="'+w+'"/><circle r="'+r+'" fill="none" stroke="'+accent+'" stroke-width="2" stroke-dasharray="7 13"/>';
+const pod=(x,y)=>group(x,y,rect(-23,-13,46,26,8)+rect(-17,-9,34,8,3,dark)+windows(-14,3,4,8)+line('M-18 -12h36',2,'#c5d4df'));
+const core={
+spindle:path('M-24 -55 -12 -68H12L24 -55 29 35 15 53H-15L-29 35Z')+rect(-17,-44,34,76,6,dark)+windows(-13,-27,4,8)+windows(-13,12,4,8)+rect(-30,-5,60,15,3),
+hub:circle(0,0,39)+circle(0,0,29,dark)+path('M-18 -26H18L29 -10V10L18 26H-18L-29 10V-10Z')+circle(0,0,12,glass)+windows(-13,17,4,8),
+truss:rect(-45,-19,90,38,4,dark)+line('M-42 -16 42 16M-42 16 42 -16',4)+rect(-23,-30,46,60,5)+rect(-15,-22,30,44,3,dark)+windows(-12,-12,3,9),
+citadel:path('M-42 -29 -25 -47H25L42 -29V29L25 47H-25L-42 29Z')+path('M-30 -22 -17 -35H17L30 -22V22L17 35H-17L-30 22Z',dark)+rect(-15,-19,30,38,5,glass)+line('M-28 0h56',3)
+};
+const habitation={
+pods:line('M-85 0H85',12)+pod(-65,0)+pod(65,0),
+ring:line('M-70 0H70M0 -70V70',9)+ring(69,17),
+twin:line('M-65 -32 65 32M-65 32 65 -32',8)+pod(-62,-30)+pod(62,30)+pod(-62,30)+pod(62,-30),
+stack:line('M-62 0H62',9)+group(-58,0,rect(-18,-39,36,78,9)+windows(-13,-25,3,9)+windows(-13,0,3,9)+windows(-13,24,3,9))+group(58,0,rect(-18,-39,36,78,9)+windows(-13,-25,3,9)+windows(-13,0,3,9)+windows(-13,24,3,9))
+};
+const docking={
+arms:line('M-30 25 -94 65M30 25 94 65',9)+group(-94,65,rect(-20,-9,40,18,3)+rect(-14,-5,28,10,2,dark))+group(94,65,rect(-20,-9,40,18,3)+rect(-14,-5,28,10,2,dark)),
+terminal:line('M0 25V72',12)+rect(-65,62,130,26,5)+rect(-56,68,112,13,2,dark)+ribs(-49,68,10)+windows(-50,59,12,9),
+gantry:line('M-48 28V79H48V28',7)+line('M-48 50H48M-48 79 48 50M48 79 -48 50',2)+rect(-58,73,20,16)+rect(38,73,20,16),
+pier:line('M0 30V86',10)+rect(-23,57,46,31,4)+rect(-15,64,30,16,2,dark)+windows(-13,84,3,9)
+};
+const facility={
+cargo:group(-91,-55,rect(-23,-17,46,34)+rect(-19,-13,17,26,2,'#9b8059')+rect(2,-13,17,26,2,'#668b91')+ribs(-15,-9,4,9))+group(91,-55,rect(-23,-17,46,34)+rect(-18,-12,36,24,2,dark)+ribs(-14,-7,4,9)),
+refinery:group(-90,-55,rect(-24,-19,48,38,5,dark)+rect(-19,-25,16,45,8)+rect(3,-25,16,45,8)+line('M-11 -20V-30H11V-20',3))+group(90,-55,rect(-23,-19,46,38)+circle(-10,0,11)+circle(12,0,9)+line('M-10 0H12',3,accent)),
+science:group(-91,-55,line('M0 14V-7',5)+path('M-25 -20Q0 13 25 -20Q0 -7 -25 -20Z')+line('M0 -4V-27',2)+circle(0,-27,3,accent))+group(91,-55,circle(0,0,23,dark)+'<g class="spin">'+line('M-19 0H19M0 -19V19',3)+circle(0,0,6,glass)+'</g>'),
+repair:group(-90,-55,rect(-24,-22,48,44,4,dark)+line('M-20 18V-18H20V18',5)+line('M-20 -18 20 18M20 -18 -20 18',2)+rect(-10,-7,20,14,2,glass))+group(90,-55,rect(-22,-19,44,38)+line('M-15 10V-12H14V3',5)+circle(14,3,5,accent)),
+utility:group(-91,-55,pod(0,0))+group(91,-55,rect(-19,-17,38,34,8)+circle(0,0,11,glass)),
+civic:group(-90,-55,circle(0,0,25)+circle(0,0,19,glass)+line('M-17 0H17M0 -17V17',2))+group(90,-55,circle(0,0,25)+circle(0,0,19,glass)+line('M-17 0H17M0 -17V17',2))
+};
+const solar=(x,y)=>group(x,y,rect(-32,-11,64,22,2,'#284c75')+Array.from({length:7},(_,i)=>line('M'+(-24+i*8)+' -10v20',1,'#7196b6')).join('')+line('M-31 0h62',1,'#7196b6'));
+const power={
+solar:line('M-115 0H115M-115 -34V34M115 -34V34',5)+solar(-115,-34)+solar(115,-34)+solar(-115,34)+solar(115,34),
+reactor:line('M-110 0H110',8)+group(-111,0,circle(0,0,18,dark)+ring(11,6)+circle(0,0,5,accent))+group(111,0,circle(0,0,18,dark)+ring(11,6)+circle(0,0,5,accent)),
+radiator:line('M-118 0H118',7)+group(-117,0,rect(-13,-37,26,74,3,dark)+Array.from({length:7},(_,i)=>line('M-10 '+(-29+i*10)+'h20',3,'#a0aab2')).join(''))+group(117,0,rect(-13,-37,26,74,3,dark)+Array.from({length:7},(_,i)=>line('M-10 '+(-29+i*10)+'h20',3,'#a0aab2')).join(''))
+};
+const palettes={amber:['#d4c4a2','#7e7464','#ffd083'],teal:['#b5d0d1','#557e85','#79f0d5'],blue:['#c5d7e7','#58728d','#85caff'],rust:['#d1b4a0','#815f55','#ffab80'],green:['#c1cfb4','#647b61','#b9f38e'],silver:['#e0e5e9','#7c8b9b','#c5eaff']};
+const parts={core,habitation,docking,facility,power,palette:palettes},keys=Object.keys(parts);
+const rows=[['Commercial station','hub','twin','terminal','cargo','solar','amber'],['Industrial station','truss','pods','arms','refinery','radiator','rust'],['Research station','spindle','stack','pier','science','solar','blue'],['Engineering station','truss','twin','gantry','repair','reactor','silver'],['Frontier outpost','spindle','pods','pier','utility','solar','green'],['Residential station','citadel','ring','terminal','civic','reactor','teal']];
+const configs=rows.map(r=>Object.fromEntries(keys.map((k,i)=>[k,r[i+1]])));
+function render(c,id){if(!keys.every(k=>own(parts[k],c[k])))throw Error('Unknown component');if(!/^[a-zA-Z][a-zA-Z0-9-]*$/.test(id))throw Error('Invalid instance');const [light,shade,a]=palettes[c.palette];const defs='<defs><linearGradient id="@-metal" x1="0" y1="0" x2="1" y2="1"><stop stop-color="'+light+'"/><stop offset=".45" stop-color="'+shade+'"/><stop offset=".7" stop-color="'+light+'"/><stop offset="1" stop-color="'+shade+'"/></linearGradient><linearGradient id="@-dark" x2="0" y2="1"><stop stop-color="#526779"/><stop offset="1" stop-color="#202f40"/></linearGradient><linearGradient id="@-glass" x2="0" y2="1"><stop stop-color="#d4f6ff"/><stop offset="1" stop-color="#377b99"/></linearGradient></defs>';
+const struts=line('M-91 -55 -25 -15M91 -55 25 -15',6);const lamps='<g class="beacon">'+circle(-94,65,3,a)+circle(94,65,3,a)+'</g>';
+return ('<svg viewBox="0 0 340 230" role="img" aria-label="Orbital station" style="--accent:'+a+'">'+defs+'<g transform="translate(170 112)">'+power[c.power]+struts+habitation[c.habitation]+docking[c.docking]+facility[c.facility]+core[c.core]+lamps+'</g></svg>').replaceAll('@',id)}
+function gallery(id){$(id).innerHTML=configs.map((c,i)=>'<div class="card">'+render(c,id+i)+'<strong>'+rows[i][0]+'</strong></div>').join('')}
+gallery('gallery');gallery('small');let selected=0,current={...configs[0]};
+$('controls').innerHTML='<label>Station <select id="station">'+rows.map((r,i)=>'<option value="'+i+'">'+r[0]+'</option>').join('')+'</select></label>'+keys.map(k=>'<label>'+k+' <select id="part-'+k+'">'+Object.keys(parts[k]).map(v=>'<option>'+v+'</option>').join('')+'</select></label>').join('');
+function show(){for(const k of keys)$('part-'+k).value=current[k];$('original').innerHTML=render(configs[selected],'original')+'Original';$('current').innerHTML=render(current,'current')+'Modified'}
+$('station').onchange=()=>{selected=Number($('station').value);current={...configs[selected]};show()};for(const k of keys)$('part-'+k).onchange=()=>{current[k]=$('part-'+k).value;show()};$('reset').onclick=()=>{current={...configs[selected]};show()};$('motion').onclick=()=>{document.body.classList.toggle('still');$('motion').textContent=document.body.classList.contains('still')?'Enable motion':'Disable motion'};show();
+const results=[];function test(n,f){try{if(!f())throw Error('assertion');results.push('PASS '+n)}catch(e){results.push('FAIL '+n+': '+e.message)}}
+test('Six distinct curated station configurations',()=>new Set(configs.map(c=>render(c,'same'))).size===6);
+test('Approved component counts',()=>keys.map(k=>Object.keys(parts[k]).length).join(',')==='4,4,4,6,3,6');
+test('All 6912 theoretical combinations assemble',()=>{let n=0;function walk(i,c){if(i===keys.length){render(c,'check');n++;return}for(const v of Object.keys(parts[keys[i]]))walk(i+1,{...c,[keys[i]]:v})}walk(0,{});return n===6912});
+test('JSON roundtrip preserves markup',()=>configs.every(c=>render(c,'same')===render(JSON.parse(JSON.stringify(c)),'same')));
+test('Replacement preserves original',()=>{const before=render(configs[0],'same');const changed={...configs[0],core:'citadel'};return render(changed,'same')!==before&&render(configs[0],'same')===before});
+test('Unknown component rejected',()=>{try{render({...configs[0],core:'missing'},'same');return false}catch{return true}});
+test('Unique definition IDs',()=>{const ids=[...document.querySelectorAll('defs [id]')].map(n=>n.id);return ids.length===new Set(ids).size});
+test('Local paint references resolve',()=>[...document.querySelectorAll('svg')].every(svg=>[...svg.querySelectorAll('[fill],[stroke]')].every(n=>['fill','stroke'].every(k=>{const m=(n.getAttribute(k)||'').match(/^url\(#(.+)\)$/);return !m||!!svg.querySelector('[id="'+m[1]+'"]')}))));
+$('results').textContent=results.join('\n')+'\n'+results.filter(x=>x.startsWith('PASS')).length+'/8 passed\nComponent registry: '+new TextEncoder().encode(JSON.stringify(parts)).length+' bytes\nSix configurations: '+new TextEncoder().encode(JSON.stringify(configs)).length+' bytes';
+</script></html>
