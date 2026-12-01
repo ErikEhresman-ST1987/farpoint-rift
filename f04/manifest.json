@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "storyId": "essential-supplies",
+  "contentVersion": "0.1",
+  "sourceApproval": "F04a feasibility scenario; provisional dialogue",
+  "lead": "mara",
+  "chapters": [
+    {
+      "id": "offer",
+      "inkFile": "essential-supplies.ink",
+      "entry": "start",
+      "completion": "end"
+    }
+  ],
+  "requiresFacts": [],
+  "events": [],
+  "effects": []
+}
