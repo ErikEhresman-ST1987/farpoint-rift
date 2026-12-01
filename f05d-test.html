@@ -1,0 +1,123 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>F05d Living Universe</title><style>body{background:#111e2a;color:#dce8f1;font:17px system-ui;margin:16px}button{background:#243d50;color:inherit;border:1px solid #607e91;border-radius:8px;padding:12px;margin:4px}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#192a38;padding:12px}h2{font-size:20px}</style><h1>F05d — Controlled Living Universe</h1><p>Isolated test campaign. No background processing. Actions below are accelerated fictional checkpoints, not final gameplay costs.</p><p id="status"></p><button id="travel">Significant travel +10 days</button><button id="assignment">Assignment +20 days</button><button id="routine">Routine action +1 day</button><button id="reopen">Close and reopen database</button><button id="reset">Reset test campaign</button><p id="error"></p><button id="long">Run isolated long-duration tests</button><h2>Long-duration results</h2><pre id="longResults">Not run yet.</pre><h2>Captain’s information</h2><p>Test access: select a location or contact to represent an authorized interaction. These controls do not implement travel.</p><select id="source"></select><button id="learn">Request information</button><pre id="known"></pre><details><summary>Development history (diagnostic)</summary><pre id="history"></pre></details><h2>Information verification</h2><pre id="infoTests"></pre><h2>Automated verification</h2><pre id="tests"></pre><details><summary>Authoritative universe records (diagnostic)</summary><pre id="world"></pre></details><script>
+const clone=x=>JSON.parse(JSON.stringify(x)),eq=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+const req=r=>new Promise((resolve,reject)=>{r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error)});
+function connect(name){return new Promise((resolve,reject)=>{const r=indexedDB.open(name,1);r.onupgradeneeded=()=>r.result.createObjectStore('campaign');r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error);r.onblocked=()=>reject(Error('Database blocked'))})}
+function tx(d,fn){return new Promise((resolve,reject)=>{const t=d.transaction('campaign','readwrite',{durability:'strict'}),s=t.objectStore('campaign');let result,error;t.oncomplete=()=>resolve(result);t.onabort=()=>reject(error||t.error||Error('Transaction aborted'));const r=s.get('current');r.onsuccess=()=>{try{result=fn(s,r.result,t)}catch(e){error=e;t.abort()}}})}
+const read=(d,k='current')=>req(d.transaction('campaign').objectStore('campaign').get(k));
+
+const locations=['research','port','mine','outpost'];
+const seed=()=>({version:1,day:1,revision:0,lastCheck:1,receipts:[],history:[],knowledge:[],systems:{a:['research','port'],b:['mine','outpost']},people:Object.fromEntries(['Mara','Teren','Lio','Sava','Neri','Daro','Venn','Kira','Oren','Tavi'].map((name,i)=>['p'+i,{name,appearance:'identity-'+i,location:locations[i%4],career:'specialist',relationship:i===0?'friend':'acquaintance'}])),captains:Object.fromEntries([0,1,2].map(i=>['c'+i,{person:'p'+(i+7),ship:'ship-'+i,equipment:0}])),businesses:Object.fromEntries(locations.map((location,i)=>['b'+i,{location,services:1,status:'open'}])),places:Object.fromEntries(locations.map(id=>[id,{facilities:1,discovery:false,disrupted:false}])),protected:['p0','b0','research'],adventure:{id:'essential-supplies',phase:'active',contact:'p0',destination:'research'}});
+const rules=[
+{id:'career',group:'people',eligible:x=>x.career==='specialist',apply:x=>x.career='manager'},
+{id:'relocation',group:'people',eligible:x=>!x.relocated,apply:x=>{x.location=locations[(locations.indexOf(x.location)+1)%4];x.relocated=true}},
+{id:'captain-upgrade',group:'captains',eligible:x=>x.equipment<2,apply:x=>x.equipment++},
+{id:'expansion',group:'businesses',eligible:x=>x.status==='open'&&x.services<3,apply:x=>x.services++},
+{id:'setback',group:'businesses',eligible:x=>x.status==='open',apply:x=>x.status='reduced'},
+{id:'settlement',group:'places',eligible:x=>x.facilities<3&&!x.disrupted,apply:x=>x.facilities++},
+{id:'discovery',group:'places',eligible:x=>!x.discovery&&!x.disrupted,apply:x=>x.discovery=true},
+{id:'disruption',group:'places',eligible:x=>!x.disrupted,apply:x=>x.disrupted=true}
+];
+function candidates(c,day,registry=rules){return registry.flatMap(r=>Object.entries(c[r.group]).filter(([id,x])=>!c.protected.includes(id)&&!c.protected.includes(x.person)&&!c.protected.includes(x.location)&&!(r.id==='relocation'&&c.protected.includes(locations[(locations.indexOf(x.location)+1)%4]))&&r.eligible(x)&&!c.history.some(e=>e.target===id&&day-e.day<30)).map(([id])=>({rule:r,id})))}
+function reduce(c,a,registry=rules){if(!['travel','assignment','routine'].includes(a.kind)||!Number.isSafeInteger(a.days)||a.days<0||a.days>100||!Number.isSafeInteger(c.day+a.days))throw Error('Invalid action');const n=clone(c);n.day+=a.days;n.revision++;n.receipts.push(clone(a));if(a.kind!=='routine'&&n.day-c.lastCheck>=10){n.lastCheck=n.day;const pool=candidates(c,n.day,registry);if(pool.length&&n.revision%3!==0){const {rule,id}=pool[(n.day+n.revision)%pool.length];const before=clone(n[rule.group][id]);rule.apply(n[rule.group][id]);n.history.push({id:'event-'+n.revision,day:n.day,type:rule.id,target:id,before,after:clone(n[rule.group][id])})}}return n}
+function commit(d,a,abort=false){return tx(d,(s,c,t)=>{if(!c||c.version!==1)throw Error('Invalid campaign');const prior=c.receipts.find(r=>r.id===a.id);if(prior){if(!eq(prior,a))throw Error('Receipt conflict');return c}if(a.revision!==c.revision)throw Error('Stale action');const n=a.kind==='learn'?learn(c,a):reduce(c,a);if(n===c)return c;s.put(c,'previous');s.put(n,'current');if(abort)t.abort();return n})}
+const init=d=>tx(d,(s,c)=>{if(c===undefined){c=seed();s.put(c,'current')}return c});
+const action=(c,kind='travel',days=10)=>({id:'action-'+(c.revision+1),revision:c.revision,kind,days});
+const $=id=>document.getElementById(id);let db,busy=false;
+function show(c){$('known').textContent=c.knowledge.map(k=>describe(c,k)).join('\n')||'No developments known.';$('status').textContent='Day '+c.day+' | Revision '+c.revision+' | Developments '+c.history.length;$('world').textContent=JSON.stringify({people:c.people,captains:c.captains,businesses:c.businesses,places:c.places},null,2);$('history').textContent=c.history.map(e=>'Day '+e.day+' — '+e.type+' — '+e.target+'\n'+JSON.stringify(e.before)+' → '+JSON.stringify(e.after)).join('\n\n')||'No developments yet.'}
+async function run(fn){if(busy)return;busy=true;try{await fn();show(await read(db));$('error').textContent=''}catch(e){$('error').textContent=e.message}finally{busy=false}}
+async function checks(){const name='farpoint-f05d-auto-'+crypto.randomUUID();let d=await connect(name),count=0,total=0;const check=(label,v)=>{total++;if(v)count++;$('tests').textContent+=(v?'PASS ':'FAIL ')+label+'\n'};const rejects=async f=>{try{await f();return false}catch{return true}};try{let c=await init(d),original=clone(c);check('Approved fixture counts',Object.keys(c.systems).length===2&&Object.keys(c.places).length===4&&Object.keys(c.people).length===10&&Object.keys(c.captains).length===3&&Object.keys(c.businesses).length===4&&rules.length===8);for(const r of rules){const candidate=candidates(original,40).find(x=>x.rule===r);const x=clone(original[r.group][candidate.id]),before=clone(x);r.apply(x);check('Rule changes eligible record: '+r.id,!eq(x,before))}c=await commit(d,action(c,'routine',30));check('Routine action does not trigger development',c.history.length===0);let a=action(c);c=await commit(d,a);check('Qualifying action commits one development',c.history.length===1);check('Duplicate action unchanged',eq(c,await commit(d,a)));check('Conflicting receipt rejected',await rejects(()=>commit(d,{...a,days:11})));check('Stale action rejected',await rejects(()=>commit(d,{...action(c),revision:0})));let prev=await read(d,'previous');check('Abort rejects',await rejects(()=>commit(d,action(c),true)));check('Abort preserves both snapshots',eq(c,await read(d))&&eq(prev,await read(d,'previous')));check('Invalid action rejected',await rejects(()=>commit(d,action(c,'travel',-1))));let n=reduce(c,action(c,'travel',1));check('Cooldown prevents immediate checkpoint',n.history.length===c.history.length);check('Pure reducer leaves input unchanged',eq(c,await read(d)));for(let i=0;i<12;i++)c=await commit(d,action(c));check('At most one event per action',new Set(c.history.map(e=>e.id)).size===c.history.length&&c.history.length<=13);check('Protected adventure and entities unchanged',eq(c.adventure,original.adventure)&&eq(c.people.p0,original.people.p0)&&eq(c.businesses.b0,original.businesses.b0)&&eq(c.places.research,original.places.research));check('Identity and relationships preserved',Object.keys(original.people).every(id=>['name','appearance','relationship'].every(k=>c.people[id][k]===original.people[id][k])));check('Knowledge separate from actual developments',eq(c.knowledge,original.knowledge));check('Target cooldown enforced',c.history.every((e,i)=>!c.history.slice(0,i).some(p=>p.target===e.target&&e.day-p.day<30)));d.close();d=await connect(name);check('Database reopen restores exact campaign',eq(c,await init(d)));check('No action means no change',eq(c,await read(d)));}finally{d.close();indexedDB.deleteDatabase(name);$('tests').textContent+=count+'/'+total+' passed'}}
+
+const recoveryRules=[
+{id:'business-recovery',group:'businesses',eligible:x=>x.status==='reduced'&&!x.recovered,apply:x=>{x.status='open';x.recovered=true}},
+{id:'disruption-recovery',group:'places',eligible:x=>x.disrupted&&!x.recovered,apply:x=>{x.disrupted=false;x.recovered=true}}
+];
+const extended=[...rules.map(r=>r.id==='setback'||r.id==='disruption'?{...r,eligible:x=>!x.recovered&&r.eligible(x)}:r),...recoveryRules];
+async function longChecks(){
+const out=$('longResults');out.textContent='Running…';let lines=[],pass=0,total=0;
+const check=(label,v)=>{total++;if(v)pass++;lines.push((v?'PASS ':'FAIL ')+label)};
+const bytes=x=>new TextEncoder().encode(JSON.stringify(x)).length;
+const name='farpoint-f05d-long-'+crypto.randomUUID();let d;
+try{
+for(const count of [50,200,500]){
+let c=seed(),base=clone(c),times=[],maxEvents=0;
+for(let i=0;i<count;i++){
+const a=action(c,i%5===0?'routine':i%2?'travel':'assignment',i%5===0?1:i%2?10:20);
+const t=performance.now(),n=reduce(c,a,extended);times.push(performance.now()-t);maxEvents=Math.max(maxEvents,n.history.length-c.history.length);c=n;
+}
+const distribution={};for(const e of c.history)distribution[e.type]=(distribution[e.type]||0)+1;
+times.sort((a,b)=>a-b);
+lines.push('Day '+c.day+' | '+count+' actions | '+c.history.length+' developments | '+bytes(c)+' bytes | reducer median/p95/max ms '+[times[Math.floor(count/2)],times[Math.ceil(count*.95)-1],times[count-1]].map(x=>x.toFixed(2)).join(' / '),JSON.stringify(distribution));
+check('Bounded events and unique IDs — '+count,maxEvents<=1&&new Set(c.history.map(e=>e.id)).size===c.history.length);
+check('Protected dependencies — '+count,eq(c.adventure,base.adventure)&&eq(c.people.p0,base.people.p0)&&eq(c.businesses.b0,base.businesses.b0)&&eq(c.places.research,base.places.research));
+check('Identity, relationships and knowledge — '+count,eq(c.knowledge,base.knowledge)&&Object.keys(base.people).every(id=>['name','appearance','relationship'].every(k=>c.people[id][k]===base.people[id][k])));
+check('Cooldown and actual changes — '+count,c.history.every((e,i)=>!eq(e.before,e.after)&&!c.history.slice(0,i).some(p=>p.target===e.target&&e.day-p.day<30)));
+let replay=clone(base),consistent=true;for(const e of c.history){const r=extended.find(r=>r.id===e.type);const x=replay[r.group][e.target];if(!eq(x,e.before)||!r.eligible(x))consistent=false;r.apply(x);if(!eq(x,e.after))consistent=false;}
+check('History reconstructs authoritative records — '+count,consistent&&['people','captains','businesses','places'].every(k=>eq(replay[k],c[k])));
+check('No repeated recovery or setback cycles — '+count,c.history.every((e,i)=>!['business-recovery','disruption-recovery','setback','disruption'].includes(e.type)||!c.history.slice(0,i).some(p=>p.target===e.target&&p.type===e.type)));
+if(count===500){d=await connect(name);await tx(d,s=>{s.put(c,'current');s.put(base,'previous')});d.close();d=await connect(name);check('Long campaign survives database reopen',eq(c,await read(d)));check('Previous snapshot survives reopen',eq(base,await read(d,'previous')));}
+}
+for(const r of recoveryRules){const c=seed(),id=r.group==='businesses'?'b1':'port',x=c[r.group][id];if(r.group==='businesses')x.status='reduced';else x.disrupted=true;check('Recovery eligible after setback: '+r.id,candidates(c,40,extended).some(p=>p.id===id&&p.rule===r));r.apply(x);check('Recovery cannot repeat: '+r.id,!r.eligible(x));}
+const stable=seed();stable.protected=[...Object.keys(stable.people),...Object.keys(stable.captains),...Object.keys(stable.businesses),...Object.keys(stable.places)];check('Empty eligibility permits stability',reduce(stable,action(stable),extended).history.length===0);
+const custom={id:'new-definition',group:'places',eligible:x=>!x.surveyed,apply:x=>x.surveyed=true};const c=seed(),before=clone(c),n=reduce(c,action(c),[custom]);check('Additive definition uses same reducer',n.history[0]?.type===custom.id&&eq(c,before));
+}catch(e){check('Unexpected error: '+e.message,false)}finally{if(d)d.close();indexedDB.deleteDatabase(name);out.textContent=lines.join('\n')+'\n'+pass+'/'+total+' passed';}
+}
+$('long').onclick=()=>longChecks();
+
+
+const channels={
+personal:['career','relocation','captain-upgrade'],
+news:['settlement','disruption','disruption-recovery'],
+commercial:['expansion','setback','business-recovery'],
+observation:['settlement','disruption','disruption-recovery'],
+science:['discovery']
+};
+function eventLocation(c,e){return e.after.location||e.before.location||(Object.hasOwn(c.places,e.target)?e.target:null)}
+function reports(c,channel,source){
+if(!Object.hasOwn(channels,channel))throw Error('Unknown channel');
+if(channel==='personal'?!Object.hasOwn(c.people,source):!locations.includes(source))throw Error('Unknown source');
+return c.history.filter(e=>channels[channel].includes(e.type)&&(channel==='personal'?(e.target===source||c.captains[e.target]?.person===source):channel==='news'||channel==='science'?c.systems[Object.keys(c.systems).find(k=>c.systems[k].includes(source))].includes(eventLocation(c,e)):eventLocation(c,e)===source));
+}
+function learn(c,a){
+const found=reports(c,a.channel,a.source).filter(e=>!c.knowledge.some(k=>k.event===e.id));
+if(!found.length)return c;
+const n=clone(c);n.revision++;n.receipts.push(clone(a));
+for(const e of found)n.knowledge.push({event:e.id,channel:a.channel,source:a.source,learnedDay:c.day,eventDay:e.day,type:e.type,target:e.target});
+return n;
+}
+function infoAction(c,channel,source){return {...action(c,'learn',0),channel,source}}
+function describe(c,k){const e=c.history.find(e=>e.id===k.event);const name=c.people[e.target]?.name||c.people[c.captains[e.target]?.person]?.name||e.target;const phrases={career:'changed career to '+e.after.career,relocation:'relocated to '+e.after.location,'captain-upgrade':'upgraded ship equipment',expansion:'expanded services',setback:'reduced services',settlement:'added a facility',discovery:'reported a discovery',disruption:'experienced disruption','business-recovery':'restored services','disruption-recovery':'recovered from disruption'};return 'Learned day '+k.learnedDay+' | '+k.channel+' | Event day '+k.eventDay+' — '+name+': '+phrases[e.type]}
+for(const channel of Object.keys(channels))for(const source of channel==='personal'?Object.keys(seed().people):locations){const o=document.createElement('option');o.value=channel+':'+source;o.textContent=channel+' — '+(seed().people[source]?.name||source);$('source').append(o)}
+$('learn').onclick=()=>run(async()=>{const [channel,source]=$('source').value.split(':');await commit(db,infoAction(await read(db),channel,source))});
+async function infoChecks(){
+const name='farpoint-f05d-info-'+crypto.randomUUID();let d=await connect(name),lines=[],pass=0;
+const check=(label,v)=>{if(v)pass++;lines.push((v?'PASS ':'FAIL ')+label)};
+const reject=async f=>{try{await f();return false}catch{return true}};
+try{
+let c=seed();for(let i=0;i<200;i++)c=reduce(c,action(c,i%2?'travel':'assignment',i%2?10:20),extended);
+await tx(d,s=>s.put(c,'current'));const base=clone(c);
+check('Developments remain unknown until interaction',c.history.length>0&&c.knowledge.length===0);
+for(const channel of Object.keys(channels)){
+const sources=channel==='personal'?Object.keys(c.people):locations;
+const source=sources.find(x=>reports(c,channel,x).some(e=>!c.knowledge.some(k=>k.event===e.id)));
+check('Eligible information exists: '+channel,!!source);
+if(!source)continue;
+const before=clone(c),a=infoAction(c,channel,source),eligible=reports(c,channel,source).map(e=>e.id);
+c=await commit(d,a);
+check('Channel reveals only eligible events: '+channel,c.knowledge.length>before.knowledge.length&&c.knowledge.slice(before.knowledge.length).every(k=>eligible.includes(k.event)&&k.channel===channel&&k.source===source));
+check('Repeated request does not duplicate: '+channel,eq(c,await commit(d,infoAction(c,channel,source))));
+}
+check('Information does not advance time or checkpoint',c.day===base.day&&c.lastCheck===base.lastCheck);
+check('World and adventure unchanged',['history','people','captains','businesses','places','adventure'].every(k=>eq(c[k],base[k])));
+check('Known events unique and dated',new Set(c.knowledge.map(k=>k.event)).size===c.knowledge.length&&c.knowledge.every(k=>k.learnedDay>=k.eventDay));
+check('Unknown channel rejected',await reject(()=>commit(d,infoAction(c,'invalid','port'))));
+check('Unknown source rejected',await reject(()=>commit(d,infoAction(c,'news','invalid'))));
+const pair=Object.keys(channels).flatMap(ch=>(ch==='personal'?Object.keys(c.people):locations).map(src=>[ch,src])).find(([ch,src])=>reports(c,ch,src).some(e=>!c.knowledge.some(k=>k.event===e.id)));
+check('Unlearned information remains available',!!pair);
+if(pair){const a=infoAction(c,...pair),prev=await read(d,'previous');check('Aborted discovery rejected',await reject(()=>commit(d,a,true)));check('Abort preserves both snapshots',eq(c,await read(d))&&eq(prev,await read(d,'previous')));c=await commit(d,a);check('Duplicate receipt unchanged',eq(c,await commit(d,a)));}
+d.close();d=await connect(name);check('Knowledge survives reopen exactly',eq(c,await init(d)));
+check('Historical reports use event facts',c.knowledge.every(k=>describe(c,k).includes('Event day '+k.eventDay)));
+}catch(e){check('Unexpected error: '+e.message,false)}finally{d.close();indexedDB.deleteDatabase(name);$('infoTests').textContent=lines.join('\n')+'\n'+pass+'/'+lines.length+' passed'}
+}
+
+(async()=>{try{db=await connect('farpoint-f05d-manual-v1');show(await init(db));for(const [id,kind,days] of [['travel','travel',10],['assignment','assignment',20],['routine','routine',1]])$(id).onclick=()=>run(async()=>commit(db,action(await read(db),kind,days)));$('reopen').onclick=()=>run(async()=>{db.close();db=await connect('farpoint-f05d-manual-v1');await init(db)});$('reset').onclick=()=>{if(confirm('Reset isolated F05d test only?'))run(()=>tx(db,(s)=>{s.delete('previous');s.put(seed(),'current')}))};await checks();await infoChecks()}catch(e){$('error').textContent=e.stack||e.message}})();
+</script></html>
