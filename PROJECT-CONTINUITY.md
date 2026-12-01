@@ -157,3 +157,6 @@ P01c-3c commit 38dbb4b18c0be37e98160d7a25b2e906a425fbf0 verified by workflow 467
 
 ## P01c-3c-1 eyebrow correction
 User reported all other manual checks satisfactory, but screenshot confirmed duplicate human brows on non-neutral expressions. Replace existing human brow path in place, preserving original hair color, stroke and layer order. Added regression covering all human samples and five distinct brow paths. Alien brow treatment unchanged. CI and focused visual retest pending; P01c-3c not yet accepted.
+
+## P01c-3c acceptance
+User verified human eyebrow correction and alien expressions, accepted neutral alien faces without eyebrows. Prior nine checks otherwise satisfactory. Correction workflow 46763994516 success; 2026-12-01T22:51:10.1102544Z # tests 41; 2026-12-01T22:51:10.1103134Z # pass 41; 2026-12-01T22:51:10.1103411Z # fail 0. Next P01c-3d integrated graphical compatibility and verification, awaiting authorization. Narrative integration deferred.
