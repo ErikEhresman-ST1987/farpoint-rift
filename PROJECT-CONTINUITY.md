@@ -160,3 +160,6 @@ User reported all other manual checks satisfactory, but screenshot confirmed dup
 
 ## P01c-3c acceptance
 User verified human eyebrow correction and alien expressions, accepted neutral alien faces without eyebrows. Prior nine checks otherwise satisfactory. Correction workflow 46763994516 success; 2026-12-01T22:51:10.1102544Z # tests 41; 2026-12-01T22:51:10.1103134Z # pass 41; 2026-12-01T22:51:10.1103411Z # fail 0. Next P01c-3d integrated graphical compatibility and verification, awaiting authorization. Narrative integration deferred.
+
+## P01c-3d integrated graphics verification implementation
+User approved. Added exhaustive 60 x 8 x 7 x 5 x 2 presentation render smoke test (33,600), backup candidate roundtrip, permanent appearance rejection tests, and on-device isolated IndexedDB close/reopen, JSON candidate, rendering equality and 120 portrait insertion/layout timing with cleanup. Reuses existing production storage/backup modules. No actual campaign or backup replacement. Timing single sample, not GPU/frame rate or gameplay benchmark. No new artwork or Workshop changes. Independent alien facial component variation remains incomplete; one accessory at a time, legacy glasses and shared sleeves/trousers retained. Explicitly review deferred variation before graphics closure. CI/device verification pending.

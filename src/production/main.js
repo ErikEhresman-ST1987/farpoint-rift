@@ -13,3 +13,5 @@ const button=document.createElement('button');button.textContent='Verify product
 
 import {mountGallery} from './species-gallery.js';
 mountGallery(app);
+
+const graphicsButton=document.createElement('button');graphicsButton.textContent='Verify integrated character graphics';const graphicsOutput=document.createElement('pre');graphicsOutput.style.whiteSpace='pre-wrap';app.append(graphicsButton,graphicsOutput);graphicsButton.onclick=async()=>{graphicsButton.disabled=true;graphicsOutput.textContent='Running…';try{const {verifyGraphics}=await import('./verify-graphics.js');await verifyGraphics(t=>graphicsOutput.textContent=t);}catch(e){graphicsOutput.textContent+='\nVerification error: '+e.message;}finally{graphicsButton.disabled=false;}};
