@@ -1,5 +1,5 @@
 # Farpoint Rift — World Bible
-Version 1.8 | 2026-12-01
+Version 1.9 | 2026-12-01
 Consolidates November 8 v0.1 and November 9 addendum with revised Goal Box. Accepted direction below; proposals and open questions explicitly marked. Not implementation authorization.
 
 ## Premise and geography
@@ -14,8 +14,8 @@ Humans are newest arrivals, not dominant. Other populations are frontier offshoo
 | Velari | Tall/slender, amphibious-inspired | Long-established |
 | Draketh | Stocky, muscular, four-armed | Long-established |
 | Sethari | Avian-inspired | Later alien arrivals |
-| Tavren | Mammalian hexapod; three pairs of true legs, front pair weight-bearing with gripping/manipulator digits; moves on six for agility, supports itself on middle/rear pairs while using front pair like arms | Later alien arrivals |
-Tavren two opposing digits are a possibility, not fixed. Exact anatomy, colors, clothing, silhouettes, heights, senses, lifespans and artwork open. No brainstorming images are canonical. Species biology and history never dictate individual personality, competence or ethics.
+| Tavren | Upright bipedal mammalian; two arms and two legs, fur, short muzzle, expressive ears, slightly hunched posture, relatively long arms and broad padded hands with opposable digits | Later alien arrivals |
+The former six-legged Tavren design is retired. Avoid close resemblance to any single Earth animal. Species descriptions guide rather than rigidly constrain modular artwork; preserve recognizable species distinctions. Exact anatomy, colors, clothing, silhouettes, heights, senses, lifespans and artwork open. No brainstorming images are canonical. Species biology and history never dictate individual personality, competence or ethics.
 Both heritage settlements and multicultural communities exist; architecture/history need not match present demographics. Proposed cultural themes, not locked: Velari stewardship/continuity/habitat maintenance; Draketh craft/accountability/durable machinery; Sethari travel/survey/navigation records; Tavren adaptation/practical tools/mixed-environment engineering, not defined solely by anatomy. Technology overlaps; mixed-species engineering normal.
 Accepted family direction: humans, Velari, Draketh and Tavren have recognizable extended family relationships and varied households. Sethari cultural (not biological) tradition of small enduring adult groups sharing parental responsibility, with committed caregivers equally recognized as parents; alternatives exist. Family ties persist across systems.
 Language: trade language, translator devices or both remain open; combined approach proposed only.
