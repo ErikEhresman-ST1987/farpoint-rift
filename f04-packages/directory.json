@@ -2,6 +2,7 @@
   "version": 1,
   "packages": [
     "research-followup.json",
-    "research-archive.json"
+    "research-archive.json",
+    "research-bulletin.json"
   ]
 }
