@@ -1,0 +1,5 @@
+const check=(v,m)=>{if(!v)throw Error(m)};
+const shared={"commodities":["food","ore"]};
+function validateDirectory(d){check(d.schema===1,"directory schema");const ids=d.systems.map(s=>s.id);check(new Set(ids).size===ids.length,"duplicate system");for(const s of d.systems){check(/^[a-z]+$/.test(s.id)&&Number.isSafeInteger(s.version)&&s.version>0,"system identity");for(const l of s.links)check(l!==s.id&&d.systems.some(t=>t.id===l&&t.links.includes(s.id)),"invalid link")}return d}
+function validatePackage(p,d){const s=d.systems.find(s=>s.id===p.id);check(p.schema===1&&s&&p.version===s.version,"package identity/version");const ids=[...p.locations,...p.people].map(x=>x.id);check(new Set(ids).size===ids.length&&ids.every(x=>x.startsWith(p.id+":")),"entity identity");for(const l of p.locations)check(shared.commodities.includes(l.commodity),"unknown commodity");for(const n of p.people)check(p.locations.some(l=>l.id===n.location),"unknown location");return p}
+export {validateDirectory,validatePackage};
