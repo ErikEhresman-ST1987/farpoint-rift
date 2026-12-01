@@ -62,3 +62,6 @@ Approved F01–F06 sequence: state/persistence, regional loading, modular graphi
 
 ## Next action
 F01a — inspect Module Library and implement bounded state/action feasibility experiment; verify before F01b. No production implementation or later increment authorized.
+
+## F01b verification — 2026-11-30
+Human screenshot confirms 11/11 automated browser tests passed on iPad Chrome, deployed isolated branch feasibility-f01b, commit 9ed866b94f2912a3f4a39a437dc4344b5fdf1170. Initialization, atomic commit, duplicate, forced abort, concurrent stale requests, invalid action, database connection reopen, repeated seed, previous checkpoint recovery, valid current protection, both invalid safe failure all passed. Forced abort is not real process interruption; connection reopen is not full application restart. Safari, performance, backup/migration, and production recovery preservation remain pending. Test uses temporary database and consolidated fixture, not production code. F01a previously accepted 17/17 as reported. Next proposed F01c backup and compatibility, subject to approval. Main application unchanged.
