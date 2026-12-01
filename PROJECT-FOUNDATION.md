@@ -1,5 +1,5 @@
 # Farpoint Rift — Project Foundation
-v1.13 | 2026-11-30
+v1.14 | 2026-11-30
 GOAL-BOX.md governs creative direction. This document is research and planning, not implementation authorization.
 
 ## Architecture
@@ -33,6 +33,9 @@ Optional NPC-managed partnerships and relationship-gated custom commissions, ind
 
 ## Exploration and world development
 Approved experience: partial discoveries, capability-dependent investigation, return visits, persistent consequences and independent discoveries/development by inhabitants. Proposed technical approach: stable location/discovery identities, separate player knowledge from actual world state, validated capability checks and bounded fictional-time world transitions. Do not require a full NPC or construction simulation. Candidate discovery journal and staged development are not approved implementations. Verify a partial discovery, save/reopen, later investigation with suitable capabilities, and an independently developed site that offers changed interactions. Avoid routine urgency; exact triggers, eligibility, story protection and reward rules remain open.
+
+## Universe architecture — approved
+Approved Step 2B: separate authored universe definitions, persistent authoritative universe state and active presentation; independently expandable star-system packages and shared definitions; authored, compatible modular and emergent content; permanent entity IDs and appearance configurations; separate actual world state from captain knowledge; protect existing campaigns during additive expansion. Explicit protected constraint: controlled dynamic universe is NOT a background simulation. No running universe timers, continuous NPC/ship/economic/construction processes, or offline advancement. Fictional clock is stored action-driven state. Evaluate bounded curated eligible development events synchronously at selected meaningful gameplay checkpoints, construct and persist significant outcomes using modular definitions, then stop processing. Do not simulate intermediate activities or replay missed background ticks. Exact checkpoint selection, event budgets, eligibility, conflict handling and schemas remain open for feasibility proof.
 
 ## Living universe feasibility gate
 Approved conditional direction: controlled dynamic, moderate ordinary development with occasional justified major changes. Maintain persistent entity state, not individual daily schedules, journeys, transactions or physical simulations. Evaluate curated reusable eligible events at controlled fictional-time intervals with bounded significant changes, no offline advancement, durable history, story compatibility protection and communications derived from recorded events. Exact scheduling, eligibility, conflict resolution, state schemas and event limits remain open.
