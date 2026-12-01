@@ -1,0 +1,32 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>F02b-1</title><style>body{font:17px system-ui;max-width:760px;margin:24px auto;padding:16px}pre{white-space:pre-wrap;line-height:1.6}</style><h1>F02b-1 — Regional loading</h1><p>Isolated test. No campaign storage accessed.</p><pre id="out">Running…</pre><script type="module">
+import {validateDirectory} from './f02/validate.mjs';
+const ok=(v,m='assertion failed')=>{if(!v)throw Error(m)};
+const base=new URL('./f02/',location.href), calls=[];
+async function json(name){calls.push(name);const r=await fetch(new URL(name,base),{cache:'no-store'});ok(r.ok,'HTTP '+r.status);return r.json()}
+function validate(p,d,shared,id){const s=d.systems.find(x=>x.id===id);ok(p&&p.schema===1&&s&&p.id===id&&p.version===s.version,'identity/version');ok(Array.isArray(p.locations)&&p.locations.length&&Array.isArray(p.people),'invalid collections');const ids=[...p.locations,...p.people].map(x=>x.id);ok(new Set(ids).size===ids.length&&ids.every(x=>typeof x==='string'&&x.startsWith(id+':')),'entity identity');for(const l of p.locations)ok(shared.commodities.includes(l.commodity),'commodity');for(const n of p.people)ok(p.locations.some(l=>l.id===n.location),'location');return p}
+let directory,shared,active=null;
+async function load(id,filename){const entry=directory.systems.find(x=>x.id===id);ok(entry,'unknown system');const p=await json(filename||id+'-v'+entry.version+'.json');return validate(p,directory,shared,id)}
+async function activate(id,filename){const p=await load(id,filename);active=p;return p}
+const out=document.querySelector('#out'), results=[];
+async function test(n,f){try{ok(await f());results.push('PASS '+n)}catch(e){results.push('FAIL '+n+' — '+e.message)}out.textContent=results.join('\n')}
+async function rejects(f){try{await f();return false}catch{return true}}
+try{
+await test('01 fetch directory',async()=>{directory=validateDirectory(await json('directory-v1.json'));return directory.systems.length===2});
+await test('02 fetch shared definitions',async()=>{shared=await json('shared.json');return Array.isArray(shared.commodities)&&shared.commodities.includes('food')});
+await test('03 no regional requests at startup',()=>calls.length===2);
+await test('04 load A on demand',async()=> (await activate('a')).id==='a');
+await test('05 B not requested yet',()=>!calls.includes('b-v1.json'));
+await test('06 load B on demand',async()=> (await activate('b')).id==='b');
+await test('07 unknown system no network request',async()=>{const n=calls.length;return await rejects(()=>activate('z'))&&calls.length===n});
+await test('08 missing file preserves active region',async()=>{const p=active;return await rejects(()=>activate('a','missing-f02b.json'))&&active===p});
+await test('09 malformed JSON preserves active region',async()=>{const p=active;return await rejects(()=>activate('a','validate.mjs'))&&active===p});
+await test('10 wrong package identity preserves active region',async()=>{const p=active;return await rejects(()=>activate('a','b-v1.json'))&&active===p});
+await test('11 wrong version rejected',async()=>{const p=await load('a');return await rejects(()=>Promise.resolve(validate({...p,version:99},directory,shared,'a')))});
+await test('12 shared commodity validation',async()=>{const p=await load('a');return await rejects(()=>Promise.resolve(validate(p,directory,{commodities:[]},'a')))});
+await test('13 retry valid destination',async()=> (await activate('a')).id==='a');
+await test('14 expanded directory loads independently',async()=>{directory=validateDirectory(await json('directory-v2.json'));return directory.systems.length===3&&active.id==='a'});
+await test('15 new C loads without engine change',async()=> (await activate('c')).id==='c');
+await test('16 original A remains loadable',async()=> (await activate('a')).id==='a');
+out.textContent+='\n\n'+results.filter(x=>x.startsWith('PASS')).length+'/16 passed';
+}catch(e){out.textContent+='\nSetup error: '+e.message}
+</script>
