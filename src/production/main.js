@@ -1,0 +1,10 @@
+import './style.css';
+import { release } from './release.js';
+const app = document.querySelector('#app');
+const heading = document.createElement('h1');
+heading.textContent = 'Farpoint Rift';
+const status = document.createElement('p');
+status.textContent = 'Production foundation — ' + release.increment;
+const detail = document.createElement('p');
+detail.textContent = 'The opening experience is under development. No campaign has been created.';
+app.append(heading, status, detail);
