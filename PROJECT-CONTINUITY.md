@@ -113,3 +113,6 @@ Branch production-p01; native Vite application, versioned content envelopes and 
 
 ## P01b creative design accepted
 Avelis and Kareth geography and seven developed destinations approved. World Bible v1.8 records canon. Content JSON implementation and verification remain pending; no graphics or gameplay changes. Next creative scope P01c character library and persistent identities.
+
+## P01c species direction accepted
+User approved P01c subdivision (species, identity, graphical components, population integration) and flexible species artwork guided by World Bible. Tavren revised to upright bipedal mammalian anatomy; six-legged design retired. World Bible v1.9 records approval. Existing F03c native character protocol remains the reference, but old Tavren geometry is superseded. Proposed P01c-1a production gallery: four individuals per species, full figures and portraits, pending implementation approval. No graphics or code changed.
