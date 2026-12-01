@@ -1,0 +1,11 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {pools} from '../src/production/content/character-pools.js';
+import {createCharacter,validateCharacter} from '../src/production/content/character-identity.js';
+import {samples,species} from '../src/production/characters.js';
+const fixture=(p=samples[0])=>{const {id,name,role,outfit,...appearance}=p;return {id:'avelis:test-person',identity:{givenName:'Test',familyName:null,species:p.species,age:35,appearance},background:{birthplace:'avelis:merath',elements:['station-raised'],previousEmployment:['maintenance'],history:[]},personality:['cautious','compassionate'],expertise:[{discipline:'engineering',proficiency:3}],aspirations:[{goal:'own-ship',status:'active'}],relationships:[]}};
+test('approved pool quantities and unique entries',()=>{for(const s of species)for(const k of ['given','family'])assert.equal(new Set(pools.names[s][k]).size,30);for(const [k,n] of Object.entries({personality:24,expertise:12,background:20,aspirations:20,relationships:10}))assert.equal(new Set(pools[k]).size,n)});
+test('common structure accepts all species and round trips',()=>{for(const p of samples){const c=createCharacter(fixture(p));assert.deepEqual(validateCharacter(JSON.parse(JSON.stringify(c))),c)}});
+test('rejects incompatible appearance and traits',()=>{const c=fixture();c.identity.appearance.species='Tavren';assert.throws(()=>createCharacter(c));const d=fixture();d.personality=['reserved','outgoing'];assert.throws(()=>createCharacter(d))});
+test('rejects invalid expertise and self relationships',()=>{const c=fixture();c.expertise[0].proficiency=6;assert.throws(()=>createCharacter(c));const d=fixture();d.relationships=[{personId:d.id,category:'friend',history:[]}];assert.throws(()=>createCharacter(d))});
+test('saved identity independent of source and pool expansion',()=>{const d=fixture();const c=createCharacter(d);d.identity.givenName='Changed';const expanded=structuredClone(pools);expanded.names.Human.given.push('New');assert.equal(c.identity.givenName,'Test');assert.deepEqual(validateCharacter(JSON.parse(JSON.stringify(c))),c)});
