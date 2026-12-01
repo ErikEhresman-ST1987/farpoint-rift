@@ -9,7 +9,7 @@ export function validateDirectory(d) {
   require(record(d) && d.schema === 1 && Array.isArray(d.systems), 'Invalid directory');
   const map = new Map();
   for (const s of d.systems) {
-    require(record(s) && typeof s.id === 'string' && slug.test(s.id) && version(s.version) && Array.isArray(s.links), 'Invalid system');
+    require(record(s) && typeof s.id === 'string' && slug.test(s.id) && s.id !== 'shared' && version(s.version) && Array.isArray(s.links), 'Invalid system');
     require(!map.has(s.id), 'Duplicate system');
     map.set(s.id,s);
   }
