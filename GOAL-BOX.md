@@ -1,5 +1,5 @@
 # Farpoint Rift — Goal Box
-Version 1.11 | 2026-11-30 | Authoritative creative direction; not implementation approval.
+Version 1.12 | 2026-11-30 | Authoritative creative direction; not implementation approval.
 
 ## Identity and priorities
 Personal, mobile-first, local-ownership-first, nonlethal space-frontier adventure. The player personally undertakes adventures as an independent captain; the ship is home, crew are independent people, the universe is a community. Exploration, discovery, helping others and relationships are central. Inspirations: Galaxy on Fire 2, Halcyon 6, Idle World presentation, original Farpoint Rift, Knight Rider/Tracker episodic tone. Adventure over grinding, discovery over checklists, freedom over urgency, continuity over completion. No lethal player weapons; genuine danger exists. The captain begins as a station maintenance worker receiving a modest ship from a living uncle who remains a recurring contact. No fixed profession. WORLD-BIBLE.md governs fictional canon.
@@ -52,6 +52,8 @@ Optional NPC-managed commercial, research and engineering partnerships; captain 
 
 ## Living universe — approved conditional direction
 Controlled dynamic development (Option B), conditional on feasibility proof: moderate ordinary changes and occasional justified extensive transformations. Persistent NPCs and independent captains may relocate, change careers, undertake activities, discover sites, upgrade ships, experience setbacks or retire. Businesses may open, expand, struggle or close; settlements, science, social conditions and environmental resources may evolve independently of the player. Development is not always growth. Maintain meaningful state and apply curated contextual events at bounded fictional-time intervals, not continuous daily activity simulation. Preserve identities, history and active story consistency. News, messages, reports, rumors and direct observation reveal actual changes selectively; no omniscient or overwhelming feed. Some places remain stable. Expand complexity only after successful testing; retain simpler working capabilities if advanced changes prove impractical.
+
+Explicit boundary: controlled dynamic universe, not background simulation. No running universe timers or continuous NPC, ship, economic or construction processes. Meaningful action-triggered checkpoints evaluate bounded curated development events and persist their outcomes; no processing while away. Protect existing campaigns during content expansion.
 
 ## Time and mission deadlines
 Approved action-based fictional clock: meaningful actions such as travel, repairs, installation, expeditions, jobs and lengthy investigations may advance time; reading, deliberation, menus and absence do not. No overall deadline. Selected missions may have deadlines grounded in circumstances; communicate known deadlines before acceptance. Missed deadlines may produce partial success, complications, lost opportunities or follow-up stories rather than a uniform failure. Time may support payroll and contextual world evolution without continuous simulation. Exact durations, units, deadline boundary rules and event scheduling remain open.
