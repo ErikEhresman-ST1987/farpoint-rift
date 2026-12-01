@@ -116,3 +116,6 @@ Avelis and Kareth geography and seven developed destinations approved. World Bib
 
 ## P01c species direction accepted
 User approved P01c subdivision (species, identity, graphical components, population integration) and flexible species artwork guided by World Bible. Tavren revised to upright bipedal mammalian anatomy; six-legged design retired. World Bible v1.9 records approval. Existing F03c native character protocol remains the reference, but old Tavren geometry is superseded. Proposed P01c-1a production gallery: four individuals per species, full figures and portraits, pending implementation approval. No graphics or code changed.
+
+## P01c-1a production species gallery — visual acceptance
+Commit 6f359b8e01fb24dfb6c151773db5b46e324994cf; workflow 46753406400 status completed/success. User confirmed P01c-1a displays, all 20 characters, appearance accepted including revised bipedal Tavren, full/portrait switching, clothing selection, animation and smooth scrolling. Native SVG renderer reused from accepted feasibility with revised Tavren; samples are not canonical inhabitants. Clothing currently palette replacement, not garment geometry. Persistent identities and regional JSON remain pending. Next P01c-2 identity/personality/expertise/background design.
