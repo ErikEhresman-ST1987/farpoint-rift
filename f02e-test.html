@@ -1,0 +1,50 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>F02e-1</title><style>body{font:17px system-ui;max-width:760px;margin:24px auto;padding:16px}pre{white-space:pre-wrap;line-height:1.6}</style><h1>F02e-1 — Integrated regional stress</h1><p>Temporary database and cache. Keep page open.</p><button id="run">Run tests</button><pre id="out">Ready</pre><p id="view"></p><p><a href="f02b-test.html">F02b regression</a> · <a href="f02c-test.html">F02c regression</a> · <a href="f02d-test.html">F02d regression</a></p><script type="module">
+import {validateDirectory} from './f02/validate.mjs';
+const ok=(v,m='assertion failed')=>{if(!v)throw Error(m)};
+const base=new URL('./f02/',location.href), calls=[];
+async function json(name){calls.push(name);const r=await fetch(new URL(name,base),{cache:'no-store'});ok(r.ok,'HTTP '+r.status);return r.json()}
+function validate(p,d,shared,id){const s=d.systems.find(x=>x.id===id);ok(p&&p.schema===1&&s&&p.id===id&&p.version===s.version,'identity/version');ok(Array.isArray(p.locations)&&p.locations.length&&Array.isArray(p.people),'invalid collections');const ids=[...p.locations,...p.people].map(x=>x.id);ok(new Set(ids).size===ids.length&&ids.every(x=>typeof x==='string'&&x.startsWith(id+':')),'entity identity');for(const l of p.locations)ok(shared.commodities.includes(l.commodity),'commodity');for(const n of p.people)ok(p.locations.some(l=>l.id===n.location),'location');return p}
+let directory,shared,active=null;
+async function load(id,filename){const entry=directory.systems.find(x=>x.id===id);ok(entry,'unknown system');const p=await json(filename||id+'-v'+entry.version+'.json');return validate(p,directory,shared,id)}
+
+const request=r=>new Promise((resolve,reject)=>{r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error)});
+function open(name){return new Promise((resolve,reject)=>{const r=indexedDB.open(name,1);r.onupgradeneeded=()=>r.result.createObjectStore('campaign');r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error);r.onblocked=()=>reject(Error('blocked'))})}
+function transact(db,fn){return new Promise((resolve,reject)=>{const t=db.transaction('campaign','readwrite',{durability:'strict'}),s=t.objectStore('campaign');let result,error;t.oncomplete=()=>resolve(result);t.onabort=()=>reject(error||t.error||Error('aborted'));const r=s.get('current');r.onsuccess=()=>{try{result=fn(s,r.result,t)}catch(e){error=e;t.abort()}}})}
+
+const read=(db,key='current')=>request(db.transaction('campaign').objectStore('campaign').get(key));
+const initial={revision:0,location:'a',fuel:10000,day:1,credits:5000,receipts:[],relationships:{'a:merchant':7},discoveries:['a:station'],completed:['a:delivery']};
+const eq=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+const out=document.querySelector('#out'),results=[];
+let db,busy=false;
+function eligible(s,a){ok(s.revision===a.revision,'stale revision');ok(directory.systems.find(x=>x.id===s.location)?.links.includes(a.destination),'invalid route');ok(s.fuel>=20,'insufficient fuel')}
+function duplicate(s,a){const r=s.receipts.find(x=>x.id===a.id);if(!r)return false;ok(eq(r,a),'receipt conflict');return true}
+async function travel(a,{filename,abort=false,loadFn=load}={}){
+ok(!busy,'travel busy');busy=true;
+try{ok(typeof a.id==='string'&&a.id.length>0,'invalid id');const before=await read(db);if(duplicate(before,a))return 'duplicate';eligible(before,a);const p=await loadFn(a.destination,filename);const result=await transact(db,(store,current,t)=>{if(duplicate(current,a))return 'duplicate';eligible(current,a);const n=structuredClone(current);n.location=a.destination;n.fuel-=20;n.day++;n.revision++;n.receipts.push(structuredClone(a));store.put(current,'previous');store.put(n,'current');if(abort)t.abort();return 'committed'});if(result==='committed'){active=null;present(p);}return result}finally{busy=false}}
+async function test(n,f){try{ok(await f());results.push('PASS '+n)}catch(e){results.push('FAIL '+n+' — '+e.message)}out.textContent=results.join('\n')}
+async function rejects(f){try{await f();return false}catch{return true}}
+async function unchanged(f){const c=await read(db),p=await read(db,'previous'),v=active;return await rejects(f)&&eq(c,await read(db))&&eq(p,await read(db,'previous'))&&active===v}
+const a=(id,revision,destination)=>({id,revision,destination});
+
+const name='farpoint-f02e-'+crypto.randomUUID();
+let cache,network=true,downloads=0;
+const key=(id,v)=>new URL(id+'-v'+v+'.json',base).href;
+async function cachedLoad(id){const entry=directory.systems.find(x=>x.id===id);ok(entry,'unknown system');const url=key(id,entry.version);let hit=await cache.match(url);if(hit){try{return validate(await hit.json(),directory,shared,id)}catch{await cache.delete(url)}}ok(network,'injected unavailable network');downloads++;const p=await load(id,'stress-'+id+'.json');try{await cache.put(url,new Response(JSON.stringify(p),{headers:{'Content-Type':'application/json'}}))}catch{}return p}
+const go=(id,rev,dest)=>travel(a(id,rev,dest),{loadFn:cachedLoad});
+const history=s=>[s.relationships,s.discoveries,s.completed];
+
+let failPresentation=false;
+function present(p){if(failPresentation)throw Error('injected presentation failure');document.querySelector('#view').textContent=p.id+' — '+p.people.length+' characters';active=p}
+const timing=[];
+async function timed(fn){const t=performance.now();await fn();return performance.now()-t}
+document.querySelector('#run').onclick=async()=>{document.querySelector('#run').disabled=true;try{
+directory=validateDirectory(await json('directory-v2.json'));shared=await json('shared.json');db=await open(name);cache=await caches.open(name);await transact(db,s=>s.put(initial,'current'));
+for(const [id,n,l] of [['a',100,10],['b',1000,50],['c',10000,100]]){await test('package '+id+' size and cache',async()=>{let p;const cold=await timed(async()=>{p=await cachedLoad(id)});const count=downloads;const warm=await timed(async()=>{p=await cachedLoad(id)});timing.push(id+': '+new TextEncoder().encode(JSON.stringify(p)).length+' bytes; fetch+validate+cache '+cold.toFixed(1)+' ms; cache+validate '+warm.toFixed(1)+' ms');return p.people.length===n&&p.locations.length===l&&downloads===count})}
+present(await cachedLoad('a'));
+await test('60 repeated travel commits',async()=>{const times=[];for(let i=0;i<60;i++){const dest=['b','c','b','a'][i%4];times.push(await timed(async()=>ok(await go('trip'+i,i,dest)==='committed')));ok(active.id===dest)}times.sort((a,b)=>a-b);timing.push('Travel median '+times[30].toFixed(1)+' ms; p95 '+times[56].toFixed(1)+' ms; max '+times[59].toFixed(1)+' ms');const s=await read(db);return s.revision===60&&s.fuel===8800&&s.day===61&&s.location==='a'&&downloads===3&&eq(history(s),history(initial))});
+await test('post-commit presentation failure',async()=>{failPresentation=true;const rejected=await rejects(()=>go('failure',60,'b'));failPresentation=false;const s=await read(db);return rejected&&active===null&&s.location==='b'&&s.revision===61&&s.fuel===8780&&s.day===62});
+await test('recover presentation from saved state without charge',async()=>{const s=await read(db);present(await cachedLoad(s.location));return active.id==='b'&&eq(s,await read(db))&&await go('failure',60,'b')==='duplicate'&&eq(s,await read(db))});
+await test('reopen preserves campaign and checkpoint',async()=>{const s=await read(db),p=await read(db,'previous');db.close();db=await open(name);present(await cachedLoad(s.location));return eq(s,await read(db))&&eq(p,await read(db,'previous'))&&eq(history(s),history(initial))});
+out.textContent+='\n\n'+timing.join('\n')+'\n\n'+results.filter(x=>x.startsWith('PASS')).length+'/7 passed';
+}catch(e){out.textContent+='\nSetup error: '+e.message}finally{if(db)db.close();await request(indexedDB.deleteDatabase(name));await caches.delete(name)}};
+</script>
