@@ -1,0 +1,1 @@
+const {Story}=require('inkjs');const pkg=require('./compiled.json');window.F04Ink={Story,pkg};
