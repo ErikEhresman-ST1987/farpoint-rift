@@ -1,10 +1,10 @@
 # Farpoint Rift — World Bible
-Version 1.7 | 2026-11-30
+Version 1.8 | 2026-12-01
 Consolidates November 8 v0.1 and November 9 addendum with revised Goal Box. Accepted direction below; proposals and open questions explicitly marked. Not implementation authorization.
 
 ## Premise and geography
 A phenomenon mistaken for a black hole was accidentally traversed by humans. The Rift is a stable network of natural wormholes connecting extraordinarily distant systems within the same galaxy. Multiple entrances can exist in a system. Ordinary FTL engines access wormholes when correctly tuned; no dedicated Rift engine required. Different passages may require different tuning; new passages are generally discovered or made accessible, not created. Conventional FTL could reach remote systems but may take years or far longer; exceptional arrivals possible. Advanced sublight propulsion within systems. Discovery chronology, tuning interface, exact maps, speeds and durations open.
-Initial playable region approximately twelve handcrafted systems, six developed and six sparse/frontier, expanding toward 20–30. Planets, orbital stations, settlements, moon installations, asteroid mines, research facilities and unexplored sites have distinctive purposes and needs. Survey, scanning, travelers and stories reveal destinations. New regions extend the same universe. No exact system names or topology established. Handcrafted geography and stories coexist with controlled assembly of ordinary locations, inhabitants, vessels and objects from curated compatible pools. Generated identities persist; important narrative entities may be individually authored.
+Initial playable region approximately twelve handcrafted systems, six developed and six sparse/frontier, expanding toward 20–30. Planets, orbital stations, settlements, moon installations, asteroid mines, research facilities and unexplored sites have distinctive purposes and needs. Survey, scanning, travelers and stories reveal destinations. New regions extend the same universe. Initial two-system geography established in the approved starting region section below. Handcrafted geography and stories coexist with controlled assembly of ordinary locations, inhabitants, vessels and objects from curated compatible pools. Generated identities persist; important narrative entities may be individually authored.
 
 ## Five intelligent species
 Humans are newest arrivals, not dominant. Other populations are frontier offshoots of distant civilizations, not necessarily indigenous or local empires.
@@ -46,3 +46,12 @@ Recognizable ship-specific console/viewscreen remains a design reference; exact 
 
 ## Open worldbuilding register
 Discovery chronology, route topology, species detailed anatomy/cultures/languages, settlement names and economies, local agreements/security, uncle and opening contacts, ship families, goods, pirate groups, hazards, first story arcs, survey mysteries and exact fictional travel times. Preserve established facts; do not canonize illustrative examples. Expand this document or linked content records only when warranted.
+
+## Approved starting region — P01b
+Established systems generally have 3–5 developed destinations, developing 2–3, frontier 1–2, exploratory 0–2, unexplored zero; flexible guidelines, not generation rules. Natural bodies do not count toward installation totals. Handcrafted permanent natural geography; installations may develop, close or be repurposed through controlled events. Known bodies need not be fully explored; multiple discoverable sites may exist. New Rift connections may be discovered.
+
+### Avelis
+Older Velari settlement, now multicultural with all five species. Stable yellow star. Varen hot rocky inner planet; Merath ocean-rich habitable original settlement and agricultural/cultural center; Talora (Merath's moon); Kestrel Belt; Orenna gas giant with three moons; Selun cold outer planet. Five developed destinations: Merath settlement, Meridian Station (commercial orbital station around Merath, captain's former workplace and opening location), Halden Works (engineering station near Kestrel Belt), Kestrel Mining Base (in belt), Talora Observatory (on Talora). Established independent community, reliable but imperfect services.
+
+### Kareth
+Younger frontier community founded by independent Draketh prospectors, subsequently multicultural. Orange dwarf star; Tarek barren rocky inner planet; Drenak Belt mineral-rich asteroid field; Vessara cold terrestrial planet with two moons; Neral gas giant with four moons; sparsely surveyed outer icy debris field. Two installations: Waypost Station orbiting Vessara (supplies, basic repair, accommodation, commerce, local administration), Drenak Mining Base in belt (extraction, limited processing, freight). No major engineering center, advanced medical facility or established agricultural settlement. Imports food, medicine, equipment and personnel; exports minerals to Avelis. Reciprocal Rift passage connects Avelis and Kareth. Exact orbital distances, travel durations, mineral composition, moon names and discoveries remain open. All above geography and names approved by user.
