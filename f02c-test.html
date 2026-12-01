@@ -1,0 +1,49 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>F02c-1</title><style>body{font:17px system-ui;max-width:760px;margin:24px auto;padding:16px}pre{white-space:pre-wrap;line-height:1.6}</style><h1>F02c-1 — Safe travel</h1><p>Isolated temporary database. No real campaign accessed.</p><pre id="out">Running…</pre><script type="module">
+import {validateDirectory} from './f02/validate.mjs';
+const ok=(v,m='assertion failed')=>{if(!v)throw Error(m)};
+const base=new URL('./f02/',location.href), calls=[];
+async function json(name){calls.push(name);const r=await fetch(new URL(name,base),{cache:'no-store'});ok(r.ok,'HTTP '+r.status);return r.json()}
+function validate(p,d,shared,id){const s=d.systems.find(x=>x.id===id);ok(p&&p.schema===1&&s&&p.id===id&&p.version===s.version,'identity/version');ok(Array.isArray(p.locations)&&p.locations.length&&Array.isArray(p.people),'invalid collections');const ids=[...p.locations,...p.people].map(x=>x.id);ok(new Set(ids).size===ids.length&&ids.every(x=>typeof x==='string'&&x.startsWith(id+':')),'entity identity');for(const l of p.locations)ok(shared.commodities.includes(l.commodity),'commodity');for(const n of p.people)ok(p.locations.some(l=>l.id===n.location),'location');return p}
+let directory,shared,active=null;
+async function load(id,filename){const entry=directory.systems.find(x=>x.id===id);ok(entry,'unknown system');const p=await json(filename||id+'-v'+entry.version+'.json');return validate(p,directory,shared,id)}
+
+const request=r=>new Promise((resolve,reject)=>{r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error)});
+function open(name){return new Promise((resolve,reject)=>{const r=indexedDB.open(name,1);r.onupgradeneeded=()=>r.result.createObjectStore('campaign');r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error);r.onblocked=()=>reject(Error('blocked'))})}
+function transact(db,fn){return new Promise((resolve,reject)=>{const t=db.transaction('campaign','readwrite',{durability:'strict'}),s=t.objectStore('campaign');let result,error;t.oncomplete=()=>resolve(result);t.onabort=()=>reject(error||t.error||Error('aborted'));const r=s.get('current');r.onsuccess=()=>{try{result=fn(s,r.result,t)}catch(e){error=e;t.abort()}}})}
+
+const read=(db,key='current')=>request(db.transaction('campaign').objectStore('campaign').get(key));
+const initial={revision:0,location:'a',fuel:80,day:1,credits:5000,receipts:[]};
+const eq=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+const out=document.querySelector('#out'),results=[];
+let db,busy=false;
+function eligible(s,a){ok(s.revision===a.revision,'stale revision');ok(directory.systems.find(x=>x.id===s.location)?.links.includes(a.destination),'invalid route');ok(s.fuel>=20,'insufficient fuel')}
+function duplicate(s,a){const r=s.receipts.find(x=>x.id===a.id);if(!r)return false;ok(eq(r,a),'receipt conflict');return true}
+async function travel(a,{filename,abort=false,loadFn=load}={}){
+ok(!busy,'travel busy');busy=true;
+try{ok(typeof a.id==='string'&&a.id.length>0,'invalid id');const before=await read(db);if(duplicate(before,a))return 'duplicate';eligible(before,a);const p=await loadFn(a.destination,filename);const result=await transact(db,(store,current,t)=>{if(duplicate(current,a))return 'duplicate';eligible(current,a);const n=structuredClone(current);n.location=a.destination;n.fuel-=20;n.day++;n.revision++;n.receipts.push(structuredClone(a));store.put(current,'previous');store.put(n,'current');if(abort)t.abort();return 'committed'});if(result==='committed')active=p;return result}finally{busy=false}}
+async function test(n,f){try{ok(await f());results.push('PASS '+n)}catch(e){results.push('FAIL '+n+' — '+e.message)}out.textContent=results.join('\n')}
+async function rejects(f){try{await f();return false}catch{return true}}
+async function unchanged(f){const c=await read(db),p=await read(db,'previous'),v=active;return await rejects(f)&&eq(c,await read(db))&&eq(p,await read(db,'previous'))&&active===v}
+const a=(id,revision,destination)=>({id,revision,destination});
+const name='farpoint-f02c-'+crypto.randomUUID();
+try{directory=validateDirectory(await json('directory-v2.json'));shared=await json('shared.json');db=await open(name);await transact(db,s=>s.put(initial,'current'));active=await load('a');
+await test('01 initial state',async()=>eq(await read(db),initial)&&active.id==='a');
+await test('02 invalid route no download',async()=>{const n=calls.length;return await unchanged(()=>travel(a('x',0,'c')))&&calls.length===n});
+await test('03 missing destination',()=>unchanged(()=>travel(a('x',0,'b'),{filename:'missing-f02c.json'})));
+await test('04 malformed destination',()=>unchanged(()=>travel(a('x',0,'b'),{filename:'validate.mjs'})));
+await test('05 wrong identity',()=>unchanged(()=>travel(a('x',0,'b'),{filename:'a-v1.json'})));
+await test('06 injected network rejection',()=>unchanged(()=>travel(a('x',0,'b'),{loadFn:async()=>{throw Error('network failure')}})));
+await test('07 forced transaction abort',()=>unchanged(()=>travel(a('x',0,'b'),{abort:true})));
+await test('08 retry commits all fields',async()=>{const r=await travel(a('x',0,'b')),s=await read(db);return r==='committed'&&s.location==='b'&&s.fuel===60&&s.day===2&&s.credits===5000&&s.revision===1&&active.id==='b'&&eq(await read(db,'previous'),initial)});
+await test('09 duplicate no charge or fetch',async()=>{const s=await read(db),n=calls.length;return await travel(a('x',0,'b'))==='duplicate'&&eq(s,await read(db))&&calls.length===n});
+await test('10 conflicting receipt rejected',()=>unchanged(()=>travel(a('x',0,'a'))));
+await test('11 stale request rejected',()=>unchanged(()=>travel(a('y',0,'a'))));
+await test('12 concurrent requests only one commit',async()=>{const r=await Promise.allSettled([travel(a('y',1,'c')),travel(a('z',1,'a'))]);const s=await read(db);return r[0].status==='fulfilled'&&r[1].status==='rejected'&&s.location==='c'&&s.fuel===40&&s.day===3&&s.revision===2&&active.id==='c'});
+await test('13 revalidate after asynchronous load',async()=>{const v=active;const r=await rejects(()=>travel(a('q',2,'b'),{loadFn:async(id)=>{const p=await load(id);await transact(db,(s,c)=>{c.revision++;c.credits++;s.put(c,'current')});return p}}));const s=await read(db);return r&&s.location==='c'&&s.fuel===40&&s.day===3&&s.credits===5001&&s.revision===3&&active===v});
+await test('14 successful return',async()=>await travel(a('r',3,'b'))==='committed'&&(await read(db)).fuel===20&&active.id==='b');
+await test('15 final fuel use',async()=>await travel(a('s',4,'a'))==='committed'&&(await read(db)).fuel===0);
+await test('16 insufficient fuel no download',async()=>{const n=calls.length;return await unchanged(()=>travel(a('t',5,'b')))&&calls.length===n});
+await test('17 reopen and rebuild active region',async()=>{const c=await read(db),p=await read(db,'previous');db.close();db=await open(name);active=await load((await read(db)).location);return eq(c,await read(db))&&eq(p,await read(db,'previous'))&&active.id===c.location});
+out.textContent+='\n\n'+results.filter(x=>x.startsWith('PASS')).length+'/17 passed';
+}catch(e){out.textContent+='\nSetup error: '+e.message}finally{if(db)db.close();await request(indexedDB.deleteDatabase(name))}
+</script>
