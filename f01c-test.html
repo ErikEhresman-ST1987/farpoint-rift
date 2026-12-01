@@ -1,0 +1,51 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>F01c-1</title><style>body{font:17px system-ui;max-width:740px;margin:24px auto;padding:16px}pre{white-space:pre-wrap;line-height:1.6}button,input{font:inherit;margin:8px 0;padding:8px}</style><h1>F01c-1 — Backup and compatibility</h1><p>Temporary test data only. No real campaign accessed.</p><pre id="out">Running…</pre><h2>Manual file roundtrip</h2><button id="export" disabled>Download test backup</button><p>After downloading, select that file below.</p><input id="file" type="file" accept=".json,application/json" disabled><pre id="manual"></pre><script type="module">
+import {createBackupEnvelope,serializeBackup,downloadJsonFile,parseJsonFile} from './f01c-backup-file.js';
+const appId='farpoint-rift-f01c-test', maxBytes=2*1024*1024;
+const ok=(v,m='assertion failed')=>{if(!v)throw Error(m)};
+const eq=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+const int=n=>Number.isSafeInteger(n)&&n>=0;
+const fixture=()=>({schema:1,credits:4800,revision:3,location:'a',crew:['p1'],equipment:['e1'],locations:['a','b'],people:['p1'],stories:[{id:'s1',status:'completed'}]});
+const registry={locations:['a','b','c'],people:['p1','p2'],stories:['s1','s2'],equipment:['e1']};
+function ids(a,allowed){ok(Array.isArray(a)&&a.every(x=>typeof x==='string'&&allowed.includes(x))&&new Set(a).size===a.length,'invalid ids')}
+function validate(s){ok(s&&[1,2].includes(s.schema)&&int(s.credits)&&int(s.revision),'invalid schema or numbers');for(const k of ['locations','people','equipment'])ids(s[k],registry[k]);ids(s.crew,s.people);ok(s.locations.includes(s.location),'invalid location');ok(Array.isArray(s.stories),'missing stories');ids(s.stories.map(x=>x.id),registry.stories);ok(s.stories.every(x=>['completed','available'].includes(x.status)),'invalid progress');if(s.schema===2)ok(int(s.day)&&s.day>=1,'invalid day');return s}
+function migrate(s){validate(s);const n=structuredClone(s);if(n.schema===1){n.schema=2;n.day=1}for(const k of ['locations','people'])for(const id of registry[k])if(!n[k].includes(id))n[k].push(id);for(const id of registry.stories)if(!n.stories.some(x=>x.id===id))n.stories.push({id,status:'available'});return validate(n)}
+const envelope=s=>createBackupEnvelope({appId,formatVersion:1,data:s});
+const file=b=>new File([serializeBackup(b)],'test.json',{type:'application/json'});
+async function candidate(f){const b=await parseJsonFile(f,{maxBytes});ok(b&&b.app===appId&&b.formatVersion===1&&typeof b.createdAt==='string'&&Number.isFinite(Date.parse(b.createdAt)),'invalid envelope');return migrate(b.data)}
+const req=r=>new Promise((resolve,reject)=>{r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error)});
+const name='farpoint-f01c-'+crypto.randomUUID();
+async function open(){const r=indexedDB.open(name,1);r.onupgradeneeded=()=>r.result.createObjectStore('campaign');return req(r)}
+let db;
+const read=(key='current')=>req(db.transaction('campaign').objectStore('campaign').get(key));
+function replace(n,abort=false){validate(n);return new Promise((resolve,reject)=>{const t=db.transaction('campaign','readwrite',{durability:'strict'}),s=t.objectStore('campaign');t.oncomplete=resolve;t.onabort=()=>reject(t.error||Error('aborted'));const r=s.get('current');r.onsuccess=()=>{if(r.result!==undefined)s.put(r.result,'previous');s.put(n,'current');if(abort)t.abort()}})}
+async function restore(f,abort=false){const n=await candidate(f);await replace(n,abort);ok(eq(n,await read()),'readback mismatch');return n}
+const out=document.querySelector('#out'), manual=document.querySelector('#manual'), exp=document.querySelector('#export'), inp=document.querySelector('#file');
+const results=[];async function test(n,f){try{ok(await f());results.push('PASS '+n)}catch(e){results.push('FAIL '+n+' — '+e.message)}out.textContent=results.join('\n')}
+async function rejects(p){try{await p;return false}catch{return true}}
+async function safeReject(f){const c=await read(),p=await read('previous');return await rejects(restore(f))&&eq(c,await read())&&eq(p,await read('previous'))}
+try{db=await open();const old=fixture(), b=envelope(old), expected=migrate(old);await replace({...expected,credits:100});
+await test('01 envelope',()=>b.app===appId&&b.formatVersion===1&&eq(b.data,old));
+await test('02 serialization',()=>eq(JSON.parse(serializeBackup(b)),b));
+await test('03 file parse',async()=>eq(await parseJsonFile(file(b)),b));
+await test('04 restore',async()=>eq(await restore(file(b)),expected)&&eq(await read(),expected));
+await test('05 finances',async()=> (await read()).credits===4800);
+await test('06 crew and equipment',async()=>{const s=await read();return eq(s.crew,old.crew)&&eq(s.equipment,old.equipment)});
+await test('07 completed adventure',async()=> (await read()).stories[0].status==='completed');
+await test('08 malformed JSON',()=>safeReject(new File(['{bad'],'bad.json')));
+await test('09 unrelated app',()=>safeReject(file({...b,app:'other'})));
+await test('10 future schema',()=>safeReject(file(envelope({...old,schema:99}))));
+await test('11 missing required data',()=>{const n=fixture();delete n.credits;return safeReject(file(envelope(n)))});
+await test('12 duplicate IDs',()=>safeReject(file(envelope({...old,people:['p1','p1']}))));
+await test('13 oversized file',()=>safeReject(new File(['x'.repeat(maxBytes+1)],'large.json')));
+await test('14 aborted restore preserves both snapshots',async()=>{const c=await read(),p=await read('previous');return await rejects(restore(file(envelope({...old,credits:999})),true))&&eq(c,await read())&&eq(p,await read('previous'))});
+await test('15 schema migration',()=>expected.schema===2&&expected.day===1&&old.schema===1);
+await test('16 additive locations',()=>eq(expected.locations,['a','b','c'])&&expected.location===old.location);
+await test('17 additive people and adventures',()=>eq(expected.people,['p1','p2'])&&eq(expected.stories,[{id:'s1',status:'completed'},{id:'s2',status:'available'}]));
+await test('18 database reopen',async()=>{db.close();db=await open();return eq(await read(),expected)});
+out.textContent+='\n\n'+results.filter(x=>x.startsWith('PASS')).length+'/18 passed';
+exp.disabled=false;inp.disabled=false;
+exp.onclick=()=>downloadJsonFile(envelope(expected),'farpoint-f01c-test.json');
+inp.onchange=async()=>{try{const n=await candidate(inp.files[0]);ok(eq(n,expected),'not the exported test campaign');if(!confirm('Replace temporary test campaign?'))return;await replace({...expected,credits:1});await restore(inp.files[0]);manual.textContent='PASS manual file import and database readback';}catch(e){manual.textContent='FAIL '+e.message}};
+window.addEventListener('pagehide',()=>{db.close();indexedDB.deleteDatabase(name)});
+}catch(e){out.textContent+='\nSetup error: '+e.message}
+</script>
