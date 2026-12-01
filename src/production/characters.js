@@ -7,6 +7,7 @@ const hair={short:'M70 79L68 56Q70 34 100 34Q132 34 133 60L128 77 120 55 108 59 
 Object.assign(hair,{cropped:'M70 65L70 51Q100 25 130 51L130 65 119 53 81 53Z',long:'M68 104L62 62Q62 29 100 29Q138 29 138 62L145 127 125 124 125 65 112 49 78 61 78 124 59 127Z'});
 const outfits={engineer:['#667f8b','#334c5d','#e5a952'],pilot:['#516b91','#293d5e','#75c9d9'],medic:['#c1d2d4','#637d8a','#79d1ad'],merchant:['#967452','#4e3e39','#e4c17c'],survey:['#74896b','#3e594d','#b9d88d'],civilian:['#8a738e','#493e60','#d7b6db']};
 Object.assign(outfits,{security:['#53646b','#293941','#9bb9c1'],formal:['#45465d','#272839','#d8c08b']});
+export const expressions=Object.freeze(['neutral','friendly','concerned','serious','surprised']);
 export const accessories=Object.freeze(['none','eyewear','communicator','badge','utility-belt','tool-pouch','headwear']);
 const own=(o,k)=>Object.prototype.hasOwnProperty.call(o,k);
 function validate(p){if(!p||!own(skins,p.skin)||!own(heads,p.head)||!own(hair,p.hair)||!own(outfits,p.outfit)||!['wide','narrow'].includes(p.eyes)||!['young','adult','older'].includes(p.age)||!['none','scar','beard','glasses','freckles'].includes(p.detail)||!/^#[0-9a-f]{6}$/i.test(p.hairColor)||!Number.isFinite(p.build)||p.build<.8||p.build>1.3)throw Error('Invalid character configuration')}
@@ -76,13 +77,40 @@ export const wardrobe=Object.freeze(Object.keys(outfits));
 export const baselineSamples=Object.freeze([...humanSamples.slice(0,4).map((p,i)=>({...p,id:'human-'+(i+1),name:'Human '+(i+1),species:'Human'})),...species.slice(1).flatMap((s,j)=>Array.from({length:4},(_,i)=>({id:s.toLowerCase()+'-'+(i+1),name:s+' '+(i+1),species:s,variant:i%3,color:(i===3?1:i),outfit:wardrobe[(i+j)%wardrobe.length],shape:i===3?.89:1})))].map(Object.freeze));
 const extraHumans=[...humanSamples.slice(4),...Array.from({length:4},(_,i)=>({...humanSamples[i],skin:['umber','rose','bronze','fair'][i],head:['angular','broad','angular','broad'][i],hair:['cropped','long','long','cropped'][i],detail:['freckles','none','glasses','scar'][i]}))].map((p,i)=>({...p,id:'human-'+(i+5),name:'Human '+(i+5),species:'Human'}));
 export const samples=Object.freeze([...baselineSamples,...extraHumans,...species.slice(1).flatMap((s,j)=>Array.from({length:8},(_,i)=>({id:s.toLowerCase()+'-'+(i+5),name:s+' '+(i+5),species:s,variant:i%3,color:(i+3)%6,outfit:wardrobe[(i+j)%wardrobe.length],shape:[1,.89,1.08,.96][i%4],marking:['speckled','striped','crest','none'][Math.floor(i/2)]})))].map(Object.freeze));
+// Temporary expression state. Coordinates match the established species face anchors.
+const faceAnchors={Human:[100,79,104,14],Velari:[120,72,101,17],Draketh:[120,76,107,20],Sethari:[120,72,91,17],Tavren:[120,73,109,19]};
+function express(svg,p){
+ const e=p.expression??'neutral';if(!expressions.includes(e))throw Error('Invalid expression');
+ if(e==='neutral')return svg;
+ const [x,y,m,w]=faceAnchors[p.species];
+ const eyeScale={friendly:.72,concerned:1.05,serious:.65,surprised:1.35}[e];
+ // Nested eye transform preserves the existing blink animation.
+ svg=svg.replace(/<g class="blink">([\s\S]*?)<\/g>/,(_,eyes)=>'<g class="blink"><g transform="translate(0 '+y+') scale(1 '+eyeScale+') translate(0 '+(-y)+')">'+eyes+'</g></g>');
+ const mouth={
+ Human:'M90 104Q100 108 110 103',Velari:'M120 75L115 88 122 90M109 101Q120 105 131 101',Draketh:'M99 107L120 110 141 107',Sethari:'M105 91H135',Tavren:'M120 101V108M108 109Q120 115 132 109'
+ }[p.species];
+ const width=p.species==='Draketh'?21:p.species==='Sethari'?15:11;
+ const left=x-width,right=x+width;
+ const curve=e==='friendly'?m+7:e==='concerned'?m-5:e==='serious'?m:m+5;
+ let d='M'+left+' '+m+'Q'+x+' '+curve+' '+right+' '+m;
+ if(e==='surprised')d=p.species==='Sethari'?'M105 91Q120 97 135 91':'M'+(x-4)+' '+m+'Q'+x+' '+(m-6)+' '+(x+4)+' '+m+'Q'+x+' '+(m+9)+' '+(x-4)+' '+m+'Z';
+ if(p.species==='Velari')d='M120 75L115 88 122 90'+d;
+ if(p.species==='Tavren')d='M120 101V108'+d;
+ svg=svg.replace('d="'+mouth+'"','d="'+d+'"');
+ // Brows are localized and do not change the head silhouette.
+ const tilt=e==='concerned'?-4:e==='serious'?4:0, lift=e==='surprised'?5:0;
+ const brow='M'+(x-w-7)+' '+(y-9-lift-tilt)+'Q'+(x-w)+' '+(y-13-lift)+' '+(x-w+7)+' '+(y-9-lift+tilt)+'M'+(x+w-7)+' '+(y-9-lift+tilt)+'Q'+(x+w)+' '+(y-13-lift)+' '+(x+w+7)+' '+(y-9-lift-tilt);
+ return svg.slice(0,-6)+'<g data-expression="'+e+'"><path d="'+brow+'" fill="none" stroke="#35434a" stroke-width="2" stroke-linecap="round"/></g></svg>';
+}
 export function renderCharacter(p,id,portrait=false){
  if(!p||!species.includes(p.species)||!/^[-a-zA-Z0-9]+$/.test(id))throw Error('Invalid character');
  if(p.shape!==undefined&&![1,.89,1.08,.96].includes(p.shape))throw Error('Invalid shape');
+ if(p.motion!==undefined&&typeof p.motion!=='boolean')throw Error('Invalid motion');
  if(p.accessory!==undefined&&!accessories.includes(p.accessory))throw Error('Invalid accessory');
  let svg=p.species==='Human'?render(p,id,portrait):alienRender(p,id,portrait);
+ svg=express(svg,p);
  const extra=garment(p,outfits[p.outfit])+accessory(p);
  svg=svg.slice(0,-6)+extra+'</svg>';
  if(p.shape!==undefined&&p.shape!==1){const at=svg.indexOf('</defs>')+7;svg=svg.slice(0,at)+'<g transform="translate(120 0) scale('+p.shape+' 1) translate(-120 0)">'+svg.slice(at,-6)+'</g></svg>';}
- return svg;
+ return svg.replace('<svg ','<svg data-motion="'+(p.motion===true?'active':'still')+'" ');
 }

@@ -11,7 +11,7 @@ export function validateCharacter(c){
  require(obj(c)&&c.schema===1&&id(c.id),'Invalid character identity');
  const i=c.identity,b=c.background;
  require(obj(i)&&str(i.givenName)&&(i.familyName===null||str(i.familyName))&&species.includes(i.species)&&Number.isSafeInteger(i.age)&&i.age>=0&&obj(i.appearance),'Invalid identity');
- require(i.appearance.species===i.species&&!('outfit' in i.appearance)&&!('accessory' in i.appearance)&&!('name' in i.appearance)&&!('id' in i.appearance),'Invalid permanent appearance');
+ require(i.appearance.species===i.species&&!('outfit' in i.appearance)&&!('accessory' in i.appearance)&&!('expression' in i.appearance)&&!('motion' in i.appearance)&&!('name' in i.appearance)&&!('id' in i.appearance),'Invalid permanent appearance');
  renderCharacter({...i.appearance,name:'Validation',outfit:'civilian'},'validation');
  require(obj(b)&&(b.birthplace===null||id(b.birthplace))&&strings(b.elements)&&strings(b.previousEmployment)&&strings(b.history),'Invalid background');
  require(strings(c.personality)&&c.personality.length>=2,'Invalid personality');

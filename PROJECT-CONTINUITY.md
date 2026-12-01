@@ -149,3 +149,6 @@ P01c-3b commit a7b4610a74497270c6a95c25bf6da62f60a95c84 verified by workflow 467
 
 ## P01c-3b accepted
 User confirmed all nine manual verification checks passed. Automated 38/38 and deployment successful. Garment/accessory increment accepted with documented limits: one accessory at a time, existing sleeve/trouser geometry retained. Next P01c-3c facial expressions and localized animation; await authorization to proceed.
+
+## P01c-3c implementation
+User approved. Five temporary expressions with species face anchors, eye scaling, mouth/beak line and brow changes; opt-in localized CSS blink, reduced-motion support, static gallery by default. Presentation comparison controls for expression and animation. Expression/motion excluded from permanent identity. Existing native SVG renderer and documented Sprite Factory modular approach retained. No narrative dispatcher integration yet; renderer accepts explicit presentation state for future events. No new engine or JS animation loop. Expressions are authored geometric approximations; visual quality and compatibility with accessories require review. CI pending.
