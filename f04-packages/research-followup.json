@@ -1,0 +1,63 @@
+{
+  "id": "research-followup",
+  "version": "0.1",
+  "title": "Research follow-up",
+  "contact": "Mara",
+  "location": "lab",
+  "prerequisite": "essential-supplies",
+  "effect": "record-outcome",
+  "outcomes": [
+    "shared",
+    "declined"
+  ],
+  "compiled": {
+    "inkVersion": 21,
+    "root": [
+      [
+        "^Mara: Thank you for delivering the equipment. May I record your survey observations?",
+        "\n",
+        "ev",
+        "str",
+        "^Share observations.",
+        "/str",
+        "/ev",
+        {
+          "*": "0.c-0",
+          "flg": 20
+        },
+        "ev",
+        "str",
+        "^Not today.",
+        "/str",
+        "/ev",
+        {
+          "*": "0.c-1",
+          "flg": 20
+        },
+        {
+          "c-0": [
+            "\n",
+            "^Mara: Thank you. I will add them to our research log.",
+            "\n",
+            "end",
+            {
+              "#f": 5
+            }
+          ],
+          "c-1": [
+            "\n",
+            "^Mara: Understood, Captain.",
+            "\n",
+            "end",
+            {
+              "#f": 5
+            }
+          ]
+        }
+      ],
+      "done",
+      null
+    ],
+    "listDefs": {}
+  }
+}
