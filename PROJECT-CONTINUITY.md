@@ -130,3 +130,6 @@ User approved implementation. Added curated candidate pools (30 given and 30 fam
 Initial workflow 46757221653: 34/35 tests passed, including all five new character tests; stale release assertion expected P01c-1a instead of P01c-2a. Build/deploy skipped. Corrected expected release in test without weakening assertion; rerun pending.
 
 Corrective commit de6fe842461a7d730c39a026e2c529d02db2bcb4 verified by workflow 46757599288: 35/35 tests passed, zero failures, production build and Pages deployment successful. No new visual functionality; manual release display smoke check only if desired. Await human acceptance of P01c-2a before next increment. Documentation-only checkpoint does not change verified application code.
+
+## P01c-2a accepted
+User confirmed deployed release and formally approved P01c-2a. Automated 35/35, build and deployment verified in workflow 46757599288. Next proposed scope: P01c-3 expanded modular graphical components, including actual garment geometry rather than palette-only changes; consult current Sprite Factory references before design. Population integration remains subsequent work. No new implementation authorized by this acceptance alone.
