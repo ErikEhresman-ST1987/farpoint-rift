@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "systems": [
+    {
+      "id": "a",
+      "version": 1,
+      "links": [
+        "b"
+      ]
+    },
+    {
+      "id": "b",
+      "version": 1,
+      "links": [
+        "a",
+        "c"
+      ]
+    },
+    {
+      "id": "c",
+      "version": 1,
+      "links": [
+        "b"
+      ]
+    }
+  ]
+}
