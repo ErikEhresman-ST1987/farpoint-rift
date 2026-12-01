@@ -1,0 +1,17 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {prepare,validate} from '../src/production/campaign/state.js';
+import {exportEnvelope,readBackupCandidate} from '../src/production/campaign/backup.js';
+const domain=d=>{if(!Number.isSafeInteger(d.credits)||d.credits<0)throw Error('Invalid credits');};
+const seed=()=>({schema:1,id:'test-only',revision:0,receipts:[],data:{credits:10}});
+const a={id:'a',type:'spend',revision:0,amount:2};
+const reduce=(d,a)=>({...d,credits:d.credits-a.amount});
+test('valid envelope requires domain validator',()=>{assert.throws(()=>validate(seed()));assert.doesNotThrow(()=>validate(seed(),domain));});
+test('action pure and revisioned',()=>{const s=seed(),p=prepare(s,a,reduce,domain);assert.equal(p.state.data.credits,8);assert.equal(p.state.revision,1);assert.deepEqual(s,seed());});
+test('duplicate exact action unchanged',()=>{const s=prepare(seed(),a,reduce,domain).state;assert.deepEqual(prepare(s,{amount:2,...a},reduce,domain),{status:'duplicate',state:s});});
+test('conflicting receipt and stale action rejected',()=>{const s=prepare(seed(),a,reduce,domain).state;assert.throws(()=>prepare(s,{...a,amount:3},reduce,domain));assert.throws(()=>prepare(s,{...a,id:'b'},reduce,domain));});
+test('invalid consequence rejected',()=>assert.throws(()=>prepare(seed(),{...a,amount:11},reduce,domain)));
+test('no change does not advance revision',()=>assert.equal(prepare(seed(),a,d=>d,domain).status,'unchanged'));
+test('future schema and malformed receipts rejected',()=>{assert.throws(()=>validate({...seed(),schema:2},domain));assert.throws(()=>validate({...seed(),revision:1},domain));});
+test('backup candidate roundtrip and foreign app rejection',async()=>{const b=exportEnvelope(seed(),domain);const file=x=>({size:JSON.stringify(x).length,text:async()=>JSON.stringify(x)});assert.deepEqual(await readBackupCandidate(file(b),domain),seed());await assert.rejects(readBackupCandidate(file({...b,app:'other'}),domain));});
+test('oversized backup rejected before read',async()=>{await assert.rejects(readBackupCandidate({size:33*1024*1024,text:()=>{throw Error('Unexpected read');}},domain),/too large/);});
