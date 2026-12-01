@@ -1,6 +1,9 @@
 const skins={warm:['#d6a17e','#a66c51','#f0c5a0'],deep:['#85543e','#54352e','#b37a56'],fair:['#e8b9a4','#b98072','#f8d7c3'],olive:['#b98e64','#806044','#dfb48a']};
+Object.assign(skins,{umber:['#704b38','#483025','#a97959'],rose:['#d4a097','#98675f','#f2c7b8'],bronze:['#a66d48','#70432f','#d49a6d']});
 const heads={oval:'M76 49Q100 34 124 49L130 78Q129 104 113 117Q100 126 87 117Q71 104 70 78Z',square:'M73 48Q100 38 127 48L130 91 120 115 100 122 80 115 70 91Z',long:'M79 46Q100 32 121 46L126 85Q124 111 100 126Q76 111 74 85Z',round:'M74 49Q100 34 126 49Q139 77 126 103Q115 122 100 122Q85 122 74 103Q61 77 74 49Z'};
+Object.assign(heads,{angular:'M77 45Q100 31 123 45L132 78 121 103 100 125 79 103 68 78Z',broad:'M69 50Q100 30 131 50L136 85Q132 114 100 123Q68 114 64 85Z'});
 const hair={short:'M70 79L68 56Q70 34 100 34Q132 34 133 60L128 77 120 55 108 59 88 53 76 67Z',swept:'M69 81Q57 43 83 33Q119 20 135 51L129 78 120 53Q96 68 77 58Z',bald:'',braids:'M70 83Q57 48 78 35Q105 21 128 42Q143 58 130 85L122 55 101 46 79 57Z M69 65Q54 93 65 124L75 129 77 82Z M130 65Q146 93 135 124L125 129 123 82Z',bob:'M70 102Q54 77 65 48Q76 27 102 29Q140 29 139 75L133 112 121 105 127 69 115 50 78 65 78 105Z',curl:'M68 77Q58 68 65 57Q58 43 73 40Q76 26 90 33Q103 21 114 33Q133 27 137 43Q148 55 132 77L124 58Q111 66 100 53Q86 65 76 57Z'};
+Object.assign(hair,{cropped:'M70 65L70 51Q100 25 130 51L130 65 119 53 81 53Z',long:'M68 104L62 62Q62 29 100 29Q138 29 138 62L145 127 125 124 125 65 112 49 78 61 78 124 59 127Z'});
 const outfits={engineer:['#667f8b','#334c5d','#e5a952'],pilot:['#516b91','#293d5e','#75c9d9'],medic:['#c1d2d4','#637d8a','#79d1ad'],merchant:['#967452','#4e3e39','#e4c17c'],survey:['#74896b','#3e594d','#b9d88d'],civilian:['#8a738e','#493e60','#d7b6db']};
 const own=(o,k)=>Object.prototype.hasOwnProperty.call(o,k);
 function validate(p){if(!p||!own(skins,p.skin)||!own(heads,p.head)||!own(hair,p.hair)||!own(outfits,p.outfit)||!['wide','narrow'].includes(p.eyes)||!['young','adult','older'].includes(p.age)||!['none','scar','beard','glasses','freckles'].includes(p.detail)||!/^#[0-9a-f]{6}$/i.test(p.hairColor)||!Number.isFinite(p.build)||p.build<.8||p.build>1.3)throw Error('Invalid character configuration')}
@@ -12,9 +15,22 @@ Draketh:{colors:[['#b39a80','#705747','#e0c5a0'],['#8f9b9d','#4b6069','#c2cfd0']
 Sethari:{colors:[['#a9aeb7','#515e75','#e2e6ed'],['#bd8c60','#79533d','#e9c69a'],['#719c9c','#365d68','#acd1ca']],names:['Aven','Tessa','Rilak']},
 Tavren:{colors:[['#a78d72','#685344','#d8c1a3'],['#8a909a','#4b5263','#c5cbd1'],['#c1a58d','#795c4d','#ead4ba']],names:['Tovin','Mella','Ruvan']}
 };
+const extraColors={
+Velari:[['#78958b','#405e58','#b6cbb4'],['#b2a1c3','#675a83','#ded0ec'],['#699da9','#355d71','#a7d6df']],
+Draketh:[['#88715e','#4e4035','#c2a78b'],['#b4aa91','#72654e','#e0d3b3'],['#777e91','#414b60','#b4bdd0']],
+Sethari:[['#ddd0b7','#8c7964','#f6e9d0'],['#786f91','#443e62','#bcb3d5'],['#9e776e','#63463f','#dbb5a5']],
+Tavren:[['#5f5148','#382e2a','#a68c76'],['#c7bdb0','#81746a','#eee4d8'],['#a76e50','#694432','#e3ae84']]
+};
+for(const [key,colors] of Object.entries(extraColors))alienSpecies[key].colors.push(...colors);
+const markings={
+Velari:{speckled:'M99 58h2m-7 5h2m48-5h2m3 5h2',striped:'M94 53Q104 59 109 64M146 53Q136 59 131 64',crest:'M120 39L115 53 120 61 125 53Z'},
+Draketh:{speckled:'M96 51h2m7-3h2m26 0h2m7 3h2',striped:'M94 43L100 55M146 43L140 55',crest:'M113 36L120 29 127 36 120 55Z'},
+Sethari:{speckled:'M99 55h2m-5 7h2m40-7h2m3 7h2',striped:'M92 54L106 61M148 54L134 61',crest:'M114 44L120 30 126 44 120 57Z'},
+Tavren:{speckled:'M96 60h2m-5 5h2m46-5h2m3 5h2',striped:'M95 52L108 62M145 52L132 62',crest:'M112 42L120 37 128 42 120 61Z'}
+};
 function alienRender(p,id,portrait=false){
 if(!own(alienSpecies,p.species)||!Number.isInteger(p.variant)||p.variant<0||p.variant>2||!own(outfits,p.outfit)||!/^[a-zA-Z0-9-]+$/.test(id))throw Error('Invalid alien configuration');
-if(p.color!==undefined&&(!Number.isInteger(p.color)||p.color<0||p.color>2))throw Error('Invalid coloration');const [s,d,l]=alienSpecies[p.species].colors[p.color??p.variant],[a,b,c]=outfits[p.outfit],v=p.variant;
+if(p.color!==undefined&&(!Number.isInteger(p.color)||p.color<0||p.color>5))throw Error('Invalid coloration');const [s,d,l]=alienSpecies[p.species].colors[p.color??p.variant],[a,b,c]=outfits[p.outfit],v=p.variant;
 const skin='url(#'+id+'skin)',cloth='url(#'+id+'cloth)';
 const path=(d,f,stroke='none',w=1.5)=>'<path d="'+d+'" fill="'+f+'" stroke="'+stroke+'" stroke-width="'+w+'" stroke-linejoin="round" stroke-linecap="round"/>';
 const ellipse=(x,y,rx,ry,f)=>'<ellipse cx="'+x+'" cy="'+y+'" rx="'+rx+'" ry="'+ry+'" fill="'+f+'"/>';
@@ -36,6 +52,10 @@ head=path('M107 101L104 132 120 144 136 132 133 101',skin,d)+path(v===0?'M88 63L
 body=path('M82 222L78 290 83 350 106 350 120 259 134 350 157 350 162 290 158 222Z',b,d)+path('M83 345L70 365Q82 373 107 368L108 350M157 345L170 365Q158 373 133 368L132 350',skin,d)+path('M86 135Q61 132 49 162L32 245 49 253 76 184M154 135Q179 132 191 162L208 245 191 253 164 184',cloth,b)+path('M32 245L28 265Q38 278 49 265L52 250M208 245L212 265Q202 278 191 265L188 250',skin,d)+path('M84 135L105 120 120 135 135 120 156 135 166 181 156 235H84L74 181Z',cloth,b)+path('M105 120L120 135 135 120 141 144 120 155 99 144Z',b)+path('M120 155V230M86 220H154','none',b,3)+path('M91 166H110V184H91ZM130 166H149V184H130Z',b)+path('M94 170H107V175H94M133 170H146V175H133',c);
 head=path('M104 101L102 132 120 145 138 132 136 101',skin,d)+path(v===1?'M89 63Q61 26 85 28L110 48M151 63Q179 26 155 28L130 48':'M89 63L77 25 108 45M151 63L163 25 132 45',skin,d)+path('M87 51Q120 27 153 51L162 83 150 108 120 126 90 108 78 83Z',skin,d)+path('M85 82L94 94 89 102 105 111 120 123 135 111 151 102 146 94 155 82 135 90 120 84 105 90Z',l)+eyes(101,139,73,8,5)+path('M109 91Q120 86 131 91L120 101Z',d)+path('M120 101V108M108 109Q120 115 132 109','none',d,2)+(v===2?path('M105 44L120 61 135 44Z',d):path('M87 86L96 89M153 86L144 89','none',d,2));
 }
+if(p.marking!==undefined&&p.marking!=='none'){
+ if(!own(markings[p.species],p.marking))throw Error('Invalid marking');
+ head+=path(markings[p.species][p.marking],p.marking==='crest'?l:'none',d,2.8);
+}
 return '<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="'+p.name+' '+p.species+'" viewBox="'+(portrait?pv:view)+'"><defs><linearGradient id="'+id+'skin" x1="0" x2="1" y1="0" y2=".7"><stop stop-color="'+l+'"/><stop offset=".5" stop-color="'+s+'"/><stop offset="1" stop-color="'+d+'"/></linearGradient><linearGradient id="'+id+'cloth"><stop stop-color="'+b+'"/><stop offset=".45" stop-color="'+a+'"/><stop offset="1" stop-color="'+b+'"/></linearGradient></defs>'+body+head+'</svg>';
 }
 const humanSamples=[
@@ -50,11 +70,13 @@ const humanSamples=[
 
 export const species=['Human','Velari','Draketh','Sethari','Tavren'];
 export const wardrobe=Object.freeze(Object.keys(outfits));
-export const samples=Object.freeze([...humanSamples.slice(0,4).map((p,i)=>({...p,id:'human-'+(i+1),name:'Human '+(i+1),species:'Human'})),...species.slice(1).flatMap((s,j)=>Array.from({length:4},(_,i)=>({id:s.toLowerCase()+'-'+(i+1),name:s+' '+(i+1),species:s,variant:i%3,color:(i===3?1:i),outfit:wardrobe[(i+j)%wardrobe.length],shape:i===3?.89:1})))].map(Object.freeze));
+export const baselineSamples=Object.freeze([...humanSamples.slice(0,4).map((p,i)=>({...p,id:'human-'+(i+1),name:'Human '+(i+1),species:'Human'})),...species.slice(1).flatMap((s,j)=>Array.from({length:4},(_,i)=>({id:s.toLowerCase()+'-'+(i+1),name:s+' '+(i+1),species:s,variant:i%3,color:(i===3?1:i),outfit:wardrobe[(i+j)%wardrobe.length],shape:i===3?.89:1})))].map(Object.freeze));
+const extraHumans=[...humanSamples.slice(4),...Array.from({length:4},(_,i)=>({...humanSamples[i],skin:['umber','rose','bronze','fair'][i],head:['angular','broad','angular','broad'][i],hair:['cropped','long','long','cropped'][i],detail:['freckles','none','glasses','scar'][i]}))].map((p,i)=>({...p,id:'human-'+(i+5),name:'Human '+(i+5),species:'Human'}));
+export const samples=Object.freeze([...baselineSamples,...extraHumans,...species.slice(1).flatMap((s,j)=>Array.from({length:8},(_,i)=>({id:s.toLowerCase()+'-'+(i+5),name:s+' '+(i+5),species:s,variant:i%3,color:(i+3)%6,outfit:wardrobe[(i+j)%wardrobe.length],shape:[1,.89,1.08,.96][i%4],marking:['speckled','striped','crest','none'][Math.floor(i/2)]})))].map(Object.freeze));
 export function renderCharacter(p,id,portrait=false){
  if(!p||!species.includes(p.species)||!/^[-a-zA-Z0-9]+$/.test(id))throw Error('Invalid character');
- if(p.shape!==undefined&&![1,.89].includes(p.shape))throw Error('Invalid shape');
+ if(p.shape!==undefined&&![1,.89,1.08,.96].includes(p.shape))throw Error('Invalid shape');
  let svg=p.species==='Human'?render(p,id,portrait):alienRender(p,id,portrait);
- if(p.shape===.89){const at=svg.indexOf('</defs>')+7;svg=svg.slice(0,at)+'<g transform="translate(120 0) scale(.89 1) translate(-120 0)">'+svg.slice(at,-6)+'</g></svg>';}
+ if(p.shape!==undefined&&p.shape!==1){const at=svg.indexOf('</defs>')+7;svg=svg.slice(0,at)+'<g transform="translate(120 0) scale('+p.shape+' 1) translate(-120 0)">'+svg.slice(at,-6)+'</g></svg>';}
  return svg;
 }
