@@ -1,0 +1,10 @@
+{
+  "private": true,
+  "dependencies": {
+    "inkjs": "2.4.0",
+    "esbuild": "0.25.0"
+  },
+  "scripts": {
+    "build": "node build.cjs && esbuild entry.cjs --bundle --platform=browser --format=iife --target=safari15 --outfile=bundle.js"
+  }
+}
