@@ -1,0 +1,63 @@
+{
+  "id": "research-bulletin",
+  "version": "0.1",
+  "title": "Research bulletin permission",
+  "contact": "Mara",
+  "location": "lab",
+  "prerequisite": "essential-supplies",
+  "effect": "record-outcome",
+  "outcomes": [
+    "shared",
+    "declined"
+  ],
+  "compiled": {
+    "inkVersion": 21,
+    "root": [
+      [
+        "^Mara: May we share your survey observations in our public research bulletin?",
+        "\n",
+        "ev",
+        "str",
+        "^Share observations.",
+        "/str",
+        "/ev",
+        {
+          "*": "0.c-0",
+          "flg": 20
+        },
+        "ev",
+        "str",
+        "^Not today.",
+        "/str",
+        "/ev",
+        {
+          "*": "0.c-1",
+          "flg": 20
+        },
+        {
+          "c-0": [
+            "\n",
+            "^Mara: Thank you. We will include your observations in the bulletin.",
+            "\n",
+            "end",
+            {
+              "#f": 5
+            }
+          ],
+          "c-1": [
+            "\n",
+            "^Mara: Understood. Your observations will remain private.",
+            "\n",
+            "end",
+            {
+              "#f": 5
+            }
+          ]
+        }
+      ],
+      "done",
+      null
+    ],
+    "listDefs": {}
+  }
+}
