@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "id": "a",
+  "version": 1,
+  "locations": [
+    {
+      "id": "a:station",
+      "commodity": "food"
+    }
+  ],
+  "people": [
+    {
+      "id": "a:merchant",
+      "location": "a:station"
+    }
+  ]
+}
