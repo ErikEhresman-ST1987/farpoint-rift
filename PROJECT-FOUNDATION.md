@@ -1,5 +1,5 @@
 # Farpoint Rift — Project Foundation
-v1.14 | 2026-11-30
+v1.15 | 2026-11-30
 GOAL-BOX.md governs creative direction. This document is research and planning, not implementation authorization.
 
 ## Architecture
@@ -56,6 +56,11 @@ Approved Local Ownership First supersedes full offline-first for this project. K
 Approved opening: locally established new captain, former station maintenance worker with existing relationships and uncle introducing further contacts. Customizable identity (name, appearance, gender) with established background, not multiple origins. Short guided introductory assignment followed by freedom and optional contextual guidance. Exact job, contacts, location, species restriction and ship naming remain open.
 
 Resource assessment 1A–1D accepted: Module Library versioned PWA/release verification and JSON backup mechanics (adapt to regional loading and IndexedDB); Farpoint Vite/plain JS/test infrastructure and placement validator as reference; Idle World native graphics guide, modular personnel principles, separated economic/contract calculations, selective interface updates and save compatibility lessons. Exclude idle progression, wall-clock simulation and localStorage as campaign store. Sprite Factory roadmap NG-C remains unverified; use direct native construction and approved modular phase. Source review only, no tests run.
+
+## Approved graphics and narrative architecture
+Step 2C: actively minimize all graphics other than CSS/SVG; native JS assembly/state binding; raster/WebP, strips and other rendering technology only where practically necessary. Compatible modular components, persistent appearance configurations, layered environments, localized visible-only motion independent of gameplay, simple in-game test gallery, dedicated modular graphics pass, Sprite Factory supporting workshop and knowledge library. No new editor or engine without separate approval. Component contracts and performance require proof.
+
+Step 2D: protected Ink/inkjs runtime; current Little Field Farm sole authoritative implementation reference. Independently expandable validated story packages, authored adventures, modular encounters, commercial contracts and personal developments; contextual eligible persistent participants bound for adventure continuity; engine validates and owns consequences, coherent save of narrative and gameplay, no duplicate effects. Event-driven eligibility without background processing. OmniQuest creative workflow, compile and compatibility tests, device playtest and approved release; existing campaign/adventure compatibility mandatory. Three-adventure additive feasibility fixture retained. Exact package schema, independent versions and contextual binding require proof.
 
 ## Existing prototype — historical, not active build plan
 Previous README described plain JS/Vite/PixiJS v8 and synthetic scene fixture following Workshop game-placement v1 (background, ordered sprites, absolute touch rectangles and hotspots; asset refs separate). Editable project JSON is not runtime placement data. Actual Scene Editor export, mobile touch, Vite build/Pages deployment were pending verification; no Ink, IndexedDB, service worker or save data implemented according to that README. Preserve code/assets/tests; do not assume prototype is production gameplay. Previous scene integration gate is superseded as the active plan; evaluate reuse of adapter, PixiJS and Workshop pipeline before deciding to retain or replace. No technical removal authorized.
