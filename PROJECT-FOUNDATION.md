@@ -1,5 +1,5 @@
 # Farpoint Rift — Project Foundation
-v1.18 | 2026-11-30
+v1.19 | 2026-11-30
 GOAL-BOX.md governs creative direction. This document is research and planning, not implementation authorization.
 
 ## Architecture
