@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "id": "c",
+  "version": 1,
+  "locations": [
+    {
+      "id": "c:station",
+      "commodity": "ore"
+    }
+  ],
+  "people": [
+    {
+      "id": "c:merchant",
+      "location": "c:station"
+    }
+  ]
+}
