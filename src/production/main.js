@@ -1,3 +1,4 @@
+import {mountShipGallery} from './spacecraft-gallery.js';
 import './style.css';
 import { release } from './release.js';
 const app = document.querySelector('#app');
@@ -17,3 +18,5 @@ mountGallery(app);
 const graphicsButton=document.createElement('button');graphicsButton.textContent='Verify integrated character graphics';const graphicsOutput=document.createElement('pre');graphicsOutput.style.whiteSpace='pre-wrap';app.append(graphicsButton,graphicsOutput);graphicsButton.onclick=async()=>{graphicsButton.disabled=true;graphicsOutput.textContent='Running…';try{const {verifyGraphics}=await import('./verify-graphics.js');await verifyGraphics(t=>graphicsOutput.textContent=t);}catch(e){graphicsOutput.textContent+='\nVerification error: '+e.message;}finally{graphicsButton.disabled=false;}};
 
 const populationButton=document.createElement('button');populationButton.textContent='Verify population persistence';const populationOutput=document.createElement('pre');populationOutput.style.whiteSpace='pre-wrap';app.append(populationButton,populationOutput);populationButton.onclick=async()=>{populationButton.disabled=true;populationOutput.textContent='Running…';try{const {verifyPopulation}=await import('./verify-population.js');await verifyPopulation(t=>populationOutput.textContent=t);}catch(e){populationOutput.textContent+='\nVerification error: '+e.message;}finally{populationButton.disabled=false;}};
+
+mountShipGallery(app);
