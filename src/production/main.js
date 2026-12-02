@@ -25,3 +25,6 @@ const shipButton=document.createElement('button');shipButton.textContent='Verify
 
 import {mountFacilityGallery} from './facility-gallery.js';
 mountFacilityGallery(app);
+
+import {mountSceneGallery} from './scene-gallery.js';
+mountSceneGallery(app);
