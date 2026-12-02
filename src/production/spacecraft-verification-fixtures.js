@@ -1,0 +1,12 @@
+import {catalog,essentialSystems} from './content/spacecraft.js';
+import {standardEquipment} from './content/equipment.js';
+import {spacecraftDomain,spacecraftReducer} from './content/spacecraft-domain.js';
+import {shipSamples} from './spacecraft-graphics.js';
+const hull={id:'hull:test',name:'Verification utility',family:'utility',moduleSpaces:6,powerCapacity:30,cargoCapacity:10,accommodation:2,mounts:['industrial']};
+export const defs=catalog([hull],standardEquipment);
+const item=role=>({id:'instance:'+role,definitionId:'equipment:standard-'+role,condition:80});
+export const domain=spacecraftDomain(defs),reduce=spacecraftReducer(defs,p=>p.ownerId==='person:test');
+export const initial=()=>({schema:1,id:'spacecraft-verification',revision:0,receipts:[],data:{ships:[{schema:1,id:'ship:test',name:'Verification ship',hullId:hull.id,ownerId:'person:test',locationId:'place:test',status:'active',condition:90,equipment:essentialSystems.map(item),visual:{...shipSamples[0].config}}],stock:['gas-collector','gas-storage','gas-scanner','survey','laboratory'].map(role=>({ownerId:'person:test',locationId:'place:test',item:item(role)}))}});
+export const install=s=>({id:'install',revision:s.revision,type:'ship.reconfigure',payload:{shipId:'ship:test',ownerId:'person:test',locationId:'place:test',install:['instance:gas-collector','instance:gas-storage','instance:gas-scanner','instance:survey'],remove:[]}});
+export const paint=s=>({id:'paint',revision:s.revision,type:'ship.paint',payload:{shipId:'ship:test',ownerId:'person:test',finish:'copper',palette:'teal'}});
+export const invalid=s=>({id:'invalid',revision:s.revision,type:'ship.reconfigure',payload:{shipId:'ship:test',ownerId:'person:test',locationId:'place:test',install:['instance:laboratory'],remove:[]}});
