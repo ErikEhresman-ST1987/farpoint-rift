@@ -73,6 +73,11 @@ const humanSamples=[
 {id:'h08',name:'Sofia',role:'Courier',skin:'warm',head:'long',hair:'curl',hairColor:'#7a3829',build:.96,eyes:'wide',age:'adult',detail:'freckles',outfit:'pilot'}];
 
 export const species=['Human','Velari','Draketh','Sethari','Tavren'];
+export function chooseAppearance(s,pick){
+ if(!species.includes(s))throw Error('Invalid species');
+ if(s==='Human')return {species:s,skin:pick(Object.keys(skins)),head:pick(Object.keys(heads)),hair:pick(Object.keys(hair)),hairColor:pick(['#302c29','#79503a','#29232a','#aab0ad','#7a3829']),build:pick([.87,.94,1,1.12,1.2]),eyes:pick(['wide','narrow']),age:pick(['young','adult','older']),detail:pick(['none','scar','beard','freckles'])};
+ return {species:s,variant:pick([0,1,2]),color:pick([0,1,2,3,4,5]),shape:pick([1,.89,1.08,.96]),marking:pick(['none','speckled','striped','crest'])};
+}
 export const wardrobe=Object.freeze(Object.keys(outfits));
 export const baselineSamples=Object.freeze([...humanSamples.slice(0,4).map((p,i)=>({...p,id:'human-'+(i+1),name:'Human '+(i+1),species:'Human'})),...species.slice(1).flatMap((s,j)=>Array.from({length:4},(_,i)=>({id:s.toLowerCase()+'-'+(i+1),name:s+' '+(i+1),species:s,variant:i%3,color:(i===3?1:i),outfit:wardrobe[(i+j)%wardrobe.length],shape:i===3?.89:1})))].map(Object.freeze));
 const extraHumans=[...humanSamples.slice(4),...Array.from({length:4},(_,i)=>({...humanSamples[i],skin:['umber','rose','bronze','fair'][i],head:['angular','broad','angular','broad'][i],hair:['cropped','long','long','cropped'][i],detail:['freckles','none','glasses','scar'][i]}))].map((p,i)=>({...p,id:'human-'+(i+5),name:'Human '+(i+5),species:'Human'}));
@@ -108,6 +113,7 @@ export function renderCharacter(p,id,portrait=false){
  if(p.shape!==undefined&&![1,.89,1.08,.96].includes(p.shape))throw Error('Invalid shape');
  if(p.motion!==undefined&&typeof p.motion!=='boolean')throw Error('Invalid motion');
  if(p.accessory!==undefined&&!accessories.includes(p.accessory))throw Error('Invalid accessory');
+ p={...p,name:String(p.name??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&apos;'}[c]))};
  let svg=p.species==='Human'?render(p,id,portrait):alienRender(p,id,portrait);
  svg=express(svg,p);
  const extra=garment(p,outfits[p.outfit])+accessory(p);
