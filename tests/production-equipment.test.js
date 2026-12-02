@@ -1,0 +1,17 @@
+import test from 'node:test';import assert from 'node:assert/strict';
+import {catalog,essentialSystems,moduleRoles} from '../src/production/content/spacecraft.js';
+import {standardEquipment,validateInventory,reconfigure,equipmentCapabilities} from '../src/production/content/equipment.js';
+const hull={id:'hull:test',name:'Test utility',family:'utility',moduleSpaces:6,powerCapacity:30,cargoCapacity:10,accommodation:2,mounts:['industrial']};
+const defs=catalog([hull],standardEquipment);
+const item=role=>({id:'instance:'+role,definitionId:'equipment:standard-'+role,condition:80});
+const entry=role=>({ownerId:'person:test',locationId:'place:test',item:item(role)});
+const initial=()=>({ships:[{schema:1,id:'ship:test',name:'Test',hullId:hull.id,ownerId:'person:test',locationId:'place:test',status:'active',condition:90,equipment:essentialSystems.map(item)}],stock:['gas-collector','gas-storage','gas-scanner','laboratory','refinery'].map(entry)});
+const request=(install=[],remove=[])=>({shipId:'ship:test',ownerId:'person:test',locationId:'place:test',install:install.map(x=>'instance:'+x),remove:remove.map(x=>'instance:'+x)});
+const yes=()=>true;
+test('standard library covers every approved role',()=>{assert.equal(standardEquipment.length,essentialSystems.length+moduleRoles.length);assert.equal(new Set(standardEquipment.map(e=>e.id)).size,standardEquipment.length);});
+test('install and remove preserve identity condition and original inventory',()=>{const d=initial(),n=reconfigure(d,request(['gas-collector']),defs,yes);assert.equal(d.stock.length,5);assert.equal(n.stock.length,4);const r=reconfigure(n,request([],['gas-collector']),defs,yes);assert.deepEqual(r.stock.find(x=>x.item.id==='instance:gas-collector'),entry('gas-collector'));});
+test('gas capability requires working collection scanning and storage',()=>{const d=reconfigure(initial(),request(['gas-collector','gas-storage','gas-scanner']),defs,yes);assert.equal(equipmentCapabilities(d.ships[0],defs).gasHarvesting,true);d.ships[0].equipment.find(i=>i.id==='instance:gas-scanner').condition=0;assert.equal(equipmentCapabilities(d.ships[0],defs).gasHarvesting,false);});
+test('invalid capacity or missing essential leaves original unchanged',()=>{const d=initial(),before=JSON.stringify(d);assert.throws(()=>reconfigure(d,request(['gas-collector','gas-storage','gas-scanner','laboratory','refinery']),defs,yes));assert.throws(()=>reconfigure(d,request([],['power']),defs,yes));assert.equal(JSON.stringify(d),before);});
+test('authorization ownership and local storage enforced',()=>{const d=initial();assert.throws(()=>reconfigure(d,request(['gas-collector']),defs,()=>false));assert.throws(()=>reconfigure(d,{...request(['gas-collector']),ownerId:'person:other'},defs,yes));d.stock[0].locationId='place:other';assert.throws(()=>reconfigure(d,request(['gas-collector']),defs,yes));});
+test('duplicate equipment across storage and ships rejected',()=>{const d=initial();d.stock.push(entry('power'));assert.throws(()=>validateInventory(d,defs));});
+test('essential replacement is atomic and old equipment retained',()=>{const d=initial();d.stock.push({...entry('power'),item:{...item('power'),id:'instance:new-power',condition:100}});const n=reconfigure(d,{...request([],['power']),install:['instance:new-power']},defs,yes);assert.ok(n.ships[0].equipment.some(i=>i.id==='instance:new-power'));assert.ok(n.stock.some(x=>x.item.id==='instance:power'));});

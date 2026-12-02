@@ -203,3 +203,5 @@ P01d-2a user confirmed all six manual checks passed. CI: success. 2026-12-02T04:
 2026-12-02T04:27:46.4626989Z # pass 67
 2026-12-02T04:27:46.4627258Z # fail 0
 Graphics persistence and equipment-linked presentation remain outstanding. Next proposed P01d-3 equipment libraries and installation compatibility.
+
+P01d-3 approved and implemented standard equipment definitions for all 24 existing roles, inventory uniqueness, atomic pure reconfiguration with required external authorization, local ownership/location and hull compatibility, preservation of removed equipment and condition, equipment-derived capability flags. Seven tests added. Initial space/power/mount values provisional; gas capability requires collector/scanner/storage, mineral extraction scanner/extractor, compression/refining optional. No actual job authorization, prices, facility implementation, storage limits, UI, persistence or equipment-linked graphics yet. CI pending.
