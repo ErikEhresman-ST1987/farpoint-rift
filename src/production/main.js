@@ -22,3 +22,6 @@ const populationButton=document.createElement('button');populationButton.textCon
 mountShipGallery(app);
 
 const shipButton=document.createElement('button');shipButton.textContent='Verify spacecraft persistence';const shipOutput=document.createElement('pre');shipOutput.style.whiteSpace='pre-wrap';app.insertBefore(shipButton,app.lastElementChild);app.insertBefore(shipOutput,app.lastElementChild);shipButton.onclick=async()=>{shipButton.disabled=true;shipOutput.textContent='Running…';try{const {verifySpacecraft}=await import('./verify-spacecraft.js');await verifySpacecraft(t=>shipOutput.textContent=t);}catch(e){shipOutput.textContent+='\nVerification error: '+e.message;}finally{shipButton.disabled=false;}};
+
+import {mountFacilityGallery} from './facility-gallery.js';
+mountFacilityGallery(app);
