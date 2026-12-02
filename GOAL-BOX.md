@@ -76,3 +76,5 @@ Keep the universe lightweight and precise. Develop NPC and spacecraft detail acc
 Approved clarification: facilities and settlements may grow or shrink in population and physical extent, sustain damage, undergo repairs, recover or change purpose through bounded fictional-time developments. Preserve identity and reflect meaningful physical changes visually; no continuous population simulation.
 
 Approved design emphasis: Farpoint Rift is story- and mission-driven, not a deep universe simulation. Persistent world state and bounded fictional-time developments support authored stories, missions, meaningful choices and consequences. Do not add continuous population, production, household, fleet or economic simulation merely for realism. Independent exploration, trade and work remain supported; not every world change requires captain involvement. Prefer the minimum state and mechanics needed to deliver meaningful gameplay.
+
+Approved opening clarification: the uncle has saved enough to retire comfortably on a beautiful planet of his choosing; the planet's identity remains open. Caldris Station replaces the former station name throughout current canon.

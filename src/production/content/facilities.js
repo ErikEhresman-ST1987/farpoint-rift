@@ -15,7 +15,7 @@ export function changeFacility(f,change){validateFacility(f);const n=structuredC
 const make=(system,slug,name,type,site,services)=>({schema:1,id:system+':'+slug,name,systemId:system,type,site,status:'operating',services:services.map(type=>({type,status:'available'}))});
 export function startingFacilities(){return [
 make('avelis','merath-settlement','Merath settlement','settlement','Merath',['agriculture']),
-make('avelis','meridian-station','Meridian Station','commercial-station','Orbit of Merath',['commerce']),
+make('avelis','caldris-station','Caldris Station','commercial-station','Orbit of Merath',['commerce']),
 make('avelis','halden-works','Halden Works','engineering-station','Near Kestrel Belt',[]),
 make('avelis','kestrel-mining-base','Kestrel Mining Base','mining-base','Kestrel Belt',['mineral-extraction']),
 make('avelis','talora-observatory','Talora Observatory','observatory','Talora',['observation']),
