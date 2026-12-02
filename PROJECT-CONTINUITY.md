@@ -198,3 +198,8 @@ P01d-1 accepted; workflow 46795640454 completed successfully. P01d-2 implemented
 P01d-2 user reported 10/10 visual checks passed on iPad. User asked about hull color; current palette affects accents only. Proposed independent primary hull finish and accent selection, retaining existing metallic finish as default for compatibility. No graphics changes yet; persistence verification remains pending.
 
 P01d-2a approved and implemented nine independent hull finishes, original silver default with identical legacy rendering, separate accent selection, neutral engine metal retained. Added automated finish validation and paint-reference checks. 20,736 theoretical combinations; not all visually inspected. Device and CI verification pending; persistence deferred to integrated check.
+
+P01d-2a user confirmed all six manual checks passed. CI: success. 2026-12-02T04:27:46.4626384Z # tests 67
+2026-12-02T04:27:46.4626989Z # pass 67
+2026-12-02T04:27:46.4627258Z # fail 0
+Graphics persistence and equipment-linked presentation remain outstanding. Next proposed P01d-3 equipment libraries and installation compatibility.
