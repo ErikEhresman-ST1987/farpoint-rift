@@ -1,0 +1,15 @@
+import test from 'node:test';import assert from 'node:assert/strict';
+import {families,essentialSystems,moduleRoles,catalog,extendCatalog,createShip,validateShip,validateAvailability} from '../src/production/content/spacecraft.js';
+const hull={id:'hull:test',name:'Test utility',family:'utility',moduleSpaces:2,powerCapacity:20,cargoCapacity:10,accommodation:2,mounts:['standard']};
+const essentials=essentialSystems.map(role=>({id:'equipment:'+role,name:role,kind:'essential',role,spaces:0,power:1,mounts:[]}));
+const module=(role,spaces=1,mounts=['standard'],power=1)=>({id:'equipment:'+role,name:role,kind:'module',role,spaces,power,mounts});
+const gas=module('gas-collector'),heavy=module('mineral-extractor',2,['heavy']),lab=module('laboratory',2),shield=module('environmental-shielding',1,[],20);
+const defs=()=>catalog([hull],[...essentials,gas,heavy,lab,shield]);
+const item=(e,i)=>({id:'instance:i'+i,definitionId:e.id,condition:100});
+const ship=()=>({id:'ship:test',name:'Test ship',hullId:hull.id,ownerId:'person:test',locationId:'place:test',status:'active',condition:90,equipment:essentials.map(item)});
+test('eight families and extraction and exploration roles',()=>{assert.equal(families.length,8);for(const role of ['gas-collector','mineral-extractor','survey','laboratory'])assert.ok(moduleRoles.includes(role));});
+test('lightweight persistent identity without history',()=>{const s=createShip(ship(),defs());assert.equal(s.history,undefined);assert.deepEqual(validateShip(JSON.parse(JSON.stringify(s)),defs()),s);});
+test('hull space power and mounts constrain configurations',()=>{const d=defs();for(const modules of [[gas,lab],[heavy],[shield]]){const s=ship();s.equipment.push(...modules.map((e,i)=>item(e,i+20)));assert.throws(()=>createShip(s,d));}const s=ship();s.equipment.push(item(gas,20));assert.doesNotThrow(()=>createShip(s,d));});
+test('essential systems and unique instances required',()=>{const s=ship();s.equipment.pop();assert.throws(()=>createShip(s,defs()));const n=ship();n.equipment.push(n.equipment[0]);assert.throws(()=>createShip(n,defs()));});
+test('new technology and retired market designs preserve old ships',()=>{const d=defs(),s=createShip(ship(),d),newGas={...gas,id:'equipment:gas-collector-next',name:'Improved collector'};const next=extendCatalog(d,[],[newGas]);assert.deepEqual(validateShip(s,next),s);assert.doesNotThrow(()=>validateAvailability({hulls:[],equipment:[newGas.id]},next));assert.throws(()=>extendCatalog(d,[],[gas]));});
+test('scrapping requires equipment removal and retains optional significant history',()=>{const s=ship();s.status='scrapped';assert.throws(()=>createShip(s,defs()));s.equipment=[];s.history=['Retired after service'];assert.doesNotThrow(()=>createShip(s,defs()));});
