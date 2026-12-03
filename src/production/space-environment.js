@@ -3,7 +3,7 @@ import {renderPlanet,merath} from './planet-graphics.js';
 import {renderStructure,structureSamples} from './facility-graphics.js';
 import {renderShip,shipSamples} from './spacecraft-graphics.js';
 const W=1000,H=370;
-const stars=Object.freeze({sparse:45,standard:110,dense:220});
+const stars=Object.freeze({sparse:110,standard:220,dense:440});
 const rockShapes=Object.freeze({angular:'M-28 -9L-16 -26 8 -29 29 -13 25 13 8 27 -17 20 -30 5Z',elongated:'M-36 -8L-21 -20 9 -17 35 -5 29 13 4 20 -26 13Z',rounded:'M-25 -15Q-12 -31 8 -25L25 -15 29 5 14 25 -9 28 -26 12Z'});
 const nebulae=Object.freeze({violet:['#7453a4','#3a568c'],teal:['#388f96','#526a9b'],amber:['#b87550','#704e79']});
 const stellar=Object.freeze({blue:'#a8dfff',gold:'#ffe0a0',red:'#ff9a79'});
