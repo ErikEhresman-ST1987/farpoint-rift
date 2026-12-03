@@ -9,7 +9,8 @@ All source paths below are relative to src/production/. Read exported registries
 | NPCs | characters.js, character-garments.js | species, wardrobe, accessories, expressions, samples, chooseAppearance; renderCharacter(appearance, renderId, portrait=false) | Existing production library |
 | Stations/buildings | facility-graphics.js | structureParts, structureSamples; renderStructure(kind, config, renderId); renderDevelopment(record, renderId) | Existing production library |
 | Interiors/bridge | scene-graphics.js, content/scene-access.js | sceneMarkup(sceneState, renderId), sceneChoices, roomNames | Existing production library |
-| Destination exterior | destination-graphics.js | destinationExterior(destinationId, berth, renderId) | Existing production renderer; not yet upgraded to G01/G02 |
+| Docking berth | docking-graphics.js | renderDockingBerth(profile, renderId) | Commercial, engineering, mining; P02c-3 visual acceptance pending |
+| Destination exterior | destination-graphics.js | destinationExterior(destinationId, berth, renderId) | Production G01/G02 approach and modular facility integration; P02c-3 docking environment |
 | Planets | planet-graphics.js | merath, planetSamples; renderPlanet(config, renderId, {x,y,r}) returns SVG group | G01a 9/9; G01b visual approval and G01b-1 5/5; development only |
 | Space environments | space-environment.js | environmentParts, environmentSamples, renderEnvironment(config, renderId), renderAsteroid(shape, renderId, placement) | G02a/G02a-1 visually accepted; development only |
 
