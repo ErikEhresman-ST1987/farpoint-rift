@@ -8,7 +8,10 @@ Personal, nonlethal, decision-driven space-frontier adventure. Explore, help oth
 - [Project Foundation](PROJECT-FOUNDATION.md): technical decisions, research and verification boundaries.
 - [Project Continuity](PROJECT-CONTINUITY.md): actual implementation, evidence, checkpoint and next action.
 
-Read these before development. Current explicit human direction and approved amendments govern; resolve material conflicts rather than guessing. General development guides remain in project files. Earlier documents are historical, not competing requirements. Documentation approval is not implementation authorization.
+- [Story Register](STORY-REGISTER.md): narrative entry point, resource utilization, story continuity and learning.
+- [Graphics Library](GRAPHICS-LIBRARY.md): production and development-stage visual resource references.
+
+Read the relevant authoritative documents before development or narrative work. Current explicit human direction and approved amendments govern; resolve material conflicts rather than guessing. General development guides remain in project files. Earlier documents are historical, not competing requirements. Documentation approval is not implementation authorization.
 
 ## Status
-Revised design consolidated; existing JS/Vite/PixiJS prototype retained for evaluation. No new playable build or implementation increment approved.
+Active production work is on `production-p01`. Playable opening and continuing campaign increments have been verified; subsequent navigation, travel and graphics work have separate acceptance and verification states. Consult the latest entries in Project Continuity for the current checkpoint and outstanding tests. Narrative planning may use developed but not yet integrated resources under the Story Register policy.
