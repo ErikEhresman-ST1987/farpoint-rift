@@ -11,14 +11,14 @@ Prefer brief, dialogue-driven frontier adventures, player decisions and observab
 PROPOSED; BLUEPRINT APPROVED; DRAFT REVIEWED; NARRATIVE APPROVED; IMPLEMENTED; VERIFIED. Use evidence for each status; never assume optional events occurred.
 
 ## FR-S001 — An Old Favor
-Status: BLUEPRINT APPROVED; DRAFT REVIEWED v0.2 (positive development review); NARRATIVE APPROVED v0.2 (explicit user approval). Implementation and playtesting pending.
+Status: BLUEPRINT APPROVED; DRAFT REVIEWED v0.2 (positive development review); NARRATIVE APPROVED v0.2 (explicit user approval). Ink transcription implemented; host integration and playtesting pending.
 Purpose: guided 5–10 minute opening followed by independent adventure.
 Setting: Avelis; Caldris Station orbiting Merath; Halden Works near Kestrel Belt.
 Approved characters: Elias, retiring uncle with sufficient savings, still at Caldris during opening; retirement planet undefined. Brannik, Draketh mechanic at Halden Works. Taris, Sethari captain of Silverwing.
 Inherited utility ship Wayward Star may be renamed by player.
 Shared beats: ownership transfer, paid machinery parts delivery, distress communication, arrival at Halden Works, delivery and payment, final conversation with Elias, freedom.
 Conditional outcomes: A personally guide remote coolant regulator repair, Silverwing resumes travel, friendship; B relay request to Halden Works, positive acquaintance, repair unconfirmed; C decline assistance, encounter remembered, no friendship or punitive consequence, repair unconfirmed. Later dialogue and summaries reflect actual branch. No mandatory follow-up.
-Open: starting credits, payment, ship specifications, assistance arrangements, retirement planet, actual pacing. Full v0.2 supplied in development conversation; repository script not yet archived.
+Open: starting credits, payment, ship specifications, assistance arrangements, retirement planet, actual pacing. Full v0.2 supplied in development conversation; Ink transcription at stories/an-old-favor/story.ink; full original handoff remains in conversation.
 ## Learning log
 v0.1 positive creative review; development review identified outdated locations, retirement mismatch, player-owned ship name and lack of consequential alternatives. v0.2 addresses these in reviewed draft. Dot independently identified stale main register. OmniQuest v0.2 operational instructions reviewed positively; practical use unverified.
 ## Update protocol / reusable project pattern

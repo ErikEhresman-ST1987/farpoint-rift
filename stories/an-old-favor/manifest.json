@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "id": "an-old-favor",
+  "version": "0.2",
+  "title": "An Old Favor",
+  "outcomes": [
+    "assisted",
+    "relayed",
+    "declined"
+  ]
+}
