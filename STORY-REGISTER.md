@@ -1,11 +1,27 @@
 # Farpoint Rift — Story Register
-Version: 0.2 | 2026-12-02
+Version: 0.3 | 2026-12-03
 Purpose: compact AI-facing narrative continuity and evidence-based learning. Not a replacement for the World Bible, full scripts, or development specifications.
 
 ## START HERE — new narrative chat
-Read this file, WORLD-BIBLE.md, GOAL-BOX.md, PROJECT-FOUNDATION.md and PROJECT-CONTINUITY.md from the authoritative production-p01 branch of ErikEhresman-ST1987/farpoint-rift. Read the project attachment "OmniQuest Game Story Foundry v0.2" in full before developing stories; request it if unavailable. Consult relevant existing story scripts when available. Verify named locations, character circumstances and other established facts against current world documentation before drafting. Do not infer missing canon. The Creative Director (user) approves material creative decisions; AI is a story partner.
+Read this file, WORLD-BIBLE.md, GOAL-BOX.md, PROJECT-FOUNDATION.md and PROJECT-CONTINUITY.md and GRAPHICS-LIBRARY.md from the authoritative production-p01 branch of ErikEhresman-ST1987/farpoint-rift. Read the project attachment "OmniQuest Game Story Foundry v0.3" in full before developing stories; request it if unavailable. Consult relevant existing story scripts when available. Verify named locations, character circumstances and other established facts against current world documentation before drafting. Do not infer missing canon. The Creative Director (user) approves material creative decisions; AI is a story partner.
 Use Foundry workflow: establish purpose and constraints; ask one material question at a time; when options help, offer four genuinely distinct options, allowing combinations or rejection; stop questioning when sufficient; prepare blueprint; obtain explicit approval before prose; draft; review What worked | What missed | Smallest necessary change. Do not treat story approval as implementation approval.
-Prefer brief, dialogue-driven frontier adventures, player decisions and observable consequences. Practical problems, relationships and cooperation are useful story engines. Avoid forced twists, tactical combat, exposition dumps and economy micromanagement. Use existing game capabilities; flag unsupported functions to development rather than inventing systems. Keep world facts in World Bible; reconcile conflicts with user before changing canon.
+Prefer brief, dialogue-driven frontier adventures, player decisions and observable consequences. Practical problems, relationships and cooperation are useful story engines. Avoid forced twists, tactical combat, exposition dumps and economy micromanagement. Use the hybrid narrative resource policy below; flag integration needs to development rather than inventing systems. Keep world facts in World Bible; reconcile conflicts with user before changing canon.
+
+## World and resource utilization
+Narrative availability is broader than gameplay availability. Consult the World Bible for canon, Graphics Library for production and development-only visual resources, relevant current content definitions for actual entities and pools, Foundation for approved direction, and Continuity for implementation and verification evidence. Follow linked graphics capability references when graphics work is relevant. Do not assume empty directory placeholders represent the full content library.
+
+- Implemented and verified resources: freely use within established capabilities.
+- Developed but not integrated resources: freely use in narrative planning; identify integration dependencies.
+- Approved worldbuilding: use regardless of implementation.
+- Approved development direction: anticipate in stories, identifying outstanding development requirements.
+- Undeveloped or proposed resources: explore creatively; obtain approval before establishing new canon or dependencies.
+
+Resource status and canon status are separate: graphical samples, sample IDs and visual profiles do not automatically establish named locations, inhabitants or lore. Use actual entity IDs where established. Do not assume development-only graphics are accessible in gameplay. Story approval does not authorize implementation or Workshop changes.
+
+Before offering premises, consider the breadth of existing systems, planets, stations, species, characters, occupations, ships, facilities, environments, activities and relationships, including developed resources awaiting integration. Prefer meaningful use of underused resources when appropriate. Asset-supported, asset-inspired and story-driven premises are all valid; do not force asset use or reject worthwhile stories solely because new development is needed.
+
+## Narrative direction and coverage
+Consider exploration and discovery, humanitarian assistance, personal relationships, commercial adventures, investigation and mystery, frontier dangers, and everyday frontier life. These are opportunities, not quotas. Across stories, seek variety in settings, participants, objectives and causal conflicts while preserving continuity and the nonlethal, decision-driven direction. Derive coverage from existing story entries and resource sources rather than maintaining a duplicate inventory. Record significant recurring or newly used resources and outstanding dependencies in the existing story entry when useful. Preserve player-owned identities and conditional outcomes.
 
 ## Status vocabulary
 PROPOSED; BLUEPRINT APPROVED; DRAFT REVIEWED; NARRATIVE APPROVED; IMPLEMENTED; VERIFIED. Use evidence for each status; never assume optional events occurred.
