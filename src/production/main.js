@@ -30,3 +30,6 @@ import {mountSceneGallery} from './scene-gallery.js';
 mountSceneGallery(app);
 
 const facilityButton=document.createElement('button');facilityButton.textContent='Verify integrated facilities';const facilityOutput=document.createElement('pre');facilityOutput.style.whiteSpace='pre-wrap';app.insertBefore(facilityOutput,app.firstChild.nextSibling.nextSibling.nextSibling);app.insertBefore(facilityButton,facilityOutput);facilityButton.onclick=async()=>{facilityButton.disabled=true;facilityOutput.textContent='Running…';try{const {verifyFacilities}=await import('./verify-facilities.js');await verifyFacilities(t=>facilityOutput.textContent=t);}catch(e){facilityOutput.textContent+='\nVerification error: '+e.message;}finally{facilityButton.disabled=false;}};
+
+import {mountNarrativePreview} from './narrative-preview.js';
+mountNarrativePreview(app);
