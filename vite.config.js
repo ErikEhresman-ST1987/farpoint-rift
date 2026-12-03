@@ -1,2 +1,3 @@
 import { defineConfig } from 'vite';
-export default defineConfig({base:'/farpoint-rift/'});
+import { resolve } from 'node:path';
+export default defineConfig({base:'/farpoint-rift/',build:{rollupOptions:{input:{game:resolve('index.html'),development:resolve('development.html')}}}});
