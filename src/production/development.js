@@ -41,3 +41,6 @@ try { mountPlanetGallery(app); const graphics=app.querySelector('#graphics-g01a'
 
 import {mountEnvironmentGallery} from './space-environment-gallery.js';
 try{mountEnvironmentGallery(app);const section=app.querySelector('#graphics-g02a');const planets=app.querySelector('#graphics-g01a');app.insertBefore(section,planets?planets.nextSibling:detail.nextSibling);}catch(e){const p=document.createElement('p');p.textContent='G02a preview error: '+e.message;app.insertBefore(p,detail.nextSibling);}
+
+import {mountInteriorGallery} from './station-interior-gallery.js';
+try{mountInteriorGallery(app);const section=app.querySelector('#graphics-g03a');app.insertBefore(section,detail.nextSibling);}catch(e){const p=document.createElement('p');p.textContent='G03a preview error: '+e.message;app.insertBefore(p,detail.nextSibling);}

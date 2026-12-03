@@ -288,3 +288,6 @@ G02a user reports starfields and asteroids checked and positive overall artwork 
 
 
 G02a-1: user reports great improvement and overall satisfactory appearance. Visual acceptance recorded; individual remaining functional checks not separately reported. G03 next, pending approval.
+
+
+G03a approved: four station room types, six architectural profiles including mixed; restrained palette and furnishing options. Added native SVG library and selector gallery, catalog reference and tests. Existing character renderer exposed separately; no NPC placement or gameplay bindings in gallery. No save or gameplay changes. CI and visual acceptance pending.

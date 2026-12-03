@@ -61,3 +61,6 @@ Approved opening clarification: the uncle has saved enough to retire comfortably
 
 ## Graphical resource reference
 For narrative location and encounter presentation, consult [GRAPHICS-LIBRARY.md](GRAPHICS-LIBRARY.md). Graphical samples are not canon additions; use established world identities and request missing artwork when needed.
+
+
+Approved G03a graphical direction: Human rectangular/practical; Velari rounded/flowing; Draketh robust/heavy supports; Sethari tall/sweeping; Tavren adaptable/modular; mixed combines shared standards and selected features. These are visual design profiles, not universal cultural rules or mandatory location assignments. See GRAPHICS-LIBRARY.md.
