@@ -1,0 +1,10 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {bridgeView,bridgeConsoles} from '../src/production/campaign/bridge-view.js';
+import {sceneMarkup} from '../src/production/scene-graphics.js';
+import {standardEquipment} from '../src/production/content/equipment.js';
+const state=()=>({data:{captain:{identity:{givenName:'Picard'}},opening:{shipId:'ship:test'},ships:[{id:'ship:test',name:'Enterprise',locationId:'avelis:halden-works',condition:90,equipment:[{definitionId:standardEquipment[0].id,condition:80}]}],continuation:{scene:{room:'bridge',berth:'dock'},credits:1250,cargo:[],contacts:{elias:{location:'avelis:caldris-station',relationship:'family-mentor'},taris:{vessel:'Silverwing',relationship:'positive-acquaintance'}}}}});
+test('Bridge derives current campaign status without mutation',()=>{const s=state(),before=JSON.stringify(s),v=bridgeView(s);assert.equal(v.name,'Enterprise');assert.equal(v.captain,'Picard');assert.equal(v.credits,1250);assert.equal(v.condition,90);assert.equal(v.equipment[0].condition,80);assert.equal(v.contacts[1].relationship,'Positive acquaintance');assert.equal(v.contacts[1].location,'Silverwing');assert.equal(JSON.stringify(s),before);v.scene.berth='free';assert.equal(s.data.continuation.scene.berth,'dock');});
+test('Navigation lists five established local destinations only',()=>{const v=bridgeView(state());assert.equal(v.destinations.length,5);assert.equal(v.destinations.filter(x=>x.current).length,1);assert.equal(v.location,'Halden Works');assert.ok(v.destinations.every(x=>x.id.startsWith('avelis:')));});
+test('Bridge renders docked exterior and five semantic console targets',()=>{const v=bridgeView(state()),art=sceneMarkup(v.scene,'campaign-bridge');assert.ok(art.includes('data-exterior="dock"'));assert.ok(art.includes('BERTH 01'));for(const a of bridgeConsoles)assert.ok(art.includes('data-action="'+a+'"'),a);});
+test('Bridge unavailable before continuation or outside bridge',()=>{const s=state();s.data.continuation.scene.room='terminal';assert.throws(()=>bridgeView(s));delete s.data.continuation;assert.throws(()=>bridgeView(s));});
