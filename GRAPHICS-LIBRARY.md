@@ -1,0 +1,45 @@
+# Farpoint Rift — Shared Graphics Library
+Read this before generating narrative locations, encounters, or gameplay presentation. Source of truth: current production-p01 branch. World Bible governs canon; graphical samples do not create canon. Existing development workspace: https://erikehresman-st1987.github.io/farpoint-rift/development.html
+
+## Resource map
+All source paths below are relative to src/production/. Read exported registries and sample configurations directly before choosing component IDs; do not invent identifiers.
+| Resource | Module | Public API / configuration source | Status |
+|---|---|---|---|
+| Spacecraft | spacecraft-graphics.js | shipParts, shipSamples; renderShip(config, renderId, motion=false) | Existing production library |
+| NPCs | characters.js, character-garments.js | species, wardrobe, accessories, expressions, samples, chooseAppearance; renderCharacter(appearance, renderId, portrait=false) | Existing production library |
+| Stations/buildings | facility-graphics.js | structureParts, structureSamples; renderStructure(kind, config, renderId); renderDevelopment(record, renderId) | Existing production library |
+| Interiors/bridge | scene-graphics.js, content/scene-access.js | sceneMarkup(sceneState, renderId), sceneChoices, roomNames | Existing production library |
+| Destination exterior | destination-graphics.js | destinationExterior(destinationId, berth, renderId) | Existing production renderer; not yet upgraded to G01/G02 |
+| Planets | planet-graphics.js | merath, planetSamples; renderPlanet(config, renderId, {x,y,r}) returns SVG group | G01a 9/9; G01b visual approval and G01b-1 5/5; development only |
+| Space environments | space-environment.js | environmentParts, environmentSamples, renderEnvironment(config, renderId), renderAsteroid(shape, renderId, placement) | G02a provisional; development only |
+
+## Narrative to gameplay handoff
+Narrative authors describe the scene and reference a library, existing sample/configuration ID or explicit valid component configuration. Do not embed SVG in Ink or story content. Example handoff (illustrative metadata, not an implemented schema):
+- location: established Merath destination (use actual destination ID from content)
+- exterior: planet-graphics.js / merath (config id avelis:merath)
+- environment: space-environment.js / environment-2 (standard starfield; provisional until G02a acceptance)
+- interior: scene-graphics.js / room bridge, berth free
+- characters: existing campaign NPC appearance records, not gallery sample identities.
+Gameplay resolves references against registries, validates configuration, assigns unique render IDs, and renders in existing scene layers. Preserve stable identity across visits and saves; no random regeneration on render. Gameplay owns physical access, travel, interactions and authoritative instrument data. If a needed graphic is missing, request it from graphics workstream; do not invent an implemented asset or silently replace approved art. New sample IDs are not destination IDs. No new save schema or narrative parser is authorized by this document.
+
+## Planet configurations
+merath = avelis:merath; additional samples: sample:terrestrial, sample:desert, sample:rocky, sample:volcanic, sample:frozen, sample:gas, sample:rocky-moon, sample:icy-moon. These eight are visual examples, not named canon worlds. Gas sample has rings. Merath unchanged from G01a.
+
+## Environment configurations
+- environment-1: Sparse starfield
+- environment-2: Standard starfield
+- environment-3: Dense starfield
+- environment-4: Individual asteroid
+- environment-5: Sparse asteroid field
+- environment-6: Dense asteroid field
+- environment-7: Violet nebula
+- environment-8: Teal nebula
+- environment-9: Amber nebula
+- environment-10: Blue star
+- environment-11: Gold star
+- environment-12: Red star
+- environment-13: Orbital environment
+Render environment in a 1000 × 370 SVG coordinate space. Asteroid shapes: angular, elongated, rounded. Components can be combined via explicit config keys in environmentParts. Fixed deterministic star/field layout; no campaign state.
+
+## Maintenance and acceptance
+Graphics workstream updates this catalog and continuity whenever a module or acceptance status changes. Narrative and gameplay chats read latest branch, World Bible, Foundation, Continuity and this catalog at each relevant increment. Use existing development workspace for visual verification; CI is not visual approval. Selective production integration requires human approval. Preserve existing modules and save compatibility. Construction protocol: https://github.com/ErikEhresman-ST1987/sprite-factory/blob/main/AI-MODULAR-SVG-CONSTRUCTION.md and AI-NATIVE-SCENE-INTEGRATION.md. No Sprite Factory changes.

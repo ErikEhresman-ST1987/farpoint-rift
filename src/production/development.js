@@ -38,3 +38,6 @@ const home=document.createElement('a');home.href='./';home.textContent='Return t
 
 import {mountPlanetGallery} from './planet-gallery.js';
 try { mountPlanetGallery(app); const graphics=app.querySelector('#graphics-g01a'); app.insertBefore(graphics,detail.nextSibling); } catch(error) { const warning=document.createElement('p');warning.textContent='G01a preview error: '+error.message;app.insertBefore(warning,detail.nextSibling); }
+
+import {mountEnvironmentGallery} from './space-environment-gallery.js';
+try{mountEnvironmentGallery(app);const section=app.querySelector('#graphics-g02a');const planets=app.querySelector('#graphics-g01a');app.insertBefore(section,planets?planets.nextSibling:detail.nextSibling);}catch(e){const p=document.createElement('p');p.textContent='G02a preview error: '+e.message;app.insertBefore(p,detail.nextSibling);}

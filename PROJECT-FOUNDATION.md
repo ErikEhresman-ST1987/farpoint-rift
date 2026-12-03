@@ -126,3 +126,7 @@ Scene-first interaction is mandatory across playable environments. The scene is 
 Approved P02b-2: graphical local system chart is primary navigation control; touch destinations, highlight route and explicitly set course. Helm executes course through separately validated departure/travel actions. Schematic coordinates are presentation only, not travel distances. Accessible alternative controls retained. P02b-2 does not authorize economic values or travel effects.
 
 Approved P02c-1 visual principle: viewscreen communicates current destination and physical activity, not merely generic decoration. Travel engagement automatically completes arrival after short presentation; persistent pending journey resumes safely, no routine completion click. Distinct approach and connected views. Opening screen should invite exploration through civilian frontier artwork with readable functional menu.
+
+
+## Shared graphical resources
+Before narrative or gameplay graphical content work, read [GRAPHICS-LIBRARY.md](GRAPHICS-LIBRARY.md) and inspect current exported registries. It is the shared resource catalog and handoff reference, not a new runtime schema. World Bible remains canon; development-only graphics require selective integration approval.

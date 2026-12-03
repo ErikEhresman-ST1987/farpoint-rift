@@ -279,3 +279,6 @@ User approved existing production-p01 development workspace and Pages deployment
 
 ## G01b — planetary expansion
 G01a passed all nine iPad checks and GitHub workflow succeeded. G01b approved; eight provisional category samples added to existing planetary registry and gallery with selectable bridge preview. Merath rendering unchanged. No campaign or gameplay integration. Visual acceptance and CI pending.
+
+
+G01b-1: full-card touch selection correction; all five iPad checks passed, CI/deployment successful. User accepted all nine visual categories. G02a approved with shared graphics catalog requirement. Added [GRAPHICS-LIBRARY.md](GRAPHICS-LIBRARY.md) and Foundation link; G02a environment gallery and components development only; CI and visual checks pending.

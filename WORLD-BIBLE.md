@@ -57,3 +57,7 @@ Older Velari settlement, now multicultural with all five species. Stable yellow 
 Younger frontier community founded by independent Draketh prospectors, subsequently multicultural. Orange dwarf star; Tarek barren rocky inner planet; Drenak Belt mineral-rich asteroid field; Vessara cold terrestrial planet with two moons; Neral gas giant with four moons; sparsely surveyed outer icy debris field. Two installations: Waypost Station orbiting Vessara (supplies, basic repair, accommodation, commerce, local administration), Drenak Mining Base in belt (extraction, limited processing, freight). No major engineering center, advanced medical facility or established agricultural settlement. Imports food, medicine, equipment and personnel; exports minerals to Avelis. Reciprocal Rift passage connects Avelis and Kareth. Exact orbital distances, travel durations, mineral composition, moon names and discoveries remain open. All above geography and names approved by user.
 
 Approved opening clarification: the uncle has saved enough to retire comfortably on a beautiful planet of his choosing; the planet's identity remains open. Caldris Station replaces the former station name throughout current canon.
+
+
+## Graphical resource reference
+For narrative location and encounter presentation, consult [GRAPHICS-LIBRARY.md](GRAPHICS-LIBRARY.md). Graphical samples are not canon additions; use established world identities and request missing artwork when needed.
