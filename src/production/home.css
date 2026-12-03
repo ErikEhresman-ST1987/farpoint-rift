@@ -3,3 +3,5 @@
 .home-menu label{display:grid;gap:.4rem;text-align:left}.home-menu input,.home-menu select{font:inherit;padding:.7rem;min-height:44px;width:100%;border-radius:6px}.home-menu button:not(:disabled){color:#e5edf5;cursor:pointer}.home-menu button:disabled{opacity:.55}
 
 .opening-prose{text-align:left;line-height:1.65}.opening-prose p{margin:.75rem 0}.opening-choices{display:grid;gap:.65rem}.opening-choices button{text-align:left;white-space:normal;line-height:1.4;min-height:44px}.opening-summary{text-align:left;border:1px solid #40536a;border-radius:8px;padding:1rem}.opening-summary p{margin:.5rem 0}
+
+.title-art{display:none}.game-home:has(.title-mode){position:relative;isolation:isolate;overflow:hidden}.game-home:has(.title-mode) .title-art{display:block;position:absolute;inset:0;z-index:-1;pointer-events:none}.title-art svg{width:100%;height:100%;display:block}.home-menu.title-mode{padding:1.4rem;background:#091522d9;border:1px solid #7895a655;border-radius:16px;box-shadow:0 12px 50px #0007}.game-home:has(.title-mode) footer{background:#091522c9;border-radius:8px;padding:.25rem .6rem}

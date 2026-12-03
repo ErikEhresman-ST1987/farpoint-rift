@@ -11,3 +11,5 @@
 
 .bridge-stage{position:relative}.travel-overlay{position:absolute;top:4%;left:50%;transform:translateX(-50%);background:#142a38ed;border:1px solid #b69b71;border-radius:8px;padding:.6rem;text-align:center;z-index:1}.travel-streaks{animation:travel-streak 2s ease-out both}@keyframes travel-streak{from{transform:translateX(0);opacity:1}to{transform:translateX(-100px);opacity:.2}}.bridge-error{color:#ffd4ad}
 @media(prefers-reduced-motion:reduce){.travel-streaks{animation:none!important}}
+
+.travel-streaks{animation:travel-streak 2s linear both;transform-box:fill-box}@keyframes travel-streak{0%{transform:translateX(120px) scaleX(.5);opacity:.2}35%{opacity:1}100%{transform:translateX(-240px) scaleX(1.5);opacity:.3}}.bridge-stage [data-destination-exterior]{animation:destination-reveal .65s ease-out both}@keyframes destination-reveal{from{opacity:.25}to{opacity:1}}@media(prefers-reduced-motion:reduce){.bridge-stage [data-destination-exterior]{animation:none!important}}

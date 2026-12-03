@@ -1,3 +1,4 @@
+import {destinationExterior} from './destination-graphics.js';
 import {berthAt} from './campaign/travel.js';
 import {chartMarkup,plotCourse} from './navigation-chart.js';
 import {bridgeView,bridgeConsoles,bridgeLabels} from './campaign/bridge-view.js';
@@ -9,9 +10,10 @@ export function mountBridge(section,s,{history,home,note,perform}){
  const el=(tag,text,cls)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n;};
  const button=(text,fn)=>{const b=el('button',text);b.type='button';b.onclick=fn;return b;};
  const heading=el('h2',v.name);heading.tabIndex=-1;
- const status=el('p','Captain '+v.captain+' · '+v.location+', Avelis · '+(v.berth==='dock'?'Docked':v.berth==='land'?'Landed':'Undocked'),'bridge-status');
+ const status=el('p','Captain '+v.captain+' · '+v.location+', Avelis · '+(v.travel.pending?'In transit':v.berth==='dock'?'Docked':v.berth==='land'?'Landed':'Undocked'),'bridge-status');
  const balance=el('p',v.credits.toLocaleString()+' credits · Hull '+v.condition+'% · Cargo '+(v.cargo.length?v.cargo.length+' items':'empty'),'bridge-status');
  const art=el('div',undefined,'scene-art');art.innerHTML=sceneMarkup(v.scene,'campaign-bridge');
+ const current=v.destinations.find(f=>f.current);const exterior=art.querySelector('[data-exterior]');if(exterior&&!v.travel.pending)exterior.outerHTML=destinationExterior(current.id,v.berth,'campaign-destination');
  const panel=el('dialog',undefined,'scene-panel bridge-panel');panel.setAttribute('aria-labelledby','bridge-panel-title');
  const menu=el('dialog',undefined,'scene-panel bridge-panel');menu.setAttribute('aria-label','Bridge menu');
  let opener=null;
@@ -20,10 +22,10 @@ export function mountBridge(section,s,{history,home,note,perform}){
  const nav=el('div',undefined,'bridge-controls');
  let selected=null, plotted=v.travel.course, acting=false;
  const buttons=new Map();
- async function act(type,payload={}){if(acting)return;acting=true;const controls=[...section.querySelectorAll('button')].filter(x=>!x.disabled);controls.forEach(x=>x.disabled=true);try{await perform(type,payload);}catch(e){acting=false;controls.forEach(x=>x.disabled=false);const error=el('p',e.message,'bridge-error');error.setAttribute('role','alert');(panel.open?panel:stage).append(error);}}
+ async function act(type,payload={}){if(acting)return;acting=true;const controls=[...section.querySelectorAll('button')].filter(x=>!x.disabled);controls.forEach(x=>x.disabled=true);try{await perform(type,payload);}catch(e){acting=false;controls.forEach(x=>x.disabled=false);const error=el('p',e.message,'bridge-error');if(v.travel.pending){const overlay=stage.querySelector('.travel-overlay');overlay?.append(error,button('Retry arrival',()=>act('travel.arrive')));return;}error.setAttribute('role','alert');(panel.open?panel:stage).append(error);}}
 
  function show(a,source){
-  if(acting||!bridgeConsoles.includes(a))return;
+  if(acting||v.travel.pending||!bridgeConsoles.includes(a))return;
   panel.classList.toggle('navigation-panel',a==='navigation');if(menu.open)menu.close();opener=source??document.activeElement;const title=el('h3',bridgeLabels[a]);title.id='bridge-panel-title';panel.replaceChildren(title);
   for(const [key,b] of buttons)b.setAttribute('aria-pressed',String(key===a));
   const line=t=>panel.append(el('p',t));
@@ -35,7 +37,7 @@ export function mountBridge(section,s,{history,home,note,perform}){
    const target=v.destinations.find(f=>f.id===plotted);
    line(target?'Course plotted: '+target.name:'No course plotted.');
    line('Fuel '+v.travel.fuel+'/100 · Local journey: 5 fuel, 0.5% hull wear, 2 hours · Arrival berth: 10 credits');
-   if(v.travel.pending){panel.append(button('Complete journey',()=>act('travel.arrive')));}
+   if(v.travel.pending){line('Arriving automatically…');}
    else {
     const ready=!!target&&v.travel.fuel>=5&&v.condition>=.5&&v.credits>=10;
     if(v.berth!=='free'){const depart=button(v.berth==='land'?'Lift off':'Undock',()=>act('travel.depart'));depart.disabled=!ready;panel.append(depart);}
@@ -64,15 +66,17 @@ export function mountBridge(section,s,{history,home,note,perform}){
  }
  for(const a of bridgeConsoles){const b=button(bridgeLabels[a],()=>show(a,menuButton));b.setAttribute('aria-pressed','false');buttons.set(a,b);controls.append(b);}
  for(const n of art.querySelectorAll('[data-action]')){const a=n.dataset.action;if(!bridgeConsoles.includes(a))continue;n.setAttribute('aria-label',bridgeLabels[a]);n.onclick=()=>show(a,n);n.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();show(a,n);}};}
- const menuButton=button('Menu',()=>menu.showModal());menuButton.setAttribute('aria-haspopup','dialog');
+ const menuButton=button('Menu',()=>menu.showModal());menuButton.disabled=!!v.travel.pending;menuButton.setAttribute('aria-haspopup','dialog');
  const header=el('header',undefined,'bridge-header');const identity=el('div',undefined,'bridge-identity');identity.append(heading,status);header.append(identity,menuButton);
  menu.append(el('h3','Bridge menu'),el('p','Alternative console controls'),controls);
  nav.append(button('Review opening adventure',()=>{menu.close();history();}),button('Return to main menu',()=>{menu.close();home();}),button('Return to bridge',()=>menu.close()));
  menu.append(nav);
  const stage=el('div',undefined,'bridge-stage');stage.append(art);
- if(v.travel.pending){const target=v.destinations.find(f=>f.id===v.travel.pending.to);const overlay=el('div',undefined,'travel-overlay');overlay.append(el('p','Traveling to '+target.name),button('Complete journey',()=>act('travel.arrive')));stage.append(overlay);art.classList.add('travel-active');const view=art.querySelector('#campaign-bridge-view-environment');if(view){const ns='http://www.w3.org/2000/svg';const streaks=document.createElementNS(ns,'g');streaks.setAttribute('class','travel-streaks');for(let i=0;i<30;i++){const l=document.createElementNS(ns,'line');l.setAttribute('x1',150+i*31);l.setAttribute('x2',190+i*31);l.setAttribute('y1',65+(i*47)%310);l.setAttribute('y2',65+(i*47)%310);l.setAttribute('stroke','#b6e7ff');l.setAttribute('stroke-width','2');streaks.append(l);}view.append(streaks);}}
+ if(v.travel.pending){const target=v.destinations.find(f=>f.id===v.travel.pending.to);const overlay=el('div',undefined,'travel-overlay');overlay.setAttribute('role','status');overlay.append(el('p','Traveling to '+target.name+'…'));stage.append(overlay);art.classList.add('travel-active');const view=art.querySelector('#campaign-bridge-view-environment');if(view){const ns='http://www.w3.org/2000/svg';const streaks=document.createElementNS(ns,'g');streaks.setAttribute('class','travel-streaks');for(let i=0;i<30;i++){const l=document.createElementNS(ns,'line');l.setAttribute('x1',150+i*31);l.setAttribute('x2',190+i*31);l.setAttribute('y1',65+(i*47)%310);l.setAttribute('y2',65+(i*47)%310);l.setAttribute('stroke','#b6e7ff');l.setAttribute('stroke-width','2');streaks.append(l);}view.append(streaks);}}
 
  section.replaceChildren(header,stage,balance,panel,menu);
  note.textContent='Campaign saved.';
  heading.focus({preventScroll:true});window.scrollTo(0,0);
+ if(v.travel.pending){const delay=window.matchMedia('(prefers-reduced-motion: reduce)').matches?0:2000;setTimeout(()=>{if(stage.isConnected)act('travel.arrive');},delay);}
+
 }
