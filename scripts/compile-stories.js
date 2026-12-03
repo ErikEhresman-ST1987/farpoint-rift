@@ -8,7 +8,14 @@ for(const dir of fs.readdirSync(root,{withFileTypes:true}).filter(d=>d.isDirecto
  const folder=path.join(root,dir);
  const manifest=JSON.parse(fs.readFileSync(path.join(folder,'manifest.json'),'utf8'));
  if(manifest.schema!==1||manifest.id!==dir||! /^[a-z][a-z0-9-]*$/.test(dir)||! /^[0-9]+\.[0-9]+$/.test(manifest.version)||typeof manifest.title!=='string'||!manifest.title||!Array.isArray(manifest.outcomes)||!manifest.outcomes.length||new Set(manifest.outcomes).size!==manifest.outcomes.length||manifest.outcomes.some(x=>typeof x!=='string'||! /^[a-z][a-z0-9-]*$/.test(x)))throw Error('Invalid story manifest '+dir);
- const compiled=new Compiler(fs.readFileSync(path.join(folder,'story.ink'),'utf8')).Compile().ToJson();
+ let compiled;
+ try {
+  const compiler=new Compiler(fs.readFileSync(path.join(folder,'story.ink'),'utf8'),{errorHandler:(message,type)=>console.error(dir+': '+message)});
+  compiled=compiler.Compile().ToJson();
+ } catch(error) {
+  console.error('Story compilation failed: '+dir+': '+error.message);
+  process.exit(1);
+ }
  packages.push({manifest,compiled});
 }
 fs.mkdirSync(output,{recursive:true});

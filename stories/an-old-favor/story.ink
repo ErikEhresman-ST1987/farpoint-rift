@@ -122,7 +122,8 @@ He sets the container aside.
 BRANNIK: “Your uncle once helped me rebuild an entire power distribution assembly using parts salvaged from three different ships. Took us two days. Neither of us could agree afterward whose idea it was.”
 He chuckles.
 BRANNIK: “So, how was your first voyage?”
-{ branch == "assisted":
+{
+- branch == "assisted":
     -> workshop_a
 - branch == "relayed":
     -> workshop_b
@@ -161,7 +162,8 @@ BRANNIK: “Any family of Elias is welcome here.”
 === farewell ===
 You contact your uncle back on Caldris Station.
 ELIAS: “Made it, did you? Good! How’s that old troublemaker Brannik?”
-{ branch == "assisted":
+{
+- branch == "assisted":
     PLAYER: “He’s doing well. I delivered the parts. I also helped a stranded captain repair their propulsion system along the way.”
     ELIAS: “Already making friends, are you?”
     He smiles.
@@ -190,11 +192,21 @@ ELIAS: “Safe travels, Captain.”
 The transmission ends.
 Your ship is ready. Your first assignment is complete. Beyond the station, the Rift awaits.
 Where you go next is your decision.
-{ branch == "assisted":
-    # outcome:assisted
+{
+- branch == "assisted":
+    -> ending_a
 - branch == "relayed":
-    # outcome:relayed
+    -> ending_b
 - else:
-    # outcome:declined
+    -> ending_c
 }
+-> END
+=== ending_a ===
+# outcome:assisted
+-> END
+=== ending_b ===
+# outcome:relayed
+-> END
+=== ending_c ===
+# outcome:declined
 -> END
