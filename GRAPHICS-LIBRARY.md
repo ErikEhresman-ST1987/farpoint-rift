@@ -11,7 +11,7 @@ All source paths below are relative to src/production/. Read exported registries
 | Interiors/bridge | scene-graphics.js, content/scene-access.js | sceneMarkup(sceneState, renderId), sceneChoices, roomNames | Existing production library |
 | Destination exterior | destination-graphics.js | destinationExterior(destinationId, berth, renderId) | Existing production renderer; not yet upgraded to G01/G02 |
 | Planets | planet-graphics.js | merath, planetSamples; renderPlanet(config, renderId, {x,y,r}) returns SVG group | G01a 9/9; G01b visual approval and G01b-1 5/5; development only |
-| Space environments | space-environment.js | environmentParts, environmentSamples, renderEnvironment(config, renderId), renderAsteroid(shape, renderId, placement) | G02a artwork accepted by user except density adjustment; G02a-1 verification pending; development only |
+| Space environments | space-environment.js | environmentParts, environmentSamples, renderEnvironment(config, renderId), renderAsteroid(shape, renderId, placement) | G02a/G02a-1 visually accepted; development only |
 
 ## Narrative to gameplay handoff
 Narrative authors describe the scene and reference a library, existing sample/configuration ID or explicit valid component configuration. Do not embed SVG in Ink or story content. Example handoff (illustrative metadata, not an implemented schema):
@@ -45,4 +45,6 @@ Render environment in a 1000 × 370 SVG coordinate space. Asteroid shapes: angul
 Graphics workstream updates this catalog and continuity whenever a module or acceptance status changes. Narrative and gameplay chats read latest branch, World Bible, Foundation, Continuity and this catalog at each relevant increment. Use existing development workspace for visual verification; CI is not visual approval. Selective production integration requires human approval. Preserve existing modules and save compatibility. Construction protocol: https://github.com/ErikEhresman-ST1987/sprite-factory/blob/main/AI-MODULAR-SVG-CONSTRUCTION.md and AI-NATIVE-SCENE-INTEGRATION.md. No Sprite Factory changes.
 
 
-G02a-1: starfield counts sparse 110, standard 220, dense 440. All other artwork retained. User positive visual feedback on G02a; revised density and remaining functional checks pending.
+G02a-1: starfield counts sparse 110, standard 220, dense 440. All other artwork retained. User positive visual feedback on G02a; revised density visually accepted; remaining individual functional checks not separately reported.
+
+G02a-1 user visually accepted revised artwork. Available for narrative planning and selective gameplay integration subject to approval.

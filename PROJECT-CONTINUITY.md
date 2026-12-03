@@ -285,3 +285,6 @@ G01b-1: full-card touch selection correction; all five iPad checks passed, CI/de
 
 
 G02a user reports starfields and asteroids checked and positive overall artwork feedback; requests sparse become former standard, standard become former dense, and new denser level. G02a-1 changes counts to 110/220/440 (440 selected as approximate doubling). No other artwork or gameplay changes. Revised visual and functional verification pending.
+
+
+G02a-1: user reports great improvement and overall satisfactory appearance. Visual acceptance recorded; individual remaining functional checks not separately reported. G03 next, pending approval.
