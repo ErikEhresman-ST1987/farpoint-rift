@@ -1,1 +1,1 @@
-export const release = Object.freeze({ increment: 'P01g', version: '0.1.0' });
+export const release = Object.freeze({ increment: 'P01h', version: '0.1.0' });

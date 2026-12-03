@@ -1,10 +1,10 @@
 import './style.css';
 import './home.css';
 import {release} from './release.js';
-import {openCampaign,readCampaign} from './campaign/storage.js';
+import {openCampaign,readCampaign,commitAction} from './campaign/storage.js';
 import {validate} from './campaign/state.js';
 import {newCampaign,enterCampaign,loadRuntime} from './campaign/new-game.js';
-import {narrativeView} from './content/narrative.js';
+import {openingView,openingChoice} from './campaign/play-opening.js';
 import {species} from './characters.js';
 const app=document.querySelector('#app');app.classList.add('game-home');
 const section=document.createElement('section');section.className='home-menu';
@@ -17,6 +17,29 @@ const footer=document.createElement('footer');const version=document.createEleme
 let db,runtime,busy=false;
 function home(saved){section.replaceChildren(title,subtitle,fresh,resume,settings,note);fresh.disabled=!!saved;resume.disabled=!saved;note.textContent=saved?'Saved campaign available. New Game is disabled to protect your progress.':'Create your captain to begin.';}
 function createForm(){const form=document.createElement('form');form.className='home-menu';const name=document.createElement('input');name.required=true;name.maxLength=60;name.placeholder='Captain name';const race=document.createElement('select');for(const s of species){const o=document.createElement('option');o.value=o.textContent=s;race.append(o);}const age=document.createElement('input');age.type='number';age.min=18;age.max=120;age.value=35;age.required=true;for(const [label,control] of [['Captain name',name],['Species',race],['Age',age]]){const l=document.createElement('label');l.textContent=label;l.append(control);form.append(l);}const submit=document.createElement('button');submit.type='submit';submit.textContent='Create captain';form.append(submit);form.onsubmit=e=>{e.preventDefault();if(!busy)enter({name:name.value,species:race.value,age:Number(age.value)},submit);};section.replaceChildren(title,form,button('Back',()=>home(false)),note);}
-async function enter(input,submit){if(busy)return;busy=true;if(submit)submit.disabled=true;fresh.disabled=resume.disabled=true;note.textContent='Opening campaign…';try{const s=await enterCampaign(db,runtime,input?newCampaign(crypto.randomUUID(),input):undefined);const v=narrativeView(s.data,runtime.defs,'an-old-favor');const heading=document.createElement('h2');heading.textContent='An Old Favor';const captain=document.createElement('p');captain.textContent='Captain '+s.data.captain.identity.givenName;const lines=v.lines.map(line=>{const p=document.createElement('p');p.textContent=line;return p;});section.replaceChildren(heading,captain,...lines,note,button('Return to main menu',()=>home(true)));note.textContent='Campaign saved. Dialogue choices will be enabled in P01h.';}catch(e){note.textContent=e.message;if(submit)submit.disabled=false;else resume.disabled=false;}finally{busy=false;}}
+async function enter(input,submit){if(busy)return;busy=true;if(submit)submit.disabled=true;fresh.disabled=resume.disabled=true;note.textContent='Opening campaign…';try{const s=await enterCampaign(db,runtime,input?newCampaign(crypto.randomUUID(),input):undefined);renderOpening(s);}catch(e){note.textContent=e.message;if(submit)submit.disabled=false;else resume.disabled=false;}finally{busy=false;}}
+function renderOpening(s){
+ const v=openingView(s,runtime.defs);
+ const heading=document.createElement('h2');heading.textContent='An Old Favor';heading.tabIndex=-1;
+ const captain=document.createElement('p');captain.textContent='Captain '+s.data.captain.identity.givenName;
+ const status=document.createElement('p');status.className='home-note';status.textContent=v.ship+' · '+v.location+' · '+v.credits.toLocaleString()+' credits';
+ const narrative=document.createElement('div');narrative.className='opening-prose';
+ for(const line of v.lines){const p=document.createElement('p');p.textContent=line;narrative.append(p);}
+ const choices=document.createElement('div');choices.className='opening-choices';
+ const controls=[];
+ let name;
+ if(v.choices.some(c=>c.rename)){const l=document.createElement('label');l.textContent='New spacecraft name (only if renaming)';name=document.createElement('input');name.maxLength=60;name.placeholder='Enter spacecraft name';l.append(name);choices.append(l);}
+ for(const c of v.choices){const b=button(c.text,async()=>{
+ if(busy)return;busy=true;controls.forEach(x=>x.disabled=true);note.textContent='Saving decision…';
+ try{const a=openingChoice(s,runtime.defs,c.index,c.rename?name.value.trim():undefined);const result=await commitAction(db,a,runtime.reduce,runtime.domain);renderOpening(result.state);}
+ catch(e){note.textContent=e.message+' — no decision applied by this attempt. Return to menu and continue if needed.';controls.forEach(x=>x.disabled=false);}
+ finally{busy=false;}
+ });controls.push(b);choices.append(b);}
+ if(v.complete){const summary=document.createElement('div');summary.className='opening-summary';const h=document.createElement('h3');h.textContent='Opening adventure complete';summary.append(h);for(const [label,value] of v.summary){const p=document.createElement('p');p.textContent=label+': '+value;summary.append(p);}choices.append(summary);}
+ const back=button('Return to main menu',()=>{if(!busy)home(true);});controls.push(back);
+ section.replaceChildren(heading,captain,status,narrative,choices,note,back);
+ note.textContent=v.complete?'Campaign saved. Independent travel and work will follow in later increments.':'Campaign saved. Choose your response.';
+ heading.focus();section.scrollIntoView({block:'start'});
+}
 home(false);fresh.disabled=resume.disabled=true;note.textContent='Checking saved campaign…';
 (async()=>{try{runtime=await loadRuntime();db=await openCampaign();const s=await readCampaign(db);if(s)validate(s,runtime.domain);home(s);}catch(e){note.textContent='Campaign unavailable: '+e.message;fresh.disabled=resume.disabled=true;}})();
