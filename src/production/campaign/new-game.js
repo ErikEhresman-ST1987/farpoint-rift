@@ -7,6 +7,7 @@ import {populate} from '../content/population.js';
 import {validateCharacter} from '../content/character-identity.js';
 import {species} from '../characters.js';
 import {openingInitial,openingDomain,openingReducer} from '../content/opening.js';
+import {continuingDomain,continuingReducer} from './continuation.js';
 import {registry} from '../content/narrative.js';
 import {initializeCampaign,readCampaign,commitAction} from './storage.js';
 export const starterHull={id:'hull:starter-utility',name:'Utility spacecraft',family:'utility',moduleSpaces:6,powerCapacity:20,cargoCapacity:10,accommodation:4,mounts:['industrial']};
@@ -14,8 +15,9 @@ export const starterEconomy=Object.freeze({startingCredits:1000,deliveryPayment:
 const shipDomain=spacecraftDomain(catalog([starterHull],standardEquipment));
 export function campaignRuntime(pkg){
  const defs=registry([pkg]),base=openingDomain(defs,shipDomain);
- const domain=d=>{base(d);validateCharacter(d.captain);assert(d.captain.id===d.opening.captainId,'Captain mismatch');};
- return {defs,domain,reduce:openingReducer(defs,shipDomain)};
+ const validatePhase=continuingDomain(base,shipDomain);
+ const domain=d=>{validatePhase(d);validateCharacter(d.captain);assert(d.captain.id===d.opening.captainId,'Captain mismatch');};
+ return {defs,domain,reduce:continuingReducer(openingReducer(defs,shipDomain),domain)};
 }
 export function newCampaign(id,input,random=Math.random){
  const name=input.name.trim();assert(name.length>0&&name.length<=60&&species.includes(input.species)&&Number.isSafeInteger(input.age)&&input.age>=18&&input.age<=120,'Invalid captain details');

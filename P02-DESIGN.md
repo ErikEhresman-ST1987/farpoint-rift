@@ -1,5 +1,5 @@
 # P02 — Spacecraft and local navigation
-Status: proposed detailed design; P01 accepted, P02 design authorized, implementation pending human approval.
+Status: detailed design accepted; P02a implementation authorized and committed, verification pending.
 Baseline: production-p01 commit 5e2f6101671f864112db98589ca7f2d56c722220; CI 47040961336 118/118, iPad 12/12. Preserve existing campaigns and opening outcomes.
 ## Objective
 After An Old Favor, captain can use bridge as home, inspect ship/cargo/credits/contacts, travel between five established Avelis destinations, dock/land, visit appropriate facilities and return. No direct piloting, combat, new story, market simulation or intersystem travel.
