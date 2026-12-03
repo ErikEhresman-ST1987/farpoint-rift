@@ -35,3 +35,6 @@ import {mountNarrativePreview} from './narrative-preview.js';
 mountNarrativePreview(app);
 
 const home=document.createElement('a');home.href='./';home.textContent='Return to game';app.prepend(home);
+
+import {mountPlanetGallery} from './planet-gallery.js';
+try { mountPlanetGallery(app); const graphics=app.querySelector('#graphics-g01a'); app.insertBefore(graphics,detail.nextSibling); } catch(error) { const warning=document.createElement('p');warning.textContent='G01a preview error: '+error.message;app.insertBefore(warning,detail.nextSibling); }
