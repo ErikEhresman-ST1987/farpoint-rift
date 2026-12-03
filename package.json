@@ -4,14 +4,14 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "vite --host 0.0.0.0",
+    "dev": "vite",
     "build": "npm run build:stories && vite build",
     "preview": "vite preview --host 0.0.0.0",
     "test": "npm run build:stories && node --test tests/*.test.js",
     "build:stories": "node scripts/compile-stories.js"
   },
   "devDependencies": {
-    "vite": "6.3.5"
+    "vite": "6.4.6"
   },
   "dependencies": {
     "inkjs": "2.4.0"
