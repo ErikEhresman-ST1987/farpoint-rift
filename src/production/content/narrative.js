@@ -57,3 +57,5 @@ export function narrativeReducer(defs,authorize,effect){
  validate(d);return d;
  };
 }
+
+export function narrativeVariables(d,defs,key,names){const s=d.stories[key],p=defs.get(key);assert(s&&p,'Unknown active story');const story=session(p,s);return Object.fromEntries(names.map(name=>[name,story.variablesState.$(name)]));}

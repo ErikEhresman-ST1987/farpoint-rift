@@ -1,11 +1,13 @@
 VAR branch = ""
 VAR rename_ship = false
+VAR checkpoint = 0
 -> arrival
 === arrival ===
 After years of maintaining equipment aboard Caldris Station, you stand before a machine that is finally yours to look after.
 Beyond the multicultural commercial station lies Merath, the habitable planet around which Caldris orbits.
 Your uncle, Elias, stands beside his spacecraft, the Wayward Star. He looks at the vessel with a mixture of pride and affection.
 ELIAS: “She’s not the newest ship in the Rift, but she’s dependable. Keep her serviced, treat her well, and she’ll take you just about anywhere you want to go.”
+~ checkpoint = 1
 He hands you the ship’s ownership credentials.
 ELIAS: “Congratulations, Captain.”
 * [Captain. That’s going to take some getting used to.]
@@ -21,6 +23,7 @@ ELIAS: “One more thing. She’s been the Wayward Star for a long time, but she
 * [Choose a new spacecraft name.]
     ~ rename_ship = true
 -
+~ checkpoint = 2
 ELIAS: “Well, it’s official now. She’s yours.”
 He glances toward a nearby cargo container.
 ELIAS: “Now, there is one little favor I’d like to ask.”
@@ -29,6 +32,7 @@ ELIAS: “Now, there is one little favor I’d like to ask.”
 ELIAS: “An old friend of mine, Brannik, runs a repair workshop at Halden Works. It’s an engineering station near the Kestrel Belt. One of his workshop machines has broken down, and I promised to bring him some replacement parts.”
 PLAYER: “You want me to deliver them?”
 ELIAS: “Exactly. He’s already agreed to pay for the delivery. You might as well earn a few credits on your first trip.”
+~ checkpoint = 3
 He transfers Brannik’s contact information and the station’s location to your ship.
 ELIAS: “I’ve left you enough credits to get started. But remember, owning a ship isn’t quite the same as earning a living with one. Fuel, repairs, docking fees — they all add up.”
 * [I’ll make sure he gets the parts.]
@@ -43,6 +47,7 @@ ELIAS: “And don’t forget to enjoy the view. You’re not working maintenance
 * [Continue]
     -> journey
 === journey ===
+~ checkpoint = 4
 The docking clamps release, and your ship slowly moves away from Caldris Station.
 For the first time, you are traveling as an independent captain.
 Caldris Station and Merath recede into the distance as your ship accelerates toward Halden Works.
@@ -110,9 +115,11 @@ The transmission ends.
 You resume your journey toward Halden Works while the Silverwing continues broadcasting its request for assistance.
 -> delivery_gate
 === delivery_gate ===
+~ checkpoint = 5
 * [Continue to Halden Works]
     -> workshop
 === workshop ===
+~ checkpoint = 6
 Halden Works is an engineering station surrounded by equipment, spare machinery and spacecraft awaiting service.
 Inside the repair workshop, a stocky, four-armed Draketh approaches you, wiping grease from his hands.
 BRANNIK: “You must be Elias’s new captain. He told me you were taking over his ship.”
@@ -153,6 +160,7 @@ BRANNIK: “There’s always something happening out there. You’ll get used to
 -> workshop_shared
 === workshop_shared ===
 BRANNIK: “That’s the Rift for you. You leave for one reason and come home with three stories.”
+~ checkpoint = 7
 He transfers the agreed payment to your account.
 BRANNIK: “If you ever need repairs, replacement equipment or modifications, come see me. And if I hear of anyone needing a dependable captain, I’ll keep you in mind.”
 He offers his hand.

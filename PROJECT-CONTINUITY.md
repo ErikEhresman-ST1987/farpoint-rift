@@ -247,3 +247,5 @@ P01f-2b: user screenshots confirm both branches 8/8 each on iPad Safari, tempora
 P01f-3 accepted: six device checks passed; CI 47035573533 success. P01f-4a authorized; complete source supplied in conversation; six-scene Ink transcription and three branch regression tests committed. Original handoff archive still pending. Narrative-only package, not exposed in game; host actions and actual name input pending. CI pending.
 
 P01f-4a correction: CI 47036287794 failed during Ink compilation, no deployment. Normalize multi-branch conditional syntax and use explicit terminal knots; compiler errors now reported without minified stack dump. No dialogue changes. Reverification pending.
+
+P01f-4a accepted: CI 47038982479 103/103, build and deployment success. P01f-4b opening host adapter implemented: Ink checkpoints drive atomic ownership/name, assignment cargo, transit/docking, credits and contact outcomes. Opening-specific records only; canonical NPC population integration, production initialization and UI pending. Amounts injected, test amounts noncanonical. CI pending. Dependency audit warning unresolved. Original full handoff archive pending.
