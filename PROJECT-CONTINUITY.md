@@ -235,3 +235,5 @@ User formally accepted P01e-5 and P01e closure, and authorized P01f opening narr
 User formally accepted P01e and authorized P01f opening narrative design. Preserve approved Meridian Station opening, former maintenance worker, living uncle, modest utility ship, short guided assignment and subsequent freedom. Narrative details require creative approval; no implementation authorized yet.
 
 P01f-1 creative decisions: user approved Caldris Station as replacement name for Meridian Station (same orbital commercial station above Merath, same opening location). Uncle has sufficient savings and retires comfortably to a beautiful planet; exact planet open. Historical references above retain original names for evidence. Current facility ID renamed before any actual campaign exists; test references updated. No narrative implementation yet.
+
+P01f-1: An Old Favor v0.2 passed development review; final narrative approval pending. Authoritative Story Register established on production-p01; main register to redirect. OmniQuest v0.2 reviewed, recommended for future story creation. No narrative implementation yet.
