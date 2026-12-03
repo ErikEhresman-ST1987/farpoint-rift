@@ -1,3 +1,4 @@
+import {chartMarkup,plotCourse} from './navigation-chart.js';
 import {bridgeView,bridgeConsoles,bridgeLabels} from './campaign/bridge-view.js';
 import {sceneMarkup} from './scene-graphics.js';
 import './scene-gallery.css';
@@ -16,23 +17,38 @@ export function mountBridge(section,s,{history,home,note}){
  panel.addEventListener('close',()=>{for(const b of buttons.values())b.setAttribute('aria-pressed','false');if(opener?.isConnected)opener.focus();});
  const controls=el('div',undefined,'bridge-controls');
  const nav=el('div',undefined,'bridge-controls');
- let selected=null;
+ let selected=null, plotted=null;
  const buttons=new Map();
  function show(a,source){
   if(!bridgeConsoles.includes(a))return;
-  if(menu.open)menu.close();opener=source??document.activeElement;const title=el('h3',bridgeLabels[a]);title.id='bridge-panel-title';panel.replaceChildren(title);
+  panel.classList.toggle('navigation-panel',a==='navigation');if(menu.open)menu.close();opener=source??document.activeElement;const title=el('h3',bridgeLabels[a]);title.id='bridge-panel-title';panel.replaceChildren(title);
   for(const [key,b] of buttons)b.setAttribute('aria-pressed',String(key===a));
   const line=t=>panel.append(el('p',t));
   if(a==='operations'){line('Credits: '+v.credits.toLocaleString());line('Cargo: '+(v.cargo.join(', ')||'Empty'));}
   if(a==='engineering'){line('Hull condition: '+v.condition+'%');for(const e of v.equipment)line(e.name+' — '+e.condition+'%');line('Repair and equipment changes are not yet available.');}
   if(a==='communications'){for(const c of v.contacts){line(c.name+' — '+c.relationship+' · '+c.location);}line('Contact directory only; new conversations follow in later increments.');}
-  if(a==='helm'){line('Spacecraft docked at '+v.location+'.');line('Departure and travel will become available in P02c.');}
+  if(a==='helm'){
+   line('Spacecraft docked at '+v.location+'.');
+   const target=v.destinations.find(f=>f.id===plotted);
+   line(target?'Course plotted: '+target.name:'No course plotted. Select a destination in Navigation.');
+   const engage=button('Engage engines — available in P02c',null);engage.disabled=true;panel.append(engage);
+   panel.append(button('Open navigation',()=>show('navigation',opener)));
+  }
   if(a==='navigation'){
-   const label=el('label','Select local destination');const select=el('select');const placeholder=el('option','Choose destination');placeholder.value='';select.append(placeholder);
-   for(const f of v.destinations){const o=el('option',f.name+(f.current?' (current location)':''));o.value=f.id;select.append(o);}
-   select.value=selected??'';label.append(select);panel.append(label);
-   const info=el('p');const update=()=>{const f=v.destinations.find(x=>x.id===selected);info.textContent=f?f.name+' · '+f.site+(f.current?' · Current location':' · Destination selected; travel not yet available.'):'Five established destinations in Avelis.';};select.onchange=()=>{selected=select.value||null;update();};update();panel.append(info);
-   const travel=button('Travel — available in P02c',null);travel.disabled=true;panel.append(travel);
+   line('Avelis system — touch a destination to plot a course.');
+   const chart=el('div',undefined,'navigation-chart-wrap'),info=el('p');info.setAttribute('role','status');
+   const set=button('Set course and return to bridge',()=>{plotted=plotCourse(v.destinations,selected);panel.close();});
+   const update=()=>{chart.innerHTML=chartMarkup(v.destinations,selected);
+    const f=v.destinations.find(x=>x.id===selected);
+    info.textContent=f?f.name+' · '+f.site:'Select a destination. Gold marks your current location.';
+    set.disabled=!f||f.current;
+    for(const n of chart.querySelectorAll('[data-destination]')){
+     const choose=()=>{if(n.getAttribute('aria-disabled')==='true')return;selected=plotCourse(v.destinations,n.dataset.destination);update();[...chart.querySelectorAll('[data-destination]')].find(x=>x.dataset.destination===selected)?.focus({preventScroll:true});};
+     n.onclick=choose;n.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();choose();}};
+    }
+   };
+   selected=plotted;update();panel.append(chart,info,set);
+   const alternate=el('details');alternate.append(el('summary','Accessible destination controls'));for(const f of v.destinations){const control=button(f.name+(f.current?' (current location)':''),()=>{selected=plotCourse(v.destinations,f.id);update();});control.disabled=f.current;alternate.append(control);}panel.append(alternate);
   }
   panel.append(button('Return to bridge',()=>panel.close()));
   if(!panel.open)panel.showModal();
