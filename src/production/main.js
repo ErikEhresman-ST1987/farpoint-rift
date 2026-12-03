@@ -23,7 +23,10 @@ async function enter(input,submit){if(busy)return;busy=true;if(submit)submit.dis
 function renderCampaign(s){
  if(!s.data.continuation){renderOpening(s);return;}
  section.classList.add('bridge-mode');
- mountBridge(section,s,{history:()=>renderOpening(s),home:()=>home(true),note});
+ mountBridge(section,s,{history:()=>renderOpening(s),home:()=>home(true),note,perform:async(type,payload={})=>{
+ const a={id:'travel-'+s.revision,revision:s.revision,type,payload};
+ const result=await commitAction(db,a,runtime.reduce,runtime.domain);renderCampaign(result.state);
+ }});
 }
 function renderOpening(s){section.classList.remove('bridge-mode');
  const v=openingView(s,runtime.defs);

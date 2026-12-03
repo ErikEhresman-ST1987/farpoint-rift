@@ -8,3 +8,6 @@
 @media(prefers-reduced-motion:reduce){.bridge-mode svg *{animation:none!important}}
 
 .bridge-panel.navigation-panel{width:min(94vw,48rem)}.navigation-chart-wrap{min-width:0}.navigation-chart{display:block;width:100%;height:auto;max-height:52dvh}.navigation-chart [data-destination]{cursor:pointer;touch-action:manipulation}.navigation-chart [aria-disabled=true]{cursor:default}.navigation-chart [data-destination]:focus-visible{outline:2px solid #ffe0a9}.navigation-panel details button{display:block;width:100%;margin-top:.35rem}.navigation-panel summary{cursor:pointer;color:#b7d2dc}
+
+.bridge-stage{position:relative}.travel-overlay{position:absolute;top:4%;left:50%;transform:translateX(-50%);background:#142a38ed;border:1px solid #b69b71;border-radius:8px;padding:.6rem;text-align:center;z-index:1}.travel-streaks{animation:travel-streak 2s ease-out both}@keyframes travel-streak{from{transform:translateX(0);opacity:1}to{transform:translateX(-100px);opacity:.2}}.bridge-error{color:#ffd4ad}
+@media(prefers-reduced-motion:reduce){.travel-streaks{animation:none!important}}

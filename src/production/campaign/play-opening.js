@@ -2,7 +2,7 @@ import {assert} from './state.js';
 import {narrativeView} from '../content/narrative.js';
 const key='an-old-favor';
 export function openingView(s,defs){
- const d=s.data,o=d.opening,ship=d.ships.find(x=>x.id===o.shipId),v=narrativeView(d,defs,key);
+ const d=s.data,o=d.opening,ship=d.continuation?.openingShip??d.ships.find(x=>x.id===o.shipId),v=narrativeView(d,defs,key);
  const location=o.stage>=6?'Halden Works, Avelis':o.stage>=4?'In transit, Avelis':'Caldris Station, Avelis';
  const choices=v.choices.map(c=>({...c,rename:o.stage===1&&c.text==='Choose a new spacecraft name.'}));
  const summary=v.complete?[

@@ -1,9 +1,10 @@
+import {berthAt} from './campaign/travel.js';
 import {chartMarkup,plotCourse} from './navigation-chart.js';
 import {bridgeView,bridgeConsoles,bridgeLabels} from './campaign/bridge-view.js';
 import {sceneMarkup} from './scene-graphics.js';
 import './scene-gallery.css';
 import './bridge.css';
-export function mountBridge(section,s,{history,home,note}){
+export function mountBridge(section,s,{history,home,note,perform}){
  const v=bridgeView(s);
  const el=(tag,text,cls)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n;};
  const button=(text,fn)=>{const b=el('button',text);b.type='button';b.onclick=fn;return b;};
@@ -17,31 +18,39 @@ export function mountBridge(section,s,{history,home,note}){
  panel.addEventListener('close',()=>{for(const b of buttons.values())b.setAttribute('aria-pressed','false');if(opener?.isConnected)opener.focus();});
  const controls=el('div',undefined,'bridge-controls');
  const nav=el('div',undefined,'bridge-controls');
- let selected=null, plotted=null;
+ let selected=null, plotted=v.travel.course, acting=false;
  const buttons=new Map();
+ async function act(type,payload={}){if(acting)return;acting=true;const controls=[...section.querySelectorAll('button')].filter(x=>!x.disabled);controls.forEach(x=>x.disabled=true);try{await perform(type,payload);}catch(e){acting=false;controls.forEach(x=>x.disabled=false);const error=el('p',e.message,'bridge-error');error.setAttribute('role','alert');(panel.open?panel:stage).append(error);}}
+
  function show(a,source){
-  if(!bridgeConsoles.includes(a))return;
+  if(acting||!bridgeConsoles.includes(a))return;
   panel.classList.toggle('navigation-panel',a==='navigation');if(menu.open)menu.close();opener=source??document.activeElement;const title=el('h3',bridgeLabels[a]);title.id='bridge-panel-title';panel.replaceChildren(title);
   for(const [key,b] of buttons)b.setAttribute('aria-pressed',String(key===a));
   const line=t=>panel.append(el('p',t));
   if(a==='operations'){line('Credits: '+v.credits.toLocaleString());line('Cargo: '+(v.cargo.join(', ')||'Empty'));}
-  if(a==='engineering'){line('Hull condition: '+v.condition+'%');for(const e of v.equipment)line(e.name+' — '+e.condition+'%');line('Repair and equipment changes are not yet available.');}
+  if(a==='engineering'){line('Hull condition: '+v.condition+'%');line('Fuel: '+v.travel.fuel+'/100 units');line('Elapsed travel time: '+v.travel.hours+' hours');for(const e of v.equipment)line(e.name+' — '+e.condition+'%');line('Repair and equipment changes are not yet available.');}
   if(a==='communications'){for(const c of v.contacts){line(c.name+' — '+c.relationship+' · '+c.location);}line('Contact directory only; new conversations follow in later increments.');}
   if(a==='helm'){
-   line('Spacecraft docked at '+v.location+'.');
+   line(v.travel.pending?'Journey in progress':v.berth==='free'?'Free flight at '+v.location:v.berth==='land'?'Landed at '+v.location:'Docked at '+v.location);
    const target=v.destinations.find(f=>f.id===plotted);
-   line(target?'Course plotted: '+target.name:'No course plotted. Select a destination in Navigation.');
-   const engage=button('Engage engines — available in P02c',null);engage.disabled=true;panel.append(engage);
-   panel.append(button('Open navigation',()=>show('navigation',opener)));
+   line(target?'Course plotted: '+target.name:'No course plotted.');
+   line('Fuel '+v.travel.fuel+'/100 · Local journey: 5 fuel, 0.5% hull wear, 2 hours · Arrival berth: 10 credits');
+   if(v.travel.pending){panel.append(button('Complete journey',()=>act('travel.arrive')));}
+   else {
+    const ready=!!target&&v.travel.fuel>=5&&v.condition>=.5&&v.credits>=10;
+    if(v.berth!=='free'){const depart=button(v.berth==='land'?'Lift off':'Undock',()=>act('travel.depart'));depart.disabled=!ready;panel.append(depart);}
+    else {const engage=button('Engage engines',()=>act('travel.engage'));engage.disabled=!ready;panel.append(engage);const current=v.destinations.find(f=>f.current);const dock=button((berthAt(current.id)==='land'?'Land':'Dock')+' — 10 credits',()=>act('travel.berth'));dock.disabled=v.credits<10;panel.append(dock);}
+    panel.append(button('Open navigation',()=>show('navigation',opener)));
+   }
   }
   if(a==='navigation'){
    line('Avelis system — touch a destination to plot a course.');
    const chart=el('div',undefined,'navigation-chart-wrap'),info=el('p');info.setAttribute('role','status');
-   const set=button('Set course and return to bridge',()=>{plotted=plotCourse(v.destinations,selected);panel.close();});
+   const set=button('Set course and return to bridge',()=>act('travel.plot',{destination:plotCourse(v.destinations,selected)}));
    const update=()=>{chart.innerHTML=chartMarkup(v.destinations,selected);
     const f=v.destinations.find(x=>x.id===selected);
     info.textContent=f?f.name+' · '+f.site:'Select a destination. Gold marks your current location.';
-    set.disabled=!f||f.current;
+    set.disabled=!f||f.current||!!v.travel.pending;
     for(const n of chart.querySelectorAll('[data-destination]')){
      const choose=()=>{if(n.getAttribute('aria-disabled')==='true')return;selected=plotCourse(v.destinations,n.dataset.destination);update();[...chart.querySelectorAll('[data-destination]')].find(x=>x.dataset.destination===selected)?.focus({preventScroll:true});};
      n.onclick=choose;n.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();choose();}};
@@ -61,7 +70,9 @@ export function mountBridge(section,s,{history,home,note}){
  nav.append(button('Review opening adventure',()=>{menu.close();history();}),button('Return to main menu',()=>{menu.close();home();}),button('Return to bridge',()=>menu.close()));
  menu.append(nav);
  const stage=el('div',undefined,'bridge-stage');stage.append(art);
+ if(v.travel.pending){const target=v.destinations.find(f=>f.id===v.travel.pending.to);const overlay=el('div',undefined,'travel-overlay');overlay.append(el('p','Traveling to '+target.name),button('Complete journey',()=>act('travel.arrive')));stage.append(overlay);art.classList.add('travel-active');const view=art.querySelector('#campaign-bridge-view-environment');if(view){const ns='http://www.w3.org/2000/svg';const streaks=document.createElementNS(ns,'g');streaks.setAttribute('class','travel-streaks');for(let i=0;i<30;i++){const l=document.createElementNS(ns,'line');l.setAttribute('x1',150+i*31);l.setAttribute('x2',190+i*31);l.setAttribute('y1',65+(i*47)%310);l.setAttribute('y2',65+(i*47)%310);l.setAttribute('stroke','#b6e7ff');l.setAttribute('stroke-width','2');streaks.append(l);}view.append(streaks);}}
+
  section.replaceChildren(header,stage,balance,panel,menu);
- note.textContent='Campaign saved. Console inspection and destination selection do not change your save.';
+ note.textContent='Campaign saved.';
  heading.focus({preventScroll:true});window.scrollTo(0,0);
 }
