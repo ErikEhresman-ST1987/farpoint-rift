@@ -275,3 +275,7 @@ P02c CI 47134782644 132/132 audit zero deploy success. User confirms travel work
 
 ## G01a — graphics workstream
 User approved existing production-p01 development workspace and Pages deployment, no separate branch. Merath native SVG baseline added as development-only module and gallery with enlarged, old-art comparison and existing bridge preview. Explicit authored geography, terrain, cloud and palette IDs; static lighting, no campaign writes or gameplay imports. Automated CI and iPad visual acceptance pending. Geography is provisional artwork, not additional world canon. No Sprite Factory changes.
+
+
+## G01b — planetary expansion
+G01a passed all nine iPad checks and GitHub workflow succeeded. G01b approved; eight provisional category samples added to existing planetary registry and gallery with selectable bridge preview. Merath rendering unchanged. No campaign or gameplay integration. Visual acceptance and CI pending.
