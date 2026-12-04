@@ -321,3 +321,6 @@ G04a approved and implemented: six surface biomes, four site layouts, six archit
 
 
 G04a: user reported all 16 device verification checks passed, no visual changes requested. Representative visual acceptance, not exhaustive inspection of 288 selectable configurations. Production integration remains deferred. G05 proposed next, pending approval.
+
+
+G05a approved and implemented: six spacecraft compartments, six profiles, three conditions, two lighting modes. Reuses accepted station shell, adds compact furniture and static damage/emergency overlays. Development gallery and tests only; bridge, gameplay and saves untouched. CI/device verification pending.
