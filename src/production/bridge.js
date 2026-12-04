@@ -1,3 +1,4 @@
+import {transitArtwork} from './travel-presentation.js';
 import {facilityChoices} from './campaign/facility.js';
 import {destinationExterior} from './destination-graphics.js';
 import {berthAt} from './campaign/travel.js';
@@ -74,7 +75,8 @@ export function mountBridge(section,s,{history,home,note,perform}){
  nav.append(button('Review opening adventure',()=>{menu.close();history();}),button('Return to main menu',()=>{menu.close();home();}),button('Return to bridge',()=>menu.close()));
  menu.append(nav);
  const stage=el('div',undefined,'bridge-stage');stage.append(art);
- if(v.travel.pending){const target=v.destinations.find(f=>f.id===v.travel.pending.to);const overlay=el('div',undefined,'travel-overlay');overlay.setAttribute('role','status');overlay.append(el('p','Traveling to '+target.name+'…'));stage.append(overlay);art.classList.add('travel-active');const view=art.querySelector('#campaign-bridge-view-environment');if(view){const ns='http://www.w3.org/2000/svg';const streaks=document.createElementNS(ns,'g');streaks.setAttribute('class','travel-streaks');for(let i=0;i<30;i++){const l=document.createElementNS(ns,'line');l.setAttribute('x1',150+i*31);l.setAttribute('x2',190+i*31);l.setAttribute('y1',65+(i*47)%310);l.setAttribute('y2',65+(i*47)%310);l.setAttribute('stroke','#b6e7ff');l.setAttribute('stroke-width','2');streaks.append(l);}view.append(streaks);}}
+ if(v.travel.pending){const target=v.destinations.find(f=>f.id===v.travel.pending.to);const overlay=el('div',undefined,'travel-overlay');overlay.setAttribute('role','status');overlay.append(el('p','Traveling to '+target.name+'…'));stage.append(overlay);art.classList.add('travel-active');if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){art.innerHTML=transitArtwork(target.id,'travel-sequence');setTimeout(()=>{if(stage.isConnected&&!acting)art.innerHTML=transitArtwork(target.id,'travel-approach',true);},1200);}}
+
 
  section.replaceChildren(header,stage,balance,panel,menu);
  note.textContent='Campaign saved.';

@@ -86,3 +86,5 @@ P02d-4a verification: implementation c2a86ba2245514b0826b3d1313bb933caba58e02; w
 P02d-4b: planetary-landing-artwork.js composes G04 landscape with explicit existing facility samples and semantic access; shared landed bridge and outdoor scene. No new site types or canon destinations. Verification pending.
 
 P02d-4b verification: commit dd7c7688f080123c53107cf1735a976e033f4e54, workflow 47267254676 successful verification and deployment, 165/165 automated tests, zero vulnerabilities. Human reported 15/15 iPad checks passed, including Merath and Talora landed views, outdoor graphics, all room access, boarding, save preservation, clipping and performance. No corrections requested. Formal acceptance pending; P02d-4c selective travel animation integration proposed, not authorized.
+
+P02d-4c: G06 operation and moving-stars sequences integrated via travel-presentation.js, destination approach uses existing production exterior. No encounter/effect integration beyond moving stars. Device verification pending.

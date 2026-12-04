@@ -1,3 +1,4 @@
+import {operationSequence,playOperation} from './travel-presentation.js';
 import {mountFacility} from './facility.js';
 import {titleArtwork} from './destination-graphics.js';
 import './style.css';
@@ -28,7 +29,10 @@ function renderCampaign(s){section.classList.remove('title-mode');
  section.classList.add('bridge-mode');
  (s.data.continuation.scene.room==='bridge'?mountBridge:mountFacility)(section,s,{history:()=>renderOpening(s),home:()=>home(true),note,perform:async(type,payload={})=>{
  const a={id:'travel-'+s.revision,revision:s.revision,type,payload};
- const result=await commitAction(db,a,runtime.reduce,runtime.domain);renderCampaign(result.state);
+ const result=await commitAction(db,a,runtime.reduce,runtime.domain);
+ const old=s.data.continuation.scene.berth,next=result.state.data.continuation.scene.berth,sequence=operationSequence(type,type==='travel.depart'?old:next);
+ const ship=result.state.data.ships.find(x=>x.id===result.state.data.opening.shipId);
+ try{await playOperation(section,sequence,ship.locationId);}finally{renderCampaign(result.state);}
  }});
 }
 function renderOpening(s){section.classList.remove('title-mode');section.classList.remove('bridge-mode');

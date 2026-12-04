@@ -13,3 +13,5 @@
 @media(prefers-reduced-motion:reduce){.travel-streaks{animation:none!important}}
 
 .travel-streaks{animation:travel-streak 2s linear both;transform-box:fill-box}@keyframes travel-streak{0%{transform:translateX(120px) scaleX(.5);opacity:.2}35%{opacity:1}100%{transform:translateX(-240px) scaleX(1.5);opacity:.3}}.bridge-stage [data-destination-exterior]{animation:destination-reveal .65s ease-out both}@keyframes destination-reveal{from{opacity:.25}to{opacity:1}}@media(prefers-reduced-motion:reduce){.bridge-stage [data-destination-exterior]{animation:none!important}}
+
+.operation-sequence{width:min(94vw,70rem);max-height:90dvh;background:#142a38;color:#e5edf5;border:1px solid #b69b71;border-radius:10px;text-align:center;padding:.6rem}.operation-sequence::backdrop{background:#08131def}.operation-sequence svg{display:block;width:100%;height:auto;max-height:65dvh}.operation-sequence button{min-height:44px;min-width:100px}
