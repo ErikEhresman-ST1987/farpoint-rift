@@ -327,3 +327,6 @@ G05a approved and implemented: six spacecraft compartments, six profiles, three 
 
 
 G05a: user reported all 16 device verification checks passed, no visual changes requested. Representative visual acceptance, not exhaustive inspection of 216 configurations. Static condition/lighting and station shell dependency retained; production integration deferred. G06 proposed next, pending approval.
+
+
+G06a approved and implemented: 13 finite sequences and seven looping effects, existing asset renderers, native declarative SVG animation, gallery playback and cancellation, reduced-motion static fallback. No gameplay or save changes. CI and device verification pending.

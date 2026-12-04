@@ -50,3 +50,6 @@ try{mountSurfaceGallery(app);app.insertBefore(app.querySelector('#graphics-g04a'
 
 import {mountShipInteriorGallery} from './ship-interior-gallery.js';
 try{mountShipInteriorGallery(app);app.insertBefore(app.querySelector('#graphics-g05a'),detail.nextSibling);}catch(e){const p=document.createElement('p');p.textContent='G05a preview error: '+e.message;app.insertBefore(p,detail.nextSibling);}
+
+import {mountSequenceGallery} from './visual-sequence-gallery.js';
+try{mountSequenceGallery(app);app.insertBefore(app.querySelector('#graphics-g06a'),detail.nextSibling);}catch(e){const p=document.createElement('p');p.textContent='G06a preview error: '+e.message;app.insertBefore(p,detail.nextSibling);}

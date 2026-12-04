@@ -70,3 +70,7 @@ Module src/production/ship-interiors.js: shipInteriorParts, shipInteriorSamples,
 
 
 G05a: user reported all 16 device verification checks passed, no visual changes requested. Representative visual acceptance, not exhaustive inspection of 216 configurations. Static condition/lighting and station shell dependency retained; production integration deferred. G06 proposed next, pending approval.
+
+
+## G06a visual sequences (development only; verification pending)
+Module src/production/visual-sequences.js exports sequenceParts, sequenceDuration(sequence), renderSequence(config,renderId,{motionEnabled,finished}). IDs: departure, arrival, docking, undocking, landing, launch, rift-transit, rendezvous, boarding, evasive, asteroid-navigation, disabled-vessel, rescue, exhaust, sparks, emergency-lights, smoke, scan, moving-stars, atmosphere. Optional config keys ship, otherShip, station, environment, surface, interior use existing renderer configurations. Full SVG 1000 × 370. Native SVG declarative animation (SMIL), not CSS keyframes; no JS frame loop. Finite sequences 3500ms or 4500ms; effects loop until stopped. Host owns playback lifecycle, reduced-motion preference, cancellation and authoritative gameplay outcomes. Static finished preview is illustrative, not a simulation. Gallery supports play/replay/skip, stops on selection or page hidden. No gameplay bindings.
