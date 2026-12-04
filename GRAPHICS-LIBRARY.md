@@ -65,5 +65,8 @@ Module src/production/planetary-surfaces.js: surfaceParts, surfaceSamples, rende
 G04a: user reported all 16 device verification checks passed, no visual changes requested. Representative visual acceptance, not exhaustive inspection of 288 selectable configurations. Production integration remains deferred. G05 proposed next, pending approval.
 
 
-## G05a spacecraft interiors (development only; verification pending)
+## G05a spacecraft interiors (development only; user verified)
 Module src/production/ship-interiors.js: shipInteriorParts, shipInteriorSamples, renderShipInterior(config,renderId), full SVG 1200 × 720. room: cargo/engineering/quarters/common/medical/airlock; profile: human/velari/draketh/sethari/tavren/mixed; condition: maintained/worn/damaged; lighting: normal/emergency. 216 selectable combinations. Reuses G03a terminal shell by removing its furniture at information marker; explicit guard against changed shell contract. Condition and lighting are static presentation only, not authoritative damage or pressure. data-ship-interior-target marks objects for future integration. Existing bridge unchanged.
+
+
+G05a: user reported all 16 device verification checks passed, no visual changes requested. Representative visual acceptance, not exhaustive inspection of 216 configurations. Static condition/lighting and station shell dependency retained; production integration deferred. G06 proposed next, pending approval.

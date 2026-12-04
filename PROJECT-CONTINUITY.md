@@ -324,3 +324,6 @@ G04a: user reported all 16 device verification checks passed, no visual changes 
 
 
 G05a approved and implemented: six spacecraft compartments, six profiles, three conditions, two lighting modes. Reuses accepted station shell, adds compact furniture and static damage/emergency overlays. Development gallery and tests only; bridge, gameplay and saves untouched. CI/device verification pending.
+
+
+G05a: user reported all 16 device verification checks passed, no visual changes requested. Representative visual acceptance, not exhaustive inspection of 216 configurations. Static condition/lighting and station shell dependency retained; production integration deferred. G06 proposed next, pending approval.
