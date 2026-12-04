@@ -21,3 +21,6 @@ Approved groups: A B02-04, B02-03; B B02-05, B02-08, B02-01; C B02-02, B02-07, B
 
 ## Integrated development correction — approved 2026-12-04
 The human director rejected separate preview-page verification: the working game is itself the test environment. Implement and verify increments in normal gameplay; separate test environments require demonstrated necessity and prior approval. Automated regression tests remain. P03b-2 preview deployment passed 170/170 but device acceptance was not granted. Remove preview page and preview-only entry, retain reusable runtime/interface, combine P03b-2 and P03b-3 for integrated acceptance. FR-S002 narrative approval remains required before story integration. No new branch needed.
+
+## P03b-3 approval — 2026-12-04
+User explicitly approved FR-S002 The Missing Technician narrative v1.0 as written and direct gameplay implementation. Implementation and verification remain pending. No separate preview or new branch authorized.
