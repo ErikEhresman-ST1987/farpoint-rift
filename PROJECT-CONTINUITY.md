@@ -315,3 +315,6 @@ Workflow 47259101075: verify and deploy successful, 156/156 automated tests, zer
 
 
 G03a: user reported all 16 verification checks passed, including all room types and profiles, selectors, deterministic rebuild, performance and previous galleries. Representative visual acceptance; not exhaustive inspection of 144 combinations. NPC placement and gameplay integration remain deferred. G04 proposed next, pending approval.
+
+
+G04a approved and implemented: six surface biomes, four site layouts, six architectural profiles, day/dusk; existing facility renderer reused. Development gallery and tests only; current gameplay files and saves untouched. Catalog updated; CI and device verification pending.
