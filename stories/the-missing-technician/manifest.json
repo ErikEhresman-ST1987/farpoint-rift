@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "id": "the-missing-technician",
+  "version": "1.0",
+  "title": "The Missing Technician",
+  "location": "avelis:kestrel-mining-base",
+  "room": "mining",
+  "contactLabel": "Ordan",
+  "contacts": [
+    {
+      "id": "person:ordan",
+      "name": "Ordan",
+      "species": "Draketh"
+    },
+    {
+      "id": "person:sela",
+      "name": "Sela",
+      "species": "Sethari"
+    }
+  ],
+  "outcomes": [
+    "declined",
+    "assisted-facts",
+    "assisted-light",
+    "specialists-facts",
+    "specialists-light"
+  ]
+}

@@ -6,6 +6,9 @@ const output='public/content/stories';
 const packages=[];
 for(const dir of fs.readdirSync(root,{withFileTypes:true}).filter(d=>d.isDirectory()).map(d=>d.name).sort()){
  const folder=path.join(root,dir);
+ const hasManifest=fs.existsSync(path.join(folder,'manifest.json')),hasInk=fs.existsSync(path.join(folder,'story.ink'));
+ if(!hasManifest&&!hasInk)continue;
+ if(!hasManifest||!hasInk)throw Error('Incomplete playable story '+dir);
  const manifest=JSON.parse(fs.readFileSync(path.join(folder,'manifest.json'),'utf8'));
  if(manifest.schema!==1||manifest.id!==dir||! /^[a-z][a-z0-9-]*$/.test(dir)||! /^[0-9]+\.[0-9]+$/.test(manifest.version)||typeof manifest.title!=='string'||!manifest.title||!Array.isArray(manifest.outcomes)||!manifest.outcomes.length||new Set(manifest.outcomes).size!==manifest.outcomes.length||manifest.outcomes.some(x=>typeof x!=='string'||! /^[a-z][a-z0-9-]*$/.test(x)))throw Error('Invalid story manifest '+dir);
  let compiled;

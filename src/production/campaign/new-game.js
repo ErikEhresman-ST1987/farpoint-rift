@@ -36,4 +36,4 @@ export async function enterCampaign(db,runtime,initial){
  if(!s.data.stories['an-old-favor']){const a={id:'opening-start',revision:s.revision,type:'story.start',payload:{storyId:'an-old-favor'}};s=(await commitAction(db,a,runtime.reduce,runtime.domain)).state;}
  return s;
 }
-export async function loadRuntime(){const r=await fetch(import.meta.env.BASE_URL+'content/stories/an-old-favor.json');assert(r.ok,'Opening content unavailable');const p=await r.json();assert(p.manifest?.id==='an-old-favor'&&p.manifest.version==='0.2','Unexpected opening content');return campaignRuntime(p);}
+export async function loadRuntime(){const r=await fetch(import.meta.env.BASE_URL+'content/stories/an-old-favor.json');assert(r.ok,'Opening content unavailable');const p=await r.json();assert(p.manifest?.id==='an-old-favor'&&p.manifest.version==='0.2','Unexpected opening content');const a=await fetch(import.meta.env.BASE_URL+'content/stories/the-missing-technician.json');assert(a.ok,'Adventure content unavailable');const q=await a.json();assert(q.manifest?.id==='the-missing-technician'&&q.manifest.version==='1.0','Unexpected adventure content');return campaignRuntime(p,[q]);}
