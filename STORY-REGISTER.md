@@ -44,4 +44,17 @@ After meaningful story approval or test, append/update only durable facts: stabl
 Batch 02 B02-04, narrative draft v1.0. BLUEPRINT APPROVED; development review completed; detailed integration design approved. Narrative approval not separately established; not implemented or verified. Runtime ID the-missing-technician. Kestrel Mining Base mining operations; Ordan (Draketh supervisor), Sela (Sethari technician). Investigate unexplained absence, assignment discrepancy and communications interruption; jammed auxiliary compartment door; assist release or defer to specialists; address misunderstanding through factual or light dialogue. Assistance paths release Sela uninjured and correct misunderstanding; decline outcome unconfirmed. No criminal activity, specified payment or permanent room addition. See P03-DESIGN.md. Other nine Batch 02 drafts remain candidates; no permanent IDs assigned yet.
 
 ## Permanent narrative intake — approved 2026-12-04
-Canonical workflow: [stories/AI-START-HERE.md](stories/AI-START-HERE.md). Archive complete supplied sources verbatim immediately, verify repository readback, register source paths and versions before discussion or implementation. Conversation history is not authoritative. Batch 02 complete source not yet archived; awaiting repost. Do not reconstruct missing dialogue from summaries.
+Canonical workflow: [stories/AI-START-HERE.md](stories/AI-START-HERE.md). Archive complete supplied sources verbatim immediately, verify repository readback, register source paths and versions before discussion or implementation. Conversation history is not authoritative. Batch 02 source v1.0 archived; see stories/batches/batch-02/source-v1.0.md. Do not reconstruct missing dialogue from summaries.
+
+## Batch 02 source intake
+Complete original and shared handoff: `stories/batches/batch-02/source-v1.0.md`. Blueprints approved; narrative review pending. FR-S002 remains B02-04; other IDs remain temporary.
+- B02-01 — The Empty Bridge: `stories/the-empty-bridge/source-v1.0.md`
+- B02-02 — Beyond the Ridgeline: `stories/beyond-the-ridgeline/source-v1.0.md`
+- B02-03 — The Trial Run: `stories/the-trial-run/source-v1.0.md`
+- B02-04 — The Missing Technician: `stories/the-missing-technician/source-v1.0.md`
+- B02-05 — The Last Contract: `stories/the-last-contract/source-v1.0.md`
+- B02-06 — A Window of Opportunity: `stories/a-window-of-opportunity/source-v1.0.md`
+- B02-07 — Unwelcome Company: `stories/unwelcome-company/source-v1.0.md`
+- B02-08 — The Apprentice: `stories/the-apprentice/source-v1.0.md`
+- B02-09 — Something Worth Saving: `stories/something-worth-saving/source-v1.0.md`
+- B02-10 — Before the Storm: `stories/before-the-storm/source-v1.0.md`

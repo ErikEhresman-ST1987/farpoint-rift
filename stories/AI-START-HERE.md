@@ -10,4 +10,17 @@ Use existing Ink story.ink and manifest.json conventions; inspect existing packa
 ## Campaign knowledge
 Keep possible narrative outcomes separate from actual committed player outcomes. Persist stable story IDs, progress, actual outcomes and established contacts through existing campaign transactions. Journal and later story prerequisites must use committed facts, not hypothetical branches. No new database, editor or branch required. This policy does not authorize new runtime features.
 ## Current gap
-Batch 02 source is awaiting repost. Summaries are not substitutes for full source. FR-S002 narrative approval remains pending.
+Batch 02 source v1.0 archived at batches/batch-02/source-v1.0.md. Summaries are not substitutes for full source. FR-S002 narrative approval remains pending.
+
+## Batch 02 source intake
+Complete original and shared handoff: `stories/batches/batch-02/source-v1.0.md`. Blueprints approved; narrative review pending. FR-S002 remains B02-04; other IDs remain temporary.
+- B02-01 — The Empty Bridge: `stories/the-empty-bridge/source-v1.0.md`
+- B02-02 — Beyond the Ridgeline: `stories/beyond-the-ridgeline/source-v1.0.md`
+- B02-03 — The Trial Run: `stories/the-trial-run/source-v1.0.md`
+- B02-04 — The Missing Technician: `stories/the-missing-technician/source-v1.0.md`
+- B02-05 — The Last Contract: `stories/the-last-contract/source-v1.0.md`
+- B02-06 — A Window of Opportunity: `stories/a-window-of-opportunity/source-v1.0.md`
+- B02-07 — Unwelcome Company: `stories/unwelcome-company/source-v1.0.md`
+- B02-08 — The Apprentice: `stories/the-apprentice/source-v1.0.md`
+- B02-09 — Something Worth Saving: `stories/something-worth-saving/source-v1.0.md`
+- B02-10 — Before the Storm: `stories/before-the-storm/source-v1.0.md`

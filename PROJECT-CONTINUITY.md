@@ -357,4 +357,17 @@ Independent Ink adventure runtime implemented de6a8faa; fixture compiler import/
 The human director rejected separate preview-page verification: the working game is itself the test environment. Implement and verify increments in normal gameplay; separate test environments require demonstrated necessity and prior approval. Automated regression tests remain. P03b-2 preview deployment passed 170/170 but device acceptance was not granted. Remove preview page and preview-only entry, retain reusable runtime/interface, combine P03b-2 and P03b-3 for integrated acceptance. FR-S002 narrative approval remains required before story integration. No new branch needed.
 
 ## Permanent narrative intake — approved 2026-12-04
-Canonical workflow: [stories/AI-START-HERE.md](stories/AI-START-HERE.md). Archive complete supplied sources verbatim immediately, verify repository readback, register source paths and versions before discussion or implementation. Conversation history is not authoritative. Batch 02 complete source not yet archived; awaiting repost. Do not reconstruct missing dialogue from summaries.
+Canonical workflow: [stories/AI-START-HERE.md](stories/AI-START-HERE.md). Archive complete supplied sources verbatim immediately, verify repository readback, register source paths and versions before discussion or implementation. Conversation history is not authoritative. Batch 02 source v1.0 archived; see stories/batches/batch-02/source-v1.0.md. Do not reconstruct missing dialogue from summaries.
+
+## Batch 02 source intake
+Complete original and shared handoff: `stories/batches/batch-02/source-v1.0.md`. Blueprints approved; narrative review pending. FR-S002 remains B02-04; other IDs remain temporary.
+- B02-01 — The Empty Bridge: `stories/the-empty-bridge/source-v1.0.md`
+- B02-02 — Beyond the Ridgeline: `stories/beyond-the-ridgeline/source-v1.0.md`
+- B02-03 — The Trial Run: `stories/the-trial-run/source-v1.0.md`
+- B02-04 — The Missing Technician: `stories/the-missing-technician/source-v1.0.md`
+- B02-05 — The Last Contract: `stories/the-last-contract/source-v1.0.md`
+- B02-06 — A Window of Opportunity: `stories/a-window-of-opportunity/source-v1.0.md`
+- B02-07 — Unwelcome Company: `stories/unwelcome-company/source-v1.0.md`
+- B02-08 — The Apprentice: `stories/the-apprentice/source-v1.0.md`
+- B02-09 — Something Worth Saving: `stories/something-worth-saving/source-v1.0.md`
+- B02-10 — Before the Storm: `stories/before-the-storm/source-v1.0.md`
