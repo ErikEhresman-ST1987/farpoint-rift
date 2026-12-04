@@ -371,3 +371,6 @@ Complete original and shared handoff: `stories/batches/batch-02/source-v1.0.md`.
 - B02-08 — The Apprentice: `stories/the-apprentice/source-v1.0.md`
 - B02-09 — Something Worth Saving: `stories/something-worth-saving/source-v1.0.md`
 - B02-10 — Before the Storm: `stories/before-the-storm/source-v1.0.md`
+
+## P03b-3 approval — 2026-12-04
+User explicitly approved FR-S002 The Missing Technician narrative v1.0 as written and direct gameplay implementation. Implementation and verification remain pending. No separate preview or new branch authorized.
