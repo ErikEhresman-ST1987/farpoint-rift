@@ -5,3 +5,5 @@ test('all seven environments render with local paint references',()=>{for(const 
 test('presentation and invalid moves do not mutate state',()=>{const s=sceneState(),before=JSON.stringify(s);sceneMarkup(s,'test');sceneChoices(s);assert.throws(()=>moveScene(s,'exit'));assert.equal(JSON.stringify(s),before);});
 
 test('bridge exterior replaces entire orbital layer for each berth',()=>{for(const berth of ['free','dock','land']){const svg=sceneMarkup({room:'bridge',berth},'test');assert.ok(svg.includes('data-exterior="'+berth+'"'));assert.ok(!svg.includes('url(#test-planet)'));assert.ok(svg.includes('id="test-engineering-console"'));assert.equal(svg.includes('BERTH 01'),berth==='dock');assert.equal(svg.includes('FRONTIER SETTLEMENT'),berth==='land');}});
+
+test('New facility rooms render physical return targets',()=>{for(const [room,berth,back] of [['mining','dock','terminal'],['agriculture','land','surface'],['lab','land','surface'],['surface','land','board']]){const svg=sceneMarkup({room,berth},'new-room',[back]);assert.ok(svg.includes('data-action="'+back+'"'));assert.ok(!svg.includes('data-action="talk"'));}});
