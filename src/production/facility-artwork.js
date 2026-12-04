@@ -1,8 +1,10 @@
+import {planetaryLandingArtwork} from './planetary-landing-artwork.js';
 import {renderInterior} from './station-interiors.js';
 import {sceneMarkup,actionLabel} from './scene-graphics.js';
 const styles=Object.freeze({'avelis:caldris-station':{profile:'mixed',palette:'warm'},'avelis:halden-works':{profile:'human',palette:'cool'},'avelis:kestrel-mining-base':{profile:'draketh',palette:'heritage'}});
 const roomMap={terminal:'terminal',commerce:'commercial',engineering:'engineering'};
 export function facilityArtwork(scene,location,id,choices){
+ if(scene.berth==='land'&&scene.room==='surface')return planetaryLandingArtwork(location,id,choices);
  const style=styles[location],room=roomMap[scene.room];
  if(scene.berth!=='dock'||!style||!room)return sceneMarkup(scene,id,choices);
  let art=renderInterior({room,...style,furnishings:'standard'},id).replace('role="img"','role="group"');

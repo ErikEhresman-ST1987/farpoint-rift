@@ -82,3 +82,5 @@ G06a: user reported 20/20 device checks passed, no visual changes requested. All
 P02d-4a: selective G03 station production integration via facility-artwork.js; existing room access and service handlers retained. Mining room and planetary scenes retain prior renderer. Device acceptance pending.
 
 P02d-4a verification: implementation c2a86ba2245514b0826b3d1313bb933caba58e02; workflow 47266622947 verify/deploy successful, 164/164 automated tests, zero vulnerabilities. Human reported 15/15 iPad checks passed, including all upgraded station rooms, mining access, services, doors, boarding, menu, save preservation, clipping and performance. No corrections requested. Formal acceptance pending. P02d-4b planetary surface integration proposed, not yet authorized.
+
+P02d-4b: planetary-landing-artwork.js composes G04 landscape with explicit existing facility samples and semantic access; shared landed bridge and outdoor scene. No new site types or canon destinations. Verification pending.
