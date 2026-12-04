@@ -1,3 +1,4 @@
+import {adventureRuntime} from './adventures.js';
 import {assert,validate} from './state.js';
 import {catalog,essentialSystems} from '../content/spacecraft.js';
 import {standardEquipment} from '../content/equipment.js';
@@ -13,11 +14,13 @@ import {initializeCampaign,readCampaign,commitAction} from './storage.js';
 export const starterHull={id:'hull:starter-utility',name:'Utility spacecraft',family:'utility',moduleSpaces:6,powerCapacity:20,cargoCapacity:10,accommodation:4,mounts:['industrial']};
 export const starterEconomy=Object.freeze({startingCredits:1000,deliveryPayment:250});
 const shipDomain=spacecraftDomain(catalog([starterHull],standardEquipment));
-export function campaignRuntime(pkg){
+export function campaignRuntime(pkg,adventurePackages=[]){
  const defs=registry([pkg]),base=openingDomain(defs,shipDomain);
  const validatePhase=continuingDomain(base,shipDomain);
- const domain=d=>{validatePhase(d);validateCharacter(d.captain);assert(d.captain.id===d.opening.captainId,'Captain mismatch');};
- return {defs,domain,reduce:continuingReducer(openingReducer(defs,shipDomain),domain)};
+ const adventures=adventureRuntime(adventurePackages);
+ const domain=d=>{validatePhase(d);adventures.validate(d);validateCharacter(d.captain);assert(d.captain.id===d.opening.captainId,'Captain mismatch');};
+ const continuing=continuingReducer(openingReducer(defs,shipDomain),domain);
+ return {defs,domain,adventures,reduce:(d,a)=>{if(!a.type.startsWith('adventure.'))return continuing(d,a);domain(d);adventures.reduce(d,a);domain(d);return d;}};
 }
 export function newCampaign(id,input,random=Math.random){
  const name=input.name.trim();assert(name.length>0&&name.length<=60&&species.includes(input.species)&&Number.isSafeInteger(input.age)&&input.age>=18&&input.age<=120,'Invalid captain details');
