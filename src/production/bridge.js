@@ -1,3 +1,4 @@
+import {facilityChoices} from './campaign/facility.js';
 import {destinationExterior} from './destination-graphics.js';
 import {berthAt} from './campaign/travel.js';
 import {chartMarkup,plotCourse} from './navigation-chart.js';
@@ -13,7 +14,8 @@ export function mountBridge(section,s,{history,home,note,perform}){
  const status=el('p','Captain '+v.captain+' · '+v.location+', Avelis · '+(v.travel.pending?'In transit':v.berth==='dock'?'Docked':v.berth==='land'?'Landed':'Undocked'),'bridge-status');
  const balance=el('p',v.credits.toLocaleString()+' credits · Hull '+v.condition+'% · Cargo '+(v.cargo.length?v.cargo.length+' items':'empty'),'bridge-status');
  const art=el('div',undefined,'scene-art');art.innerHTML=sceneMarkup(v.scene,'campaign-bridge');
- const current=v.destinations.find(f=>f.current);const exterior=art.querySelector('[data-exterior]');if(exterior&&!v.travel.pending)exterior.outerHTML=destinationExterior(current.id,v.berth,'campaign-destination');
+ const current=v.destinations.find(f=>f.current);const canExit=facilityChoices(v.scene,current.id).includes('exit');const exterior=art.querySelector('[data-exterior]');if(exterior&&!v.travel.pending)exterior.outerHTML=destinationExterior(current.id,v.berth,'campaign-destination');
+ if(canExit){const door=art.querySelector('[data-berth-access-door]');if(door){door.setAttribute('role','button');door.setAttribute('tabindex','0');door.setAttribute('aria-label','Disembark');door.style.cursor='pointer';door.onclick=()=>act('facility.move',{action:'exit'});door.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();act('facility.move',{action:'exit'});}};}}
  const panel=el('dialog',undefined,'scene-panel bridge-panel');panel.setAttribute('aria-labelledby','bridge-panel-title');
  const menu=el('dialog',undefined,'scene-panel bridge-panel');menu.setAttribute('aria-label','Bridge menu');
  let opener=null;
@@ -30,7 +32,7 @@ export function mountBridge(section,s,{history,home,note,perform}){
   for(const [key,b] of buttons)b.setAttribute('aria-pressed',String(key===a));
   const line=t=>panel.append(el('p',t));
   if(a==='operations'){line('Credits: '+v.credits.toLocaleString());line('Cargo: '+(v.cargo.join(', ')||'Empty'));}
-  if(a==='engineering'){line('Hull condition: '+v.condition+'%');line('Fuel: '+v.travel.fuel+'/100 units');line('Elapsed travel time: '+v.travel.hours+' hours');for(const e of v.equipment)line(e.name+' — '+e.condition+'%');line('Repair and equipment changes are not yet available.');}
+  if(a==='engineering'){line('Hull condition: '+v.condition+'%');line('Fuel: '+v.travel.fuel+'/100 units');line('Elapsed travel time: '+v.travel.hours+' hours');for(const e of v.equipment)line(e.name+' — '+e.condition+'%');line('Visit an authorized facility for refueling or hull repair.');}
   if(a==='communications'){for(const c of v.contacts){line(c.name+' — '+c.relationship+' · '+c.location);}line('Contact directory only; new conversations follow in later increments.');}
   if(a==='helm'){
    line(v.travel.pending?'Journey in progress':v.berth==='free'?'Free flight at '+v.location:v.berth==='land'?'Landed at '+v.location:'Docked at '+v.location);
@@ -68,7 +70,7 @@ export function mountBridge(section,s,{history,home,note,perform}){
  for(const n of art.querySelectorAll('[data-action]')){const a=n.dataset.action;if(!bridgeConsoles.includes(a))continue;n.setAttribute('aria-label',bridgeLabels[a]);n.onclick=()=>show(a,n);n.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();show(a,n);}};}
  const menuButton=button('Menu',()=>menu.showModal());menuButton.disabled=!!v.travel.pending;menuButton.setAttribute('aria-haspopup','dialog');
  const header=el('header',undefined,'bridge-header');const identity=el('div',undefined,'bridge-identity');identity.append(heading,status);header.append(identity,menuButton);
- menu.append(el('h3','Bridge menu'),el('p','Alternative console controls'),controls);
+ menu.append(el('h3','Bridge menu'),el('p','Alternative console controls'),controls);if(canExit)menu.append(button('Disembark',()=>act('facility.move',{action:'exit'})));
  nav.append(button('Review opening adventure',()=>{menu.close();history();}),button('Return to main menu',()=>{menu.close();home();}),button('Return to bridge',()=>menu.close()));
  menu.append(nav);
  const stage=el('div',undefined,'bridge-stage');stage.append(art);

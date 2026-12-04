@@ -1,3 +1,4 @@
+import {mountFacility} from './facility.js';
 import {titleArtwork} from './destination-graphics.js';
 import './style.css';
 import './home.css';
@@ -25,7 +26,7 @@ async function enter(input,submit){if(busy)return;busy=true;if(submit)submit.dis
 function renderCampaign(s){section.classList.remove('title-mode');
  if(!s.data.continuation){renderOpening(s);return;}
  section.classList.add('bridge-mode');
- mountBridge(section,s,{history:()=>renderOpening(s),home:()=>home(true),note,perform:async(type,payload={})=>{
+ (s.data.continuation.scene.room==='bridge'?mountBridge:mountFacility)(section,s,{history:()=>renderOpening(s),home:()=>home(true),note,perform:async(type,payload={})=>{
  const a={id:'travel-'+s.revision,revision:s.revision,type,payload};
  const result=await commitAction(db,a,runtime.reduce,runtime.domain);renderCampaign(result.state);
  }});

@@ -1,3 +1,4 @@
+import {validateFacilityPosition,facilityReduce} from './facility.js';
 import {validateTravel,travelReduce} from './travel.js';
 import {assert,canonical} from './state.js';
 import {sceneChoices} from '../content/scene-access.js';
@@ -17,7 +18,7 @@ export function continuingDomain(base,shipDomain){
   for(const id of Object.keys(o.contacts))assert(c.contacts[id]&&typeof c.contacts[id]==='object','Missing established contact');
   sceneChoices(c.scene);
   // P02a supports only the initial physical position; later increments extend this rule.
-  validateTravel(c,ship);
+  validateTravel(c,ship);validateFacilityPosition(c,ship);
  };
 }
 export function continuingReducer(baseReduce,domain){
@@ -28,6 +29,7 @@ export function continuingReducer(baseReduce,domain){
    assert(a.payload?.storyId===key,'Invalid continuation request');
    const ship=d.ships.find(x=>x.id===d.opening.shipId);
    d.continuation={schema:1,openingShip:structuredClone(ship),credits:d.opening.credits,cargo:structuredClone(d.opening.cargo),contacts:structuredClone(d.opening.contacts),scene:{berth:'dock',room:'bridge'}};
+  }else if(a.type.startsWith('facility.')){assert(d.continuation,'Complete opening first');facilityReduce(d,a);
   }else if(a.type.startsWith('travel.')){
    assert(d.continuation,'Complete opening first');travelReduce(d,a);
   }else{

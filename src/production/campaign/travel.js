@@ -7,10 +7,10 @@ export const travelState=c=>c.travel??{fuel:100,hours:0,halfWear:0,course:null,p
 export const hullCondition=(ship,c)=>ship.condition-travelState(c).halfWear/2;
 export function validateTravel(c,ship){
  const t=travelState(c);berthAt(ship.locationId);
- assert(c.scene.room==='bridge'&&['free',berthAt(ship.locationId)].includes(c.scene.berth),'Invalid local berth');
+ assert(['free',berthAt(ship.locationId)].includes(c.scene.berth),'Invalid local berth');
  assert(Number.isSafeInteger(t.fuel)&&t.fuel>=0&&t.fuel<=100&&Number.isSafeInteger(t.hours)&&t.hours>=0&&[0,1].includes(t.halfWear)&&hullCondition(ship,c)>=0,'Invalid travel resources');
  assert(t.course===null||sites.some(f=>f.id===t.course&&f.id!==ship.locationId),'Invalid course');
- if(t.pending!==null)assert(t.pending.from===ship.locationId&&t.pending.to===t.course&&t.course!==null&&c.scene.berth==='free','Invalid pending journey');
+ if(t.pending!==null)assert(t.pending.from===ship.locationId&&t.pending.to===t.course&&t.course!==null&&c.scene.berth==='free'&&c.scene.room==='bridge','Invalid pending journey');
  if(!Object.hasOwn(c,'travel'))assert(ship.locationId==='avelis:halden-works'&&canonical(c.scene)===canonical({berth:'dock',room:'bridge'}),'Invalid legacy position');
 }
 export function travelReduce(d,a){
