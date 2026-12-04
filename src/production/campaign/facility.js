@@ -3,6 +3,7 @@ import {sceneChoices,moveScene} from '../content/scene-access.js';
 import {startingFacilities,serviceStatus} from '../content/facilities.js';
 import {travelState,hullCondition,travelEconomy} from './travel.js';
 const rooms=Object.freeze({'avelis:caldris-station':['terminal','commerce'],'avelis:halden-works':['terminal','engineering'],'avelis:kestrel-mining-base':['terminal','mining'],'avelis:merath-settlement':['surface','agriculture','common'],'avelis:talora-observatory':['surface','lab']});
+export const facilityRooms=id=>[...(rooms[id]??[])];
 const expectedBerth=id=>rooms[id]?.includes('surface')?'land':'dock';
 export function facilityChoices(scene,id){const allowed=rooms[id];if(!allowed||scene.berth!==expectedBerth(id))return [];return sceneChoices(scene).filter(a=>a==='exit'||a==='board'||allowed.includes(a));}
 export function validateFacilityPosition(c,ship){if(c.scene.room==='bridge')return;assert(c.scene.berth===expectedBerth(ship.locationId)&&rooms[ship.locationId]?.includes(c.scene.room)&&!travelState(c).pending,'Invalid facility position');}

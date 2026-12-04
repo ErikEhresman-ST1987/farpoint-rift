@@ -13,7 +13,7 @@ export function mountBridge(section,s,{history,home,note,perform}){
  const heading=el('h2',v.name);heading.tabIndex=-1;
  const status=el('p','Captain '+v.captain+' · '+v.location+', Avelis · '+(v.travel.pending?'In transit':v.berth==='dock'?'Docked':v.berth==='land'?'Landed':'Undocked'),'bridge-status');
  const balance=el('p',v.credits.toLocaleString()+' credits · Hull '+v.condition+'% · Cargo '+(v.cargo.length?v.cargo.length+' items':'empty'),'bridge-status');
- const art=el('div',undefined,'scene-art');art.innerHTML=sceneMarkup(v.scene,'campaign-bridge');
+ const art=el('div',undefined,'scene-art');art.innerHTML=sceneMarkup(v.scene,'campaign-bridge',undefined,v.indicators);
  const current=v.destinations.find(f=>f.current);const canExit=facilityChoices(v.scene,current.id).includes('exit');const exterior=art.querySelector('[data-exterior]');if(exterior&&!v.travel.pending)exterior.outerHTML=destinationExterior(current.id,v.berth,'campaign-destination');
  if(canExit){const door=art.querySelector('[data-berth-access-door]');if(door){door.setAttribute('role','button');door.setAttribute('tabindex','0');door.setAttribute('aria-label','Disembark');door.style.cursor='pointer';door.onclick=()=>act('facility.move',{action:'exit'});door.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();act('facility.move',{action:'exit'});}};}}
  const panel=el('dialog',undefined,'scene-panel bridge-panel');panel.setAttribute('aria-labelledby','bridge-panel-title');
@@ -31,8 +31,8 @@ export function mountBridge(section,s,{history,home,note,perform}){
   panel.classList.toggle('navigation-panel',a==='navigation');if(menu.open)menu.close();opener=source??document.activeElement;const title=el('h3',bridgeLabels[a]);title.id='bridge-panel-title';panel.replaceChildren(title);
   for(const [key,b] of buttons)b.setAttribute('aria-pressed',String(key===a));
   const line=t=>panel.append(el('p',t));
-  if(a==='operations'){line('Credits: '+v.credits.toLocaleString());line('Cargo: '+(v.cargo.join(', ')||'Empty'));}
-  if(a==='engineering'){line('Hull condition: '+v.condition+'%');line('Fuel: '+v.travel.fuel+'/100 units');line('Elapsed travel time: '+v.travel.hours+' hours');for(const e of v.equipment)line(e.name+' — '+e.condition+'%');line('Visit an authorized facility for refueling or hull repair.');}
+  if(a==='operations'){line('Credits: '+v.credits.toLocaleString());line('Cargo: '+(v.cargo.join(', ')||'Empty'));panel.append(el('h4','Destination directory — Avelis'));for(const f of v.directory){panel.append(el('h4',f.name));line(f.discovered?f.rooms.join(' · '):'Undiscovered');if(f.discovered)line(f.services.length?f.services.join(' · '):'No ship services available');}}
+  if(a==='engineering'){line('Hull condition: '+v.condition+'%');line('Fuel: '+v.travel.fuel+'/100 units');line('Elapsed travel time: '+v.travel.hours+' hours');for(const e of v.equipment)line(e.name+' — '+e.condition+'%');for(const service of ['Refueling','Hull repair']){const known=v.directory.filter(f=>f.services.includes(service));line(service+': '+(known.length?known.map(f=>f.name).join(', '):'No discovered facility'));}line('See Operations for discovered destination information.');}
   if(a==='communications'){for(const c of v.contacts){line(c.name+' — '+c.relationship+' · '+c.location);}line('Contact directory only; new conversations follow in later increments.');}
   if(a==='helm'){
    line(v.travel.pending?'Journey in progress':v.berth==='free'?'Free flight at '+v.location:v.berth==='land'?'Landed at '+v.location:'Docked at '+v.location);
