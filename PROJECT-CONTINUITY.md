@@ -312,3 +312,6 @@ P02d-2: workflow 47254097115 successful verify/deploy, 154/154, zero vulnerabili
 
 ## P02d-3 verification — 2026-12-03
 Workflow 47259101075: verify and deploy successful, 156/156 automated tests, zero vulnerabilities; fixture correction c4b32c162b716eeb8fcfee0439e2ecaf8eeae65b. Human reported all 14 iPad checks passed: release, save preservation, cargo/hull/fuel/power indicators, Operations directory, prior discoveries, concealed unvisited details, berth discovery, refresh persistence, engineering service guidance, unchanged chart, Halden hull repair. Technical and device verification complete; formal increment acceptance pending human approval. Communications idle until messaging integration. Next proposed P02e integrated regression and closure before P03 independent adventures; no implementation authorized.
+
+
+G03a: user reported all 16 verification checks passed, including all room types and profiles, selectors, deterministic rebuild, performance and previous galleries. Representative visual acceptance; not exhaustive inspection of 144 combinations. NPC placement and gameplay integration remain deferred. G04 proposed next, pending approval.

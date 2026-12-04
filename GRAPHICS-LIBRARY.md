@@ -51,5 +51,8 @@ G02a-1: starfield counts sparse 110, standard 220, dense 440. All other artwork 
 G02a-1 user visually accepted revised artwork. Available for narrative planning and selective gameplay integration subject to approval.
 
 
-## G03a station interiors (development only, verification pending)
+## G03a station interiors (development only, user verified)
 Module: src/production/station-interiors.js. Exports interiorParts, interiorSamples, renderInterior(config, renderId) (complete SVG, 1200 × 720), interiorContact(appearance, renderId) (existing character renderer, separate layer). Explicit configuration keys: room = terminal/administration/commercial/engineering; profile = human/velari/draketh/sethari/tavren/mixed; palette = heritage/cool/warm; furnishings = standard/compact. 24 curated base configurations; palette and furnishing variants optional. Semantic data-interior-target anchors identify visible objects, not implemented actions. Narrative may reference room/profile but must not infer access or demographics from architecture. Gameplay integration separately approved. Gallery currently previews rooms without NPCs; existing character renderer available for later composition.
+
+
+G03a: user reported all 16 verification checks passed, including all room types and profiles, selectors, deterministic rebuild, performance and previous galleries. Representative visual acceptance; not exhaustive inspection of 144 combinations. NPC placement and gameplay integration remain deferred. G04 proposed next, pending approval.
