@@ -352,3 +352,6 @@ P02 formally accepted and closed by user. P03 adventure framework design approve
 
 ## P03b-1 verification checkpoint
 Independent Ink adventure runtime implemented de6a8faa; fixture compiler import/serialization corrected 4a52a363 after initial CI failure (167 existing tests passed). Workflow 47346898215 verify and deploy successful: 169/169 tests, zero vulnerabilities. User iPad verification 6/6 passed: release, progress, bridge/consoles, travel, facility access, close/reopen. Runtime fixture only; no player-facing adventure yet. P03b-2 contextual discovery and narrative interface next, pending approval. Narrative approval of FR-S002 remains separate.
+
+## Integrated development correction — approved 2026-12-04
+The human director rejected separate preview-page verification: the working game is itself the test environment. Implement and verify increments in normal gameplay; separate test environments require demonstrated necessity and prior approval. Automated regression tests remain. P03b-2 preview deployment passed 170/170 but device acceptance was not granted. Remove preview page and preview-only entry, retain reusable runtime/interface, combine P03b-2 and P03b-3 for integrated acceptance. FR-S002 narrative approval remains required before story integration. No new branch needed.
