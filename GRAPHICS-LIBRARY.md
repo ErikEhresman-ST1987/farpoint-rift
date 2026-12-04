@@ -58,5 +58,8 @@ Module: src/production/station-interiors.js. Exports interiorParts, interiorSamp
 G03a: user reported all 16 verification checks passed, including all room types and profiles, selectors, deterministic rebuild, performance and previous galleries. Representative visual acceptance; not exhaustive inspection of 144 combinations. NPC placement and gameplay integration remain deferred. G04 proposed next, pending approval.
 
 
-## G04a planetary surfaces (development only; verification pending)
+## G04a planetary surfaces (development only; user verified)
 Module src/production/planetary-surfaces.js: surfaceParts, surfaceSamples, renderSurface(config,renderId), full SVG 1200 × 720. Explicit keys biome: temperate/oceanic/desert/barren/frozen/volcanic; site: wild/outpost/settlement/industrial; profile: human/velari/draketh/sethari/tavren/mixed; light: day/dusk. Existing facility renderer reused; profile maps to existing facility geometry and palette, mixed uses multiple profiles across buildings. Wild sites ignore profile visually. Facility target markers are presentation only. No location assignment or gameplay effects. 288 selectable combinations, not all visually distinct or verified.
+
+
+G04a: user reported all 16 device verification checks passed, no visual changes requested. Representative visual acceptance, not exhaustive inspection of 288 selectable configurations. Production integration remains deferred. G05 proposed next, pending approval.

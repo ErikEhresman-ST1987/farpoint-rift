@@ -318,3 +318,6 @@ G03a: user reported all 16 verification checks passed, including all room types 
 
 
 G04a approved and implemented: six surface biomes, four site layouts, six architectural profiles, day/dusk; existing facility renderer reused. Development gallery and tests only; current gameplay files and saves untouched. Catalog updated; CI and device verification pending.
+
+
+G04a: user reported all 16 device verification checks passed, no visual changes requested. Representative visual acceptance, not exhaustive inspection of 288 selectable configurations. Production integration remains deferred. G05 proposed next, pending approval.
