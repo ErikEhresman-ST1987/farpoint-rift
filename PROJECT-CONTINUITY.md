@@ -349,3 +349,6 @@ P02d-4c verification: implementation 0a4a2e39e1d35c7824f8be40ca8240d57c455e84, w
 P02e verification completed: implementation 5f308a710f1474ecd683f8052f7b85776de44a3c, workflow 47269251063 successful verify/deploy, 167/167 automated tests, zero vulnerabilities; human reported 11/11 iPad checks passed including close/reopen persistence. No corrections requested. Formal P02 closure awaits human acceptance. P03 independent adventures next, design approval required. Reduced-motion device verification remains pending; backup/restore and PWA deferred.
 
 P02 formally accepted and closed by user. P03 adventure framework design approved; implementation not yet authorized. See P03-DESIGN.md for proposed scope.
+
+## P03b-1 verification checkpoint
+Independent Ink adventure runtime implemented de6a8faa; fixture compiler import/serialization corrected 4a52a363 after initial CI failure (167 existing tests passed). Workflow 47346898215 verify and deploy successful: 169/169 tests, zero vulnerabilities. User iPad verification 6/6 passed: release, progress, bridge/consoles, travel, facility access, close/reopen. Runtime fixture only; no player-facing adventure yet. P03b-2 contextual discovery and narrative interface next, pending approval. Narrative approval of FR-S002 remains separate.
