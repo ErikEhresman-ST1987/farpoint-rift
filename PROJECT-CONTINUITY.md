@@ -355,3 +355,6 @@ Independent Ink adventure runtime implemented de6a8faa; fixture compiler import/
 
 ## Integrated development correction — approved 2026-12-04
 The human director rejected separate preview-page verification: the working game is itself the test environment. Implement and verify increments in normal gameplay; separate test environments require demonstrated necessity and prior approval. Automated regression tests remain. P03b-2 preview deployment passed 170/170 but device acceptance was not granted. Remove preview page and preview-only entry, retain reusable runtime/interface, combine P03b-2 and P03b-3 for integrated acceptance. FR-S002 narrative approval remains required before story integration. No new branch needed.
+
+## Permanent narrative intake — approved 2026-12-04
+Canonical workflow: [stories/AI-START-HERE.md](stories/AI-START-HERE.md). Archive complete supplied sources verbatim immediately, verify repository readback, register source paths and versions before discussion or implementation. Conversation history is not authoritative. Batch 02 complete source not yet archived; awaiting repost. Do not reconstruct missing dialogue from summaries.
