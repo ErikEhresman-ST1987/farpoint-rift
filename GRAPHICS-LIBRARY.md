@@ -72,5 +72,9 @@ Module src/production/ship-interiors.js: shipInteriorParts, shipInteriorSamples,
 G05a: user reported all 16 device verification checks passed, no visual changes requested. Representative visual acceptance, not exhaustive inspection of 216 configurations. Static condition/lighting and station shell dependency retained; production integration deferred. G06 proposed next, pending approval.
 
 
-## G06a visual sequences (development only; verification pending)
+## G06a visual sequences (development only; user verified)
 Module src/production/visual-sequences.js exports sequenceParts, sequenceDuration(sequence), renderSequence(config,renderId,{motionEnabled,finished}). IDs: departure, arrival, docking, undocking, landing, launch, rift-transit, rendezvous, boarding, evasive, asteroid-navigation, disabled-vessel, rescue, exhaust, sparks, emergency-lights, smoke, scan, moving-stars, atmosphere. Optional config keys ship, otherShip, station, environment, surface, interior use existing renderer configurations. Full SVG 1000 × 370. Native SVG declarative animation (SMIL), not CSS keyframes; no JS frame loop. Finite sequences 3500ms or 4500ms; effects loop until stopped. Host owns playback lifecycle, reduced-motion preference, cancellation and authoritative gameplay outcomes. Static finished preview is illustrative, not a simulation. Gallery supports play/replay/skip, stops on selection or page hidden. No gameplay bindings.
+
+
+## Graphics expansion closure — G01–G06
+G06a: user reported 20/20 device checks passed, no visual changes requested. All six planned graphics increments visually accepted in development workspace. Representative acceptance only, not exhaustive combinations or production integration. Narrative and gameplay development should consult GRAPHICS-LIBRARY.md and actual renderer contracts, reference stable configurations rather than generated markup, preserve World Bible canon, and separately authorize and verify production integration. G06 animations are illustrative; host owns cancellation, reduced motion and authoritative outcomes. No further graphics expansion authorized by this closure.

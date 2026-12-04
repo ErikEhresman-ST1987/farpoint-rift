@@ -330,3 +330,7 @@ G05a: user reported all 16 device verification checks passed, no visual changes 
 
 
 G06a approved and implemented: 13 finite sequences and seven looping effects, existing asset renderers, native declarative SVG animation, gallery playback and cancellation, reduced-motion static fallback. No gameplay or save changes. CI and device verification pending.
+
+
+## Graphics expansion closure — G01–G06
+G06a: user reported 20/20 device checks passed, no visual changes requested. All six planned graphics increments visually accepted in development workspace. Representative acceptance only, not exhaustive combinations or production integration. Narrative and gameplay development should consult GRAPHICS-LIBRARY.md and actual renderer contracts, reference stable configurations rather than generated markup, preserve World Bible canon, and separately authorize and verify production integration. G06 animations are illustrative; host owns cancellation, reduced motion and authoritative outcomes. No further graphics expansion authorized by this closure.
