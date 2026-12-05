@@ -7,7 +7,7 @@ import {bridgeView,bridgeConsoles,bridgeLabels} from './campaign/bridge-view.js'
 import {sceneMarkup} from './scene-graphics.js';
 import './scene-gallery.css';
 import './bridge.css';
-export function mountBridge(section,s,{history,home,note,perform}){
+export function mountBridge(section,s,{history,home,note,perform,journal=[]}){
  const v=bridgeView(s);
  const el=(tag,text,cls)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n;};
  const button=(text,fn)=>{const b=el('button',text);b.type='button';b.onclick=fn;return b;};
@@ -69,10 +69,11 @@ export function mountBridge(section,s,{history,home,note,perform}){
  }
  for(const a of bridgeConsoles){const b=button(bridgeLabels[a],()=>show(a,menuButton));b.setAttribute('aria-pressed','false');buttons.set(a,b);controls.append(b);}
  for(const n of art.querySelectorAll('[data-action]')){const a=n.dataset.action;if(!bridgeConsoles.includes(a))continue;n.setAttribute('aria-label',bridgeLabels[a]);n.onclick=()=>show(a,n);n.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();show(a,n);}};}
+ function showJournal(){menu.close();panel.classList.remove('navigation-panel');opener=menuButton;const title=el('h3','Adventure Journal');title.id='bridge-panel-title';panel.replaceChildren(title);if(!journal.length)panel.append(el('p','No adventures recorded yet. Speak with contacts to discover new adventures.'));for(const entry of journal){panel.append(el('h4',entry.title),el('p',entry.status+' · '+(v.destinations.find(x=>x.id===entry.location)?.name??entry.location)));if(entry.outcome)panel.append(el('p',entry.outcome));else panel.append(el('p','Return to the contact to continue.'));}panel.append(button('Return to bridge',()=>panel.close()));panel.showModal();}
  const menuButton=button('Menu',()=>menu.showModal());menuButton.disabled=!!v.travel.pending;menuButton.setAttribute('aria-haspopup','dialog');
  const header=el('header',undefined,'bridge-header');const identity=el('div',undefined,'bridge-identity');identity.append(heading,status);header.append(identity,menuButton);
  menu.append(el('h3','Bridge menu'),el('p','Alternative console controls'),controls);if(canExit)menu.append(button('Disembark',()=>act('facility.move',{action:'exit'})));
- nav.append(button('Review opening adventure',()=>{menu.close();history();}),button('Return to main menu',()=>{menu.close();home();}),button('Return to bridge',()=>menu.close()));
+ nav.append(button('Adventure Journal',showJournal),button('Review opening adventure',()=>{menu.close();history();}),button('Return to main menu',()=>{menu.close();home();}),button('Return to bridge',()=>menu.close()));
  menu.append(nav);
  const stage=el('div',undefined,'bridge-stage');stage.append(art);
  if(v.travel.pending){const target=v.destinations.find(f=>f.id===v.travel.pending.to);const overlay=el('div',undefined,'travel-overlay');overlay.setAttribute('role','status');overlay.append(el('p','Traveling to '+target.name+'…'));stage.append(overlay);art.classList.add('travel-active');if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){art.innerHTML=transitArtwork(target.id,'travel-sequence');setTimeout(()=>{if(stage.isConnected&&!acting)art.innerHTML=transitArtwork(target.id,'travel-approach',true);},1200);}}

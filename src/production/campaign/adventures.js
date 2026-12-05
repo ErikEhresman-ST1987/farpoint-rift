@@ -8,5 +8,6 @@ export function adventureRuntime(packages){
  const eligible=(d,key)=>{const p=defs.get(key),c=d.continuation,ship=d.ships.find(s=>s.id===d.opening.shipId);return !!(p&&c&&ship?.locationId===p.manifest.location&&c.scene.room===p.manifest.room&&!c.travel?.pending);};
  const reduce=(d,a)=>{const key=a.payload?.storyId;assert(eligible(d,key),'Adventure unavailable here');assert(['adventure.start','adventure.choose'].includes(a.type),'Invalid adventure action');const holder={stories:structuredClone(records(d))};narrativeReducer(defs,()=>true,()=>{})(holder,{...a,type:a.type.replace('adventure.','story.')});d.continuation.adventures=holder.stories;};
  const opportunities=d=>[...defs.values()].filter(p=>eligible(d,p.manifest.id)&&!records(d)[p.manifest.id]?.complete).map(p=>({id:p.manifest.id,label:p.manifest.contactLabel??p.manifest.title,resume:!!records(d)[p.manifest.id]}));
- return {validate,reduce,eligible,opportunities,view:(d,key)=>narrativeView({stories:records(d)},defs,key)};
+ const journal=d=>Object.entries(records(d)).map(([id,record])=>{const p=defs.get(id);const outcome=record.complete?record.outcome:null;return {id,title:p.manifest.title,location:p.manifest.location,status:record.complete?'Completed':'Active',outcome:outcome?(p.manifest.outcomeSummaries?.[outcome]??outcome):null};});
+ return {validate,reduce,eligible,opportunities,journal,view:(d,key)=>narrativeView({stories:records(d)},defs,key)};
 }

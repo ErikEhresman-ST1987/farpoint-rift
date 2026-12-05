@@ -24,5 +24,12 @@
     "assisted-light",
     "specialists-facts",
     "specialists-light"
-  ]
+  ],
+  "outcomeSummaries": {
+    "declined": "Investigation declined. Sela’s eventual outcome remains unconfirmed.",
+    "assisted-facts": "Sela rescued safely with your assistance. You emphasized checking facts before assigning blame.",
+    "assisted-light": "Sela rescued safely with your assistance. You focused on her safe return.",
+    "specialists-facts": "Maintenance specialists released Sela safely. You emphasized checking facts before assigning blame.",
+    "specialists-light": "Maintenance specialists released Sela safely. You focused on her safe return."
+  }
 }
