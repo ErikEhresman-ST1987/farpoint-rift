@@ -380,3 +380,6 @@ P03b complete: P03b-3 175/175 CI and 12/12 iPad; P03b-4 181/181 CI and 6/6 iPad,
 
 ## P03c-2 detailed design checkpoint
 P03c-1 batch narrative approval complete; user approved shared capability assessment and detailed design. Proposed contracts and provisional economic values in stories/batches/batch-02/shared-capability-design-v1.0.md. Implementation pending design approval and Orenna route resolution. No gameplay changes.
+
+## P03c-2 implementation authorized
+User approved shared capability design, provisional compensation and native graphics additions. P03c-2a implements generated directory loading (compiler already generated directory), with required existing versions and regression tests. Remaining stage/effect/encounter/presentation work and nine story packages pending. World Bible confirms Orenna is a gas giant beyond Kestrel Belt in Avelis, not a current facility; exact optional waypoint route remains unresolved. No relocation authorized. CI/device verification pending.

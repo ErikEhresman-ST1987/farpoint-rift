@@ -36,4 +36,18 @@ export async function enterCampaign(db,runtime,initial){
  if(!s.data.stories['an-old-favor']){const a={id:'opening-start',revision:s.revision,type:'story.start',payload:{storyId:'an-old-favor'}};s=(await commitAction(db,a,runtime.reduce,runtime.domain)).state;}
  return s;
 }
-export async function loadRuntime(){const r=await fetch(import.meta.env.BASE_URL+'content/stories/an-old-favor.json');assert(r.ok,'Opening content unavailable');const p=await r.json();assert(p.manifest?.id==='an-old-favor'&&p.manifest.version==='0.2','Unexpected opening content');const a=await fetch(import.meta.env.BASE_URL+'content/stories/the-missing-technician.json');assert(a.ok,'Adventure content unavailable');const q=await a.json();assert(q.manifest?.id==='the-missing-technician'&&q.manifest.version==='1.0','Unexpected adventure content');return campaignRuntime(p,[q]);}
+export async function loadStoryPackages(fetcher,base){
+ const read=async file=>{const r=await fetcher(base+'content/stories/'+file);assert(r.ok,'Story content unavailable: '+file);return r.json();};
+ const directory=await read('directory.json');
+ assert(directory?.schema===1&&Array.isArray(directory.entries),'Invalid story directory');
+ const seen=new Set();
+ for(const e of directory.entries){assert(e&&typeof e.id==='string'&&/^[a-z][a-z0-9-]*$/.test(e.id)&&typeof e.version==='string'&&/^\d+\.\d+$/.test(e.version)&&e.file===e.id+'.json'&&!seen.has(e.id),'Invalid story directory entry');seen.add(e.id);}
+ assert(seen.has('an-old-favor')&&seen.has('the-missing-technician'),'Required story missing');
+ const packages=await Promise.all(directory.entries.map(async e=>{const p=await read(e.file);assert(p.manifest?.id===e.id&&p.manifest.version===e.version,'Unexpected story content');return p;}));
+ registry(packages);
+ const opening=packages.find(p=>p.manifest.id==='an-old-favor');
+ assert(opening.manifest.version==='0.2','Unexpected opening content');
+ assert(packages.find(p=>p.manifest.id==='the-missing-technician').manifest.version==='1.0','Unexpected existing adventure content');
+ return {opening,adventures:packages.filter(p=>p!==opening)};
+}
+export async function loadRuntime(){const {opening,adventures}=await loadStoryPackages(fetch,import.meta.env.BASE_URL);return campaignRuntime(opening,adventures);}
