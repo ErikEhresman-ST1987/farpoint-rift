@@ -1,0 +1,7 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {narrativeArtwork,narrativeDuration} from '../src/production/narrative-graphics.js';
+const scene={room:'bridge',berth:'free'},location='avelis:halden-works';
+const surface={biome:'temperate',site:'wild',profile:'mixed',light:'day'};
+const specs=[{kind:'comet'},{kind:'survey-module'},{kind:'storm',config:surface},{kind:'surface',config:surface},{kind:'ship-interior',config:{room:'engineering',profile:'human',condition:'worn',lighting:'normal'}},{kind:'sequence',config:{sequence:'rendezvous'}}];
+test('Narrative assets are deterministic and do not mutate configurations',()=>{for(const spec of specs){const before=structuredClone(spec);const a=narrativeArtwork(spec,scene,location,'test-a');assert.ok(a.startsWith('<svg'));assert.equal(a,narrativeArtwork(spec,scene,location,'test-a'));assert.deepEqual(spec,before);assert.ok(!a.includes('undefined'));}});
+test('Comet and module use unique namespaced definitions',()=>{for(const spec of specs.slice(0,2)){assert.ok(narrativeArtwork(spec,scene,location,'one').includes('id="one-tail"'));assert.ok(!narrativeArtwork(spec,scene,location,'two').includes('one-tail'));}});
+test('Finite sequence has static fallback and rejects unknown artwork',()=>{const spec=specs.at(-1);assert.ok(narrativeDuration(spec)>0);assert.ok(!narrativeArtwork(spec,scene,location,'static').includes('<animate'));assert.throws(()=>narrativeArtwork({kind:'unknown'},scene,location));});

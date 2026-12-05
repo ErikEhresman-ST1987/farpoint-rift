@@ -389,3 +389,6 @@ P03c-2b correction 0cc1f15 verified workflow 47476954700: 185/185, zero vulnerab
 
 ## P03c-2c accepted / P03c-2d implementation
 P03c-2c workflow 47478389844 verified 189/189, zero vulnerabilities and deployment; user accepted. P03c-2d adds manifest route matching, persisted encounter lock, bridge signal response, resume after reload, and arrival guard. Three fixture tests. No actual encounter packages yet; Orenna route unresolved. CI and device verification pending.
+
+## P03c-2d accepted / P03c-2e implementation
+Workflow 47478791407: 192/192, zero vulnerabilities, deploy success; user approved. P03c-2e narrative artwork resolver and comet/module/storm geometry, existing scene/character/sequence reuse, replay/skip. Consulted Sprite Factory entry and centralized graphics protocols. Three fixture tests, CI pending. Actual story mappings, visual acceptance and Orenna route remain pending.

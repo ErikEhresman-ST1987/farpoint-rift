@@ -90,3 +90,6 @@ P02d-4b verification: commit dd7c7688f080123c53107cf1735a976e033f4e54, workflow 
 P02d-4c: G06 operation and moving-stars sequences integrated via travel-presentation.js, destination approach uses existing production exterior. No encounter/effect integration beyond moving stars. Device verification pending.
 
 P02d-4c verification: implementation 0a4a2e39e1d35c7824f8be40ca8240d57c455e84, workflow 47268647775 verify/deploy successful, 166/166 automated tests, zero vulnerabilities. Human reported 15/15 iPad checks passed, all operation sequences, moving stars, approach, automatic arrival, skip, costs, access, visual quality and performance. Reduced-motion device verification not separately reported; generic ship model retained. No corrections requested. Formal acceptance pending; P02e integrated foundation verification proposed, not authorized.
+
+## P03c-2e narrative presentation
+Native narrative-graphics.js resolves trusted manifest artwork by stage/outcome or entry; supports facility, bridge, surface, ship-interior, finite sequence, comet, survey-module, storm and optional existing character portrait. Uses static fallback and optional replay/skip with reduced motion. New geometry is provisional pending actual story integration and device visual acceptance. No Workshop changes or new dependency. CI pending.

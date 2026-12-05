@@ -1,10 +1,11 @@
+import {narrativeArtwork} from './narrative-graphics.js';
 import {renderInterior} from './station-interiors.js';
 import {renderCharacter} from './characters.js';
 import {facilityArtwork} from './facility-artwork.js';
 const ordan={name:'Ordan',species:'Draketh',variant:1,color:3,outfit:'engineer',marking:'striped'};
 const sela={name:'Sela',species:'Sethari',variant:2,color:0,outfit:'engineer',marking:'speckled'};
 export function adventureArtwork(key,view,scene,location){
- if(key!=='the-missing-technician')return facilityArtwork(scene,location,'adventure-scene',[]);
+ if(key!=='the-missing-technician')return narrativeArtwork(view.artwork,scene,location,'adventure-scene');
  const lines=view.lines.join(' '),released=lines.includes('Sela emerges')||(view.complete&&view.outcome!=='declined'),compartment=released||lines.includes('access mechanism is unresponsive');
  let art=compartment?renderInterior({room:'engineering',profile:'draketh',palette:'heritage',furnishings:'standard'},'adventure-scene'):facilityArtwork(scene,location,'adventure-scene',[]);
  if(compartment){art=art.replace('ENGINEERING WORKSHOP','AUXILIARY COMPARTMENT').replace('>ACCESS</text>',released?'>OPEN</text>':'>JAMMED</text>');
