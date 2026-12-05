@@ -1,0 +1,118 @@
+{
+  "schema": 1,
+  "id": "the-apprentice",
+  "version": "1.0",
+  "title": "The Apprentice",
+  "location": "avelis:halden-works",
+  "room": "engineering",
+  "contactLabel": "Mira",
+  "stages": {
+    "offer": {
+      "location": "avelis:halden-works",
+      "room": "engineering",
+      "objective": "Speak with Mira."
+    },
+    "transport": {
+      "location": "avelis:caldris-station",
+      "room": "terminal",
+      "objective": "Bring Mira to Caldris Station and disembark."
+    }
+  },
+  "outcomes": [
+    "retry",
+    "mentor",
+    "departed"
+  ],
+  "outcomeSummaries": {
+    "retry": "Mira remains at Halden Works for the next training assignment.",
+    "mentor": "Mira and Doran agree to continue the apprenticeship.",
+    "departed": "Mira reaches Caldris Station to consider other occupations."
+  },
+  "artwork": {
+    "offer": {
+      "kind": "facility",
+      "character": {
+        "name": "Mira",
+        "species": "Human",
+        "variant": 1,
+        "color": 2,
+        "outfit": "engineer"
+      }
+    },
+    "transport": {
+      "kind": "facility",
+      "character": {
+        "name": "Mira",
+        "species": "Human",
+        "variant": 1,
+        "color": 2,
+        "outfit": "engineer"
+      }
+    },
+    "retry": {
+      "kind": "facility",
+      "character": {
+        "name": "Mira",
+        "species": "Human",
+        "variant": 1,
+        "color": 2,
+        "outfit": "engineer"
+      }
+    },
+    "mentor": {
+      "kind": "facility",
+      "character": {
+        "name": "Doran",
+        "species": "Draketh",
+        "variant": 0,
+        "color": 4,
+        "outfit": "engineer"
+      }
+    },
+    "departed": {
+      "kind": "facility",
+      "character": {
+        "name": "Mira",
+        "species": "Human",
+        "variant": 1,
+        "color": 2,
+        "outfit": "engineer"
+      }
+    }
+  },
+  "effects": [
+    {
+      "id": "board",
+      "stage": "transport",
+      "kind": "passenger-board",
+      "item": "mira"
+    },
+    {
+      "id": "deliver",
+      "outcome": "departed",
+      "kind": "passenger-deliver",
+      "item": "mira"
+    },
+    {
+      "id": "contact-retry",
+      "outcome": "retry",
+      "kind": "contact",
+      "item": "mira",
+      "detail": "supportive-acquaintance"
+    },
+    {
+      "id": "contact-mentor",
+      "outcome": "mentor",
+      "kind": "contact",
+      "item": "mira",
+      "detail": "supportive-acquaintance"
+    },
+    {
+      "id": "contact-departed",
+      "outcome": "departed",
+      "kind": "contact",
+      "item": "mira",
+      "detail": "transported-to-caldris"
+    }
+  ]
+}

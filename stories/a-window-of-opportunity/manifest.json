@@ -1,0 +1,126 @@
+{
+  "schema": 1,
+  "id": "a-window-of-opportunity",
+  "version": "1.0",
+  "title": "A Window of Opportunity",
+  "location": "avelis:talora-observatory",
+  "room": "lab",
+  "contactLabel": "Kesrin",
+  "stages": {
+    "offer": {
+      "location": "avelis:talora-observatory",
+      "room": "lab",
+      "objective": "Speak with Kesrin."
+    },
+    "observe": {
+      "location": "avelis:talora-observatory",
+      "room": "lab",
+      "objective": "Choose the observation approach."
+    }
+  },
+  "outcomes": [
+    "declined",
+    "additional",
+    "preliminary",
+    "discontinued"
+  ],
+  "outcomeSummaries": {
+    "declined": "Observation assignment declined.",
+    "additional": "Additional safe comparative observations collected; 150 credits received.",
+    "preliminary": "Preliminary observations returned; 100 credits received.",
+    "discontinued": "Observations discontinued; available preliminary information preserved; 50 credits received."
+  },
+  "artwork": {
+    "offer": {
+      "kind": "facility",
+      "character": {
+        "name": "Kesrin",
+        "species": "Sethari",
+        "variant": 1,
+        "color": 3,
+        "outfit": "engineer"
+      }
+    },
+    "observe": {
+      "kind": "comet",
+      "character": {
+        "name": "Kesrin",
+        "species": "Sethari",
+        "variant": 1,
+        "color": 3,
+        "outfit": "engineer"
+      }
+    },
+    "additional": {
+      "kind": "facility",
+      "character": {
+        "name": "Kesrin",
+        "species": "Sethari",
+        "variant": 1,
+        "color": 3,
+        "outfit": "engineer"
+      }
+    },
+    "preliminary": {
+      "kind": "facility",
+      "character": {
+        "name": "Kesrin",
+        "species": "Sethari",
+        "variant": 1,
+        "color": 3,
+        "outfit": "engineer"
+      }
+    },
+    "discontinued": {
+      "kind": "facility",
+      "character": {
+        "name": "Kesrin",
+        "species": "Sethari",
+        "variant": 1,
+        "color": 3,
+        "outfit": "engineer"
+      }
+    }
+  },
+  "effects": [
+    {
+      "id": "pay-additional",
+      "outcome": "additional",
+      "kind": "payment",
+      "amount": 150
+    },
+    {
+      "id": "data-additional",
+      "outcome": "additional",
+      "kind": "discovery",
+      "item": "comet-observations",
+      "detail": "additional"
+    },
+    {
+      "id": "pay-preliminary",
+      "outcome": "preliminary",
+      "kind": "payment",
+      "amount": 100
+    },
+    {
+      "id": "data-preliminary",
+      "outcome": "preliminary",
+      "kind": "discovery",
+      "item": "comet-observations",
+      "detail": "preliminary"
+    },
+    {
+      "id": "pay-discontinued",
+      "outcome": "discontinued",
+      "kind": "payment",
+      "amount": 50
+    },
+    {
+      "id": "data-discontinued",
+      "outcome": "discontinued",
+      "kind": "discovery",
+      "item": "comet-observations",
+      "detail": "discontinued"
+    }
+  ]
+}

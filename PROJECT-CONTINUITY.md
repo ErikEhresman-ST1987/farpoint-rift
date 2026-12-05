@@ -392,3 +392,6 @@ P03c-2c workflow 47478389844 verified 189/189, zero vulnerabilities and deployme
 
 ## P03c-2d accepted / P03c-2e implementation
 Workflow 47478791407: 192/192, zero vulnerabilities, deploy success; user approved. P03c-2e narrative artwork resolver and comet/module/storm geometry, existing scene/character/sequence reuse, replay/skip. Consulted Sprite Factory entry and centralized graphics protocols. Three fixture tests, CI pending. Actual story mappings, visual acceptance and Orenna route remain pending.
+
+## P03c-2e accepted / P03c-3a implementation
+Workflow 47478946378: 195/195, zero vulnerabilities, deploy success; user approved. Three approved stories compiled as Ink source and manifests: Trial Run, Apprentice, Window of Opportunity. Local excursions represented narratively without moving campaign ship; Mira's departure requires actual Caldris terminal arrival and passenger reservation. Added connective dialogue confirming Mira's choice, approved payment amounts, provisional portraits. CI and actual device verification pending. Remaining six stories not yet implemented.

@@ -64,3 +64,6 @@ User explicitly approved FR-S002 The Missing Technician narrative v1.0 as writte
 
 ## Batch 02 narrative approval — 2026-12-04
 All nine remaining narratives v1.0 explicitly approved as written. FR-S002 implemented and verified P03b-3/4 (175/181 automated, 12/6 iPad). Permanent IDs for remaining stories pending reconciliation; no implementation yet. See stories/batches/batch-02/shared-capability-design-v1.0.md.
+
+## P03c-3 permanent IDs
+FR-S003 The Trial Run (B02-03); FR-S004 The Apprentice (B02-08); FR-S005 A Window of Opportunity (B02-06). Approved v1.0, playable Ink implementation committed, verification pending. Remaining IDs reserved: FR-S006 The Last Contract, FR-S007 The Empty Bridge, FR-S008 Beyond the Ridgeline, FR-S009 Unwelcome Company, FR-S010 Something Worth Saving, FR-S011 Before the Storm. Source v1.0 unchanged.

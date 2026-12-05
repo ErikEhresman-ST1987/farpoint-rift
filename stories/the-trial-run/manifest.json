@@ -1,0 +1,93 @@
+{
+  "schema": 1,
+  "id": "the-trial-run",
+  "version": "1.0",
+  "title": "The Trial Run",
+  "location": "avelis:halden-works",
+  "room": "engineering",
+  "contactLabel": "Varek",
+  "stages": {
+    "offer": {
+      "location": "avelis:halden-works",
+      "room": "engineering",
+      "objective": "Speak with Varek."
+    },
+    "test": {
+      "location": "avelis:halden-works",
+      "room": "engineering",
+      "objective": "Decide how to finish the demonstration."
+    }
+  },
+  "outcomes": [
+    "declined",
+    "suspended",
+    "reduced"
+  ],
+  "outcomeSummaries": {
+    "declined": "Demonstration declined.",
+    "suspended": "Worn mount identified; full test postponed without damage or injury. Payment received.",
+    "reduced": "Safe reduced-load observations recorded; full test pending mount replacement. Payment received."
+  },
+  "artwork": {
+    "offer": {
+      "kind": "facility",
+      "character": {
+        "name": "Varek",
+        "species": "Draketh",
+        "variant": 2,
+        "color": 2,
+        "outfit": "engineer"
+      }
+    },
+    "test": {
+      "kind": "ship-interior",
+      "config": {
+        "room": "engineering",
+        "profile": "draketh",
+        "condition": "maintained",
+        "lighting": "normal"
+      },
+      "character": {
+        "name": "Varek",
+        "species": "Draketh",
+        "variant": 2,
+        "color": 2,
+        "outfit": "engineer"
+      }
+    },
+    "suspended": {
+      "kind": "facility",
+      "character": {
+        "name": "Varek",
+        "species": "Draketh",
+        "variant": 2,
+        "color": 2,
+        "outfit": "engineer"
+      }
+    },
+    "reduced": {
+      "kind": "facility",
+      "character": {
+        "name": "Varek",
+        "species": "Draketh",
+        "variant": 2,
+        "color": 2,
+        "outfit": "engineer"
+      }
+    }
+  },
+  "effects": [
+    {
+      "id": "pay-suspended",
+      "outcome": "suspended",
+      "kind": "payment",
+      "amount": 100
+    },
+    {
+      "id": "pay-reduced",
+      "outcome": "reduced",
+      "kind": "payment",
+      "amount": 100
+    }
+  ]
+}
