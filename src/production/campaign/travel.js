@@ -1,8 +1,10 @@
 import {assert,canonical} from './state.js';
 import {startingFacilities} from '../content/facilities.js';
 export const travelEconomy=Object.freeze({capacity:100,fuel:5,wearHalf:1,hours:2,docking:10,refuel:2,repair:5});
-const sites=startingFacilities().filter(f=>f.systemId==='avelis');
-export const berthAt=id=>{const f=sites.find(x=>x.id===id);assert(f,'Unknown local destination');return ['settlement','observatory'].includes(f.type)?'land':'dock';};
+export const orennaWaypoint={id:'avelis:orenna',name:'Orenna',site:'Exploration waypoint — no berth',systemId:'avelis'};
+export const localDestinations=()=>[...startingFacilities().filter(f=>f.systemId==='avelis'),orennaWaypoint];
+const sites=localDestinations();
+export const berthAt=id=>{const f=sites.find(x=>x.id===id);assert(f,'Unknown local destination');if(id==='avelis:orenna')return 'free';return ['settlement','observatory'].includes(f.type)?'land':'dock';};
 export const travelState=c=>c.travel??{fuel:100,hours:0,halfWear:0,course:null,pending:null};
 export const hullCondition=(ship,c)=>ship.condition-travelState(c).halfWear/2;
 export function validateTravel(c,ship){
@@ -22,7 +24,7 @@ export function travelReduce(d,a){
  case 'travel.depart':assert(c.scene.berth!=='free'&&t.course&&t.fuel>=5&&hullCondition(ship,c)>=.5&&c.credits>=10,'Departure unavailable');c.scene.berth='free';break;
  case 'travel.engage':assert(c.scene.berth==='free'&&t.course&&t.fuel>=5&&hullCondition(ship,c)>=.5&&c.credits>=10,'Engagement unavailable');assert(ship.equipment.some(e=>e.definitionId==='equipment:standard-propulsion'&&e.condition>0),'Propulsion unavailable');t.fuel-=5;t.hours+=2;if(t.halfWear){ship.condition--;t.halfWear=0;}else t.halfWear=1;t.pending={from:ship.locationId,to:t.course};break;
  case 'travel.arrive':assert(t.pending,'No pending journey');assert(!t.pending.encounter,'Resolve incoming encounter before arrival');ship.locationId=t.pending.to;t.pending=null;t.course=null;break;
- case 'travel.berth':assert(c.scene.berth==='free'&&c.credits>=10,'Berthing unavailable');c.credits-=10;c.scene.berth=berthAt(ship.locationId);break;
+ case 'travel.berth':assert(c.scene.berth==='free'&&c.credits>=10&&berthAt(ship.locationId)!=='free','Berthing unavailable');c.credits-=10;c.scene.berth=berthAt(ship.locationId);break;
  default:throw Error('Unknown travel action');
  }
  return d;

@@ -1,0 +1,123 @@
+{
+  "schema": 1,
+  "id": "something-worth-saving",
+  "version": "1.0",
+  "title": "Something Worth Saving",
+  "location": "transit",
+  "room": "bridge",
+  "contactLabel": "Unidentified survey module",
+  "encounterRoutes": [
+    {
+      "from": "avelis:talora-observatory",
+      "to": "avelis:orenna"
+    },
+    {
+      "from": "avelis:kestrel-mining-base",
+      "to": "avelis:orenna"
+    }
+  ],
+  "stages": {
+    "signal": {
+      "location": "transit",
+      "room": "bridge",
+      "objective": "Inspect the abandoned survey module."
+    },
+    "donation": {
+      "location": "avelis:talora-observatory",
+      "room": "lab",
+      "objective": "Deliver the survey module to Arelis."
+    },
+    "paid": {
+      "location": "avelis:talora-observatory",
+      "room": "lab",
+      "objective": "Deliver the survey module under the recovery agreement."
+    }
+  },
+  "outcomes": [
+    "donated",
+    "paid",
+    "salvage",
+    "left"
+  ],
+  "outcomeSummaries": {
+    "donated": "Survey module delivered to Talora; surviving records preserved.",
+    "paid": "Survey module delivered and records preserved; 150 credits received.",
+    "salvage": "Module retained for legitimate commercial salvage; records not transferred.",
+    "left": "Module position recorded; no salvage or scientific information recovered."
+  },
+  "artwork": {
+    "signal": {
+      "kind": "survey-module"
+    },
+    "donation": {
+      "kind": "facility"
+    },
+    "paid": {
+      "kind": "facility"
+    }
+  },
+  "effects": [
+    {
+      "id": "load-donation",
+      "stage": "donation",
+      "kind": "cargo-load",
+      "item": "survey-module",
+      "units": 1
+    },
+    {
+      "id": "load-paid",
+      "stage": "paid",
+      "kind": "cargo-load",
+      "item": "survey-module",
+      "units": 1
+    },
+    {
+      "id": "deliver-donated",
+      "outcome": "donated",
+      "kind": "cargo-deliver",
+      "item": "survey-module",
+      "units": 1
+    },
+    {
+      "id": "records-donated",
+      "outcome": "donated",
+      "kind": "discovery",
+      "item": "survey-records",
+      "detail": "preserved-at-talora"
+    },
+    {
+      "id": "deliver-paid",
+      "outcome": "paid",
+      "kind": "cargo-deliver",
+      "item": "survey-module",
+      "units": 1
+    },
+    {
+      "id": "records-paid",
+      "outcome": "paid",
+      "kind": "discovery",
+      "item": "survey-records",
+      "detail": "preserved-at-talora"
+    },
+    {
+      "id": "payment",
+      "outcome": "paid",
+      "kind": "payment",
+      "amount": 150
+    },
+    {
+      "id": "salvage",
+      "outcome": "salvage",
+      "kind": "salvage",
+      "item": "survey-module",
+      "detail": "commercial-salvage-only"
+    },
+    {
+      "id": "position",
+      "outcome": "left",
+      "kind": "discovery",
+      "item": "module-position",
+      "detail": "Orenna; no scientific records recovered"
+    }
+  ]
+}

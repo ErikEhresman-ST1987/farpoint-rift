@@ -44,7 +44,7 @@ export function mountBridge(section,s,{history,home,note,perform,journal=[],oppo
    else {
     const ready=!!target&&v.travel.fuel>=5&&v.condition>=.5&&v.credits>=10;
     if(v.berth!=='free'){const depart=button(v.berth==='land'?'Lift off':'Undock',()=>act('travel.depart'));depart.disabled=!ready;panel.append(depart);}
-    else {const engage=button('Engage engines',()=>act('travel.engage'));engage.disabled=!ready;panel.append(engage);const current=v.destinations.find(f=>f.current);const dock=button((berthAt(current.id)==='land'?'Land':'Dock')+' — 10 credits',()=>act('travel.berth'));dock.disabled=v.credits<10;panel.append(dock);}
+    else {const engage=button('Engage engines',()=>act('travel.engage'));engage.disabled=!ready;panel.append(engage);const current=v.destinations.find(f=>f.current);const dock=button((berthAt(current.id)==='land'?'Land':'Dock')+' — 10 credits',()=>act('travel.berth'));dock.disabled=v.credits<10;if(berthAt(current.id)!=='free')panel.append(dock);else line('Exploration waypoint — no docking or landing available.');}
     panel.append(button('Open navigation',()=>show('navigation',opener)));
    }
   }

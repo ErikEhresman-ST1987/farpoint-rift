@@ -71,3 +71,5 @@ FR-S003 The Trial Run (B02-03); FR-S004 The Apprentice (B02-08); FR-S005 A Windo
 P03c-3a automated verified 205/205, user accepted. FR-S006, FR-S007 and FR-S008 implemented in P03c-3b; CI pending. Original source unchanged.
 
 P03c-3b automated verified 215/215, user accepted. FR-S009 Unwelcome Company and FR-S011 Before the Storm implemented in P03c-3c; CI pending. FR-S010 Something Worth Saving remains approved but blocked by Orenna route access. No relocation.
+
+FR-S010 Something Worth Saving implemented P03c-3d after explicit Orenna waypoint approval. All Batch 02 stories now implemented; final CI and device verification pending.

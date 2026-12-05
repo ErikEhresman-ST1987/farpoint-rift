@@ -401,3 +401,6 @@ Workflow 47479254715 success 205/205 zero vulnerabilities; user accepted. Last C
 
 ## P03c-3b accepted / P03c-3c partial implementation
 Workflow 47479386253 success 215/215 zero vulnerabilities; user accepted. Unwelcome Company (Kestrel inbound/outbound routes except outbound Halden, to avoid competing rescue), Before the Storm (Merath agriculture, no economy changes) implemented; eight outcome tests. CI pending. Something Worth Saving deferred pending explicit approval of Orenna optional waypoint access; no source relocation or new navigation mechanic. Proposed optional excursion from Talora or Kestrel via Orenna, then onward to Talora, with existing journey charge once and no docking at Orenna. Requires detailed route contract approval.
+
+## P03c-3d Orenna / final story
+User explicitly approved optional Orenna waypoint. Added separate non-facility navigation destination, existing gas giant art, no berth, standard travel charges. Something Worth Saving triggers inbound from Talora or Kestrel, actual Talora lab delivery for scientific branches; commercial salvage occupies one cargo slot. Five tests added. CI and device verification pending. Two separate journeys charged normally if returning to Talora. All ten stories implemented, not yet fully verified.
