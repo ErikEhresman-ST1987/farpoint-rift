@@ -96,3 +96,5 @@ Native narrative-graphics.js resolves trusted manifest artwork by stage/outcome 
 
 ## Approved adventure character presentation (P03c-4b)
 Physical conversations use full figures anchored to the scene floor with proportional scaling and grounding shadow. Remote conversations use a portrait in the dialogue panel, not a floating head in the environment. Facility, ship-interior, surface and storm default physical; space/sequence default remote when a character is specified; explicit presentation override supported. Same identity and renderer in both modes. No Workshop changes. Actual device composition and perspective require verification.
+
+P03c-4c: physical narrative figures use species-specific foot anchors derived from existing paths; indoor height 49% of scene, outdoor 30%, foreground ground contact and tighter shadow. Provisional visual values pending device confirmation. Remote portraits unchanged.
