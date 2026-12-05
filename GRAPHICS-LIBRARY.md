@@ -93,3 +93,6 @@ P02d-4c verification: implementation 0a4a2e39e1d35c7824f8be40ca8240d57c455e84, w
 
 ## P03c-2e narrative presentation
 Native narrative-graphics.js resolves trusted manifest artwork by stage/outcome or entry; supports facility, bridge, surface, ship-interior, finite sequence, comet, survey-module, storm and optional existing character portrait. Uses static fallback and optional replay/skip with reduced motion. New geometry is provisional pending actual story integration and device visual acceptance. No Workshop changes or new dependency. CI pending.
+
+## Approved adventure character presentation (P03c-4b)
+Physical conversations use full figures anchored to the scene floor with proportional scaling and grounding shadow. Remote conversations use a portrait in the dialogue panel, not a floating head in the environment. Facility, ship-interior, surface and storm default physical; space/sequence default remote when a character is specified; explicit presentation override supported. Same identity and renderer in both modes. No Workshop changes. Actual device composition and perspective require verification.

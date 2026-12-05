@@ -1,4 +1,4 @@
-import {narrativeArtwork,narrativeDuration} from './narrative-graphics.js';
+import {narrativeArtwork,narrativeDuration,dialoguePortrait} from './narrative-graphics.js';
 import {adventureArtwork} from './adventure-artwork.js';
 import './adventure-interface.css';
 export function mountAdventure(section,s,view,{key,home,back,choose}){
@@ -10,6 +10,7 @@ export function mountAdventure(section,s,view,{key,home,back,choose}){
  header.append(heading,button('Main menu',home));
  const stage=el('div',undefined,'adventure-stage'),art=el('div',undefined,'scene-art');try{art.innerHTML=adventureArtwork(key,view,c.scene,ship.locationId);}catch(e){console.error('Adventure artwork failed',e);art.textContent='Artwork unavailable — conversation remains playable.';}
  const panel=el('div',undefined,'adventure-dialogue');panel.setAttribute('aria-label','Conversation');
+ try{const portrait=dialoguePortrait(view.artwork);if(portrait){const contact=el('div',undefined,'adventure-contact'),face=el('div',undefined,'adventure-contact-face');face.innerHTML=portrait;contact.append(face,el('strong',view.artwork.character.name));panel.append(contact);}}catch(e){console.error('Dialogue portrait failed',e);}
  for(const line of view.lines)panel.append(el('p',line));
  const controls=el('div',undefined,'adventure-choices'),status=el('p',undefined,'bridge-status');status.setAttribute('role','status');let busy=false;
  for(const choice of view.choices)controls.append(button(choice.text,async()=>{if(busy)return;busy=true;for(const b of section.querySelectorAll('button'))b.disabled=true;try{await choose(choice.index);}catch(e){status.textContent=e.message;busy=false;for(const b of section.querySelectorAll('button'))b.disabled=false;}}));

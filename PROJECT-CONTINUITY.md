@@ -410,3 +410,5 @@ P03c-3d CI 228/228, deployment success; device failed at Halden contact opening:
 
 ## P03c-4b portrait visibility
 P03c-4a workflow 47481903817 passed 257/257; iPad 6/7, Mira portrait missing, no errors. Replaced nested SVG portrait viewport with explicit transformed, clipped SVG group and contrasting panel using same character renderer. Root cause of device-only absence not conclusively reproduced. Tests assert actual composed portrait group, clip and garment; no nested SVG. No narrative/save changes. CI and iPad retest pending.
+
+P03c-4b refinement: user approved full-body physical characters and dialogue-panel remote portraits. Replaced scene portrait overlay with scaled full figure, added remote portrait header, updated artwork regression and graphics standard. Existing Missing Technician full-body composition retained. Default floor anchor and scale provisional pending iPad review. CI pending.
