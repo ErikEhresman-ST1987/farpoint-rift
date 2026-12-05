@@ -41,9 +41,15 @@
       "character": {
         "name": "Brenna",
         "species": "Human",
-        "variant": 2,
-        "color": 1,
-        "outfit": "engineer"
+        "outfit": "engineer",
+        "skin": "fair",
+        "head": "oval",
+        "hair": "swept",
+        "hairColor": "#b7b6ad",
+        "build": 1.03,
+        "eyes": "wide",
+        "age": "older",
+        "detail": "glasses"
       }
     },
     "delivery": {

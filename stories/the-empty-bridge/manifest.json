@@ -51,9 +51,15 @@
       "character": {
         "name": "Kellan",
         "species": "Human",
-        "variant": 1,
-        "color": 3,
-        "outfit": "engineer"
+        "outfit": "engineer",
+        "skin": "warm",
+        "head": "square",
+        "hair": "short",
+        "hairColor": "#302c29",
+        "build": 1.12,
+        "eyes": "wide",
+        "age": "adult",
+        "detail": "scar"
       }
     },
     "rescue": {
@@ -61,9 +67,15 @@
       "character": {
         "name": "Kellan",
         "species": "Human",
-        "variant": 1,
-        "color": 3,
-        "outfit": "engineer"
+        "outfit": "engineer",
+        "skin": "warm",
+        "head": "square",
+        "hair": "short",
+        "hairColor": "#302c29",
+        "build": 1.12,
+        "eyes": "wide",
+        "age": "adult",
+        "detail": "scar"
       }
     },
     "rescued": {
@@ -71,9 +83,15 @@
       "character": {
         "name": "Kellan",
         "species": "Human",
-        "variant": 1,
-        "color": 3,
-        "outfit": "engineer"
+        "outfit": "engineer",
+        "skin": "warm",
+        "head": "square",
+        "hair": "short",
+        "hairColor": "#302c29",
+        "build": 1.12,
+        "eyes": "wide",
+        "age": "adult",
+        "detail": "scar"
       }
     }
   },

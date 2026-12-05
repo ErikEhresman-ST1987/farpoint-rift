@@ -34,9 +34,15 @@
       "character": {
         "name": "Mira",
         "species": "Human",
-        "variant": 1,
-        "color": 2,
-        "outfit": "engineer"
+        "outfit": "engineer",
+        "skin": "olive",
+        "head": "round",
+        "hair": "bob",
+        "hairColor": "#242b31",
+        "build": 0.87,
+        "eyes": "wide",
+        "age": "young",
+        "detail": "none"
       }
     },
     "transport": {
@@ -44,9 +50,15 @@
       "character": {
         "name": "Mira",
         "species": "Human",
-        "variant": 1,
-        "color": 2,
-        "outfit": "engineer"
+        "outfit": "engineer",
+        "skin": "olive",
+        "head": "round",
+        "hair": "bob",
+        "hairColor": "#242b31",
+        "build": 0.87,
+        "eyes": "wide",
+        "age": "young",
+        "detail": "none"
       }
     },
     "retry": {
@@ -54,9 +66,15 @@
       "character": {
         "name": "Mira",
         "species": "Human",
-        "variant": 1,
-        "color": 2,
-        "outfit": "engineer"
+        "outfit": "engineer",
+        "skin": "olive",
+        "head": "round",
+        "hair": "bob",
+        "hairColor": "#242b31",
+        "build": 0.87,
+        "eyes": "wide",
+        "age": "young",
+        "detail": "none"
       }
     },
     "mentor": {
@@ -74,9 +92,15 @@
       "character": {
         "name": "Mira",
         "species": "Human",
-        "variant": 1,
-        "color": 2,
-        "outfit": "engineer"
+        "outfit": "engineer",
+        "skin": "olive",
+        "head": "round",
+        "hair": "bob",
+        "hairColor": "#242b31",
+        "build": 0.87,
+        "eyes": "wide",
+        "age": "young",
+        "detail": "none"
       }
     }
   },

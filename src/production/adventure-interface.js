@@ -8,7 +8,7 @@ export function mountAdventure(section,s,view,{key,home,back,choose}){
  const header=el('header',undefined,'bridge-header'),heading=el('h2',view.title??'Conversation');heading.tabIndex=-1;
  const button=(label,fn)=>{const b=el('button',label);b.type='button';b.onclick=fn;return b;};
  header.append(heading,button('Main menu',home));
- const stage=el('div',undefined,'adventure-stage'),art=el('div',undefined,'scene-art');art.innerHTML=adventureArtwork(key,view,c.scene,ship.locationId);
+ const stage=el('div',undefined,'adventure-stage'),art=el('div',undefined,'scene-art');try{art.innerHTML=adventureArtwork(key,view,c.scene,ship.locationId);}catch(e){console.error('Adventure artwork failed',e);art.textContent='Artwork unavailable — conversation remains playable.';}
  const panel=el('div',undefined,'adventure-dialogue');panel.setAttribute('aria-label','Conversation');
  for(const line of view.lines)panel.append(el('p',line));
  const controls=el('div',undefined,'adventure-choices'),status=el('p',undefined,'bridge-status');status.setAttribute('role','status');let busy=false;

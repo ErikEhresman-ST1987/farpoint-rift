@@ -404,3 +404,6 @@ Workflow 47479386253 success 215/215 zero vulnerabilities; user accepted. Unwelc
 
 ## P03c-3d Orenna / final story
 User explicitly approved optional Orenna waypoint. Added separate non-facility navigation destination, existing gas giant art, no berth, standard travel charges. Something Worth Saving triggers inbound from Talora or Kestrel, actual Talora lab delivery for scientific branches; commercial salvage occupies one cargo slot. Five tests added. CI and device verification pending. Two separate journeys charged normally if returning to Talora. All ten stories implemented, not yet fully verified.
+
+## P03c-4a device failure correction
+P03c-3d CI 228/228, deployment success; device failed at Halden contact opening: Invalid character configuration then Receipt conflict. Human portraits had alien-style variant/color instead of required explicit human fields. Corrected Mira, Brenna, Kellan manifests, preserving story IDs/versions and saves. Artwork failure now leaves conversation usable with visible fallback; start error reloads latest committed campaign state. Added render test for every actual authored artwork entry. Device acceptance pending; no save reset.
