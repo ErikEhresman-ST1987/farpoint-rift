@@ -377,3 +377,6 @@ User explicitly approved FR-S002 The Missing Technician narrative v1.0 as writte
 
 ## Approved batch production — 2026-12-04
 P03b complete: P03b-3 175/175 CI and 12/12 iPad; P03b-4 181/181 CI and 6/6 iPad, both deployed, zero vulnerabilities. User approved batch workflow. Current next action P03c-1: prepare remaining nine detailed narratives from archived Batch 02 sources for joint review. See [stories/BATCH-PRODUCTION.md](stories/BATCH-PRODUCTION.md). This supersedes earlier single-story sequencing and pending P03b statements. No new mechanics or unreviewed narrative implementation authorized.
+
+## P03c-2 detailed design checkpoint
+P03c-1 batch narrative approval complete; user approved shared capability assessment and detailed design. Proposed contracts and provisional economic values in stories/batches/batch-02/shared-capability-design-v1.0.md. Implementation pending design approval and Orenna route resolution. No gameplay changes.
