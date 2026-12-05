@@ -407,3 +407,6 @@ User explicitly approved optional Orenna waypoint. Added separate non-facility n
 
 ## P03c-4a device failure correction
 P03c-3d CI 228/228, deployment success; device failed at Halden contact opening: Invalid character configuration then Receipt conflict. Human portraits had alien-style variant/color instead of required explicit human fields. Corrected Mira, Brenna, Kellan manifests, preserving story IDs/versions and saves. Artwork failure now leaves conversation usable with visible fallback; start error reloads latest committed campaign state. Added render test for every actual authored artwork entry. Device acceptance pending; no save reset.
+
+## P03c-4b portrait visibility
+P03c-4a workflow 47481903817 passed 257/257; iPad 6/7, Mira portrait missing, no errors. Replaced nested SVG portrait viewport with explicit transformed, clipped SVG group and contrasting panel using same character renderer. Root cause of device-only absence not conclusively reproduced. Tests assert actual composed portrait group, clip and garment; no nested SVG. No narrative/save changes. CI and iPad retest pending.
