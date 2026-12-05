@@ -1,0 +1,88 @@
+{
+  "schema": 1,
+  "id": "unwelcome-company",
+  "version": "1.0",
+  "title": "Unwelcome Company",
+  "location": "transit",
+  "room": "bridge",
+  "contactLabel": "Mineral transport",
+  "outcomes": [
+    "withdrawal",
+    "concession",
+    "assistance",
+    "declined"
+  ],
+  "outcomeSummaries": {
+    "withdrawal": "Merik withdrew safely and retained the cargo.",
+    "concession": "Merik surrendered a limited portion of cargo and continued safely.",
+    "assistance": "Outside assistance was acknowledged; pirate withdrew and Merik retained cargo.",
+    "declined": "Involvement declined; transport outcome unknown."
+  },
+  "artwork": {
+    "entry": {
+      "kind": "sequence",
+      "config": {
+        "sequence": "rendezvous"
+      }
+    },
+    "withdrawal": {
+      "kind": "sequence",
+      "config": {
+        "sequence": "evasive"
+      }
+    }
+  },
+  "effects": [
+    {
+      "id": "contact-withdrawal",
+      "outcome": "withdrawal",
+      "kind": "contact",
+      "item": "merik",
+      "detail": "grateful-withdrawal"
+    },
+    {
+      "id": "contact-concession",
+      "outcome": "concession",
+      "kind": "contact",
+      "item": "merik",
+      "detail": "grateful-concession"
+    },
+    {
+      "id": "contact-assistance",
+      "outcome": "assistance",
+      "kind": "contact",
+      "item": "merik",
+      "detail": "grateful-assistance"
+    }
+  ],
+  "encounterRoutes": [
+    {
+      "from": "avelis:caldris-station",
+      "to": "avelis:kestrel-mining-base"
+    },
+    {
+      "from": "avelis:halden-works",
+      "to": "avelis:kestrel-mining-base"
+    },
+    {
+      "from": "avelis:merath-settlement",
+      "to": "avelis:kestrel-mining-base"
+    },
+    {
+      "from": "avelis:talora-observatory",
+      "to": "avelis:kestrel-mining-base"
+    },
+    {
+      "from": "avelis:kestrel-mining-base",
+      "to": "avelis:caldris-station"
+    },
+    {
+      "from": "avelis:kestrel-mining-base",
+      "to": "avelis:merath-settlement"
+    },
+    {
+      "from": "avelis:kestrel-mining-base",
+      "to": "avelis:talora-observatory"
+    }
+  ]
+}

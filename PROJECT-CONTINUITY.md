@@ -398,3 +398,6 @@ Workflow 47478946378: 195/195, zero vulnerabilities, deploy success; user approv
 
 ## P03c-3a accepted / P03c-3b implementation
 Workflow 47479254715 success 205/205 zero vulnerabilities; user accepted. Last Contract (two cargo slots, 200 credits at actual delivery), Empty Bridge (inbound Halden routes only, actual Halden terminal handoff), Beyond Ridgeline (local narrative excursion, 150 credits and survey record) implemented. Ten outcome tests added; CI pending. Route selection is deterministic. Local excursion art and character appearances pending device verification. Orenna remains unresolved.
+
+## P03c-3b accepted / P03c-3c partial implementation
+Workflow 47479386253 success 215/215 zero vulnerabilities; user accepted. Unwelcome Company (Kestrel inbound/outbound routes except outbound Halden, to avoid competing rescue), Before the Storm (Merath agriculture, no economy changes) implemented; eight outcome tests. CI pending. Something Worth Saving deferred pending explicit approval of Orenna optional waypoint access; no source relocation or new navigation mechanic. Proposed optional excursion from Talora or Kestrel via Orenna, then onward to Talora, with existing journey charge once and no docking at Orenna. Requires detailed route contract approval.

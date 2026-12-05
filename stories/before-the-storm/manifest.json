@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "id": "before-the-storm",
+  "version": "1.0",
+  "title": "Before the Storm",
+  "location": "avelis:merath-settlement",
+  "room": "agriculture",
+  "contactLabel": "Leris",
+  "outcomes": [
+    "transport",
+    "protection",
+    "coordination",
+    "declined"
+  ],
+  "outcomeSummaries": {
+    "transport": "Workers transported safely; some equipment insufficiently protected.",
+    "protection": "Worker shelter or reliable transportation confirmed; additional equipment secured.",
+    "coordination": "Local evacuation coordinated; no personal transport or equipment protection.",
+    "declined": "Assistance declined; evacuation success and damage unconfirmed."
+  },
+  "artwork": {
+    "entry": {
+      "kind": "storm",
+      "config": {
+        "biome": "temperate",
+        "site": "settlement",
+        "profile": "mixed",
+        "light": "day"
+      },
+      "character": {
+        "name": "Leris",
+        "species": "Velari",
+        "variant": 2,
+        "color": 3,
+        "outfit": "engineer"
+      }
+    }
+  },
+  "effects": []
+}

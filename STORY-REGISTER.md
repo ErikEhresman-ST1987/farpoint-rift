@@ -69,3 +69,5 @@ All nine remaining narratives v1.0 explicitly approved as written. FR-S002 imple
 FR-S003 The Trial Run (B02-03); FR-S004 The Apprentice (B02-08); FR-S005 A Window of Opportunity (B02-06). Approved v1.0, playable Ink implementation committed, verification pending. Remaining IDs reserved: FR-S006 The Last Contract, FR-S007 The Empty Bridge, FR-S008 Beyond the Ridgeline, FR-S009 Unwelcome Company, FR-S010 Something Worth Saving, FR-S011 Before the Storm. Source v1.0 unchanged.
 
 P03c-3a automated verified 205/205, user accepted. FR-S006, FR-S007 and FR-S008 implemented in P03c-3b; CI pending. Original source unchanged.
+
+P03c-3b automated verified 215/215, user accepted. FR-S009 Unwelcome Company and FR-S011 Before the Storm implemented in P03c-3c; CI pending. FR-S010 Something Worth Saving remains approved but blocked by Orenna route access. No relocation.
