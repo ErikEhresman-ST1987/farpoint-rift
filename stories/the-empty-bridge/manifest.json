@@ -1,0 +1,126 @@
+{
+  "schema": 1,
+  "id": "the-empty-bridge",
+  "version": "1.0",
+  "title": "The Empty Bridge",
+  "location": "transit",
+  "room": "bridge",
+  "contactLabel": "Assistance signal",
+  "stages": {
+    "signal": {
+      "location": "transit",
+      "room": "bridge",
+      "objective": "Respond to Kellan’s assistance signal."
+    },
+    "boarding": {
+      "location": "transit",
+      "room": "bridge",
+      "objective": "Assist Kellan aboard his vessel."
+    },
+    "rescue": {
+      "location": "avelis:halden-works",
+      "room": "terminal",
+      "objective": "Transfer Kellan to Halden personnel."
+    }
+  },
+  "outcomes": [
+    "rescued",
+    "coordinated",
+    "declined"
+  ],
+  "outcomeSummaries": {
+    "rescued": "Kellan reached Halden Works and personnel took responsibility for his care.",
+    "coordinated": "Halden Works acknowledged the request; Kellan’s recovery remains unconfirmed.",
+    "declined": "Further involvement declined; outcome unknown."
+  },
+  "artwork": {
+    "signal": {
+      "kind": "sequence",
+      "config": {
+        "sequence": "disabled-vessel"
+      }
+    },
+    "boarding": {
+      "kind": "ship-interior",
+      "config": {
+        "room": "engineering",
+        "profile": "human",
+        "condition": "worn",
+        "lighting": "normal"
+      },
+      "character": {
+        "name": "Kellan",
+        "species": "Human",
+        "variant": 1,
+        "color": 3,
+        "outfit": "engineer"
+      }
+    },
+    "rescue": {
+      "kind": "facility",
+      "character": {
+        "name": "Kellan",
+        "species": "Human",
+        "variant": 1,
+        "color": 3,
+        "outfit": "engineer"
+      }
+    },
+    "rescued": {
+      "kind": "facility",
+      "character": {
+        "name": "Kellan",
+        "species": "Human",
+        "variant": 1,
+        "color": 3,
+        "outfit": "engineer"
+      }
+    }
+  },
+  "effects": [
+    {
+      "id": "board",
+      "stage": "rescue",
+      "kind": "passenger-board",
+      "item": "kellan"
+    },
+    {
+      "id": "deliver",
+      "outcome": "rescued",
+      "kind": "passenger-deliver",
+      "item": "kellan"
+    },
+    {
+      "id": "grateful",
+      "outcome": "rescued",
+      "kind": "contact",
+      "item": "kellan",
+      "detail": "grateful"
+    },
+    {
+      "id": "acquaintance",
+      "outcome": "coordinated",
+      "kind": "contact",
+      "item": "kellan",
+      "detail": "positive-acquaintance"
+    }
+  ],
+  "encounterRoutes": [
+    {
+      "from": "avelis:caldris-station",
+      "to": "avelis:halden-works"
+    },
+    {
+      "from": "avelis:kestrel-mining-base",
+      "to": "avelis:halden-works"
+    },
+    {
+      "from": "avelis:merath-settlement",
+      "to": "avelis:halden-works"
+    },
+    {
+      "from": "avelis:talora-observatory",
+      "to": "avelis:halden-works"
+    }
+  ]
+}

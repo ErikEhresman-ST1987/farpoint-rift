@@ -1,0 +1,87 @@
+{
+  "schema": 1,
+  "id": "beyond-the-ridgeline",
+  "version": "1.0",
+  "title": "Beyond the Ridgeline",
+  "location": "avelis:merath-settlement",
+  "room": "agriculture",
+  "contactLabel": "Neralis",
+  "stages": {
+    "offer": {
+      "location": "avelis:merath-settlement",
+      "room": "agriculture",
+      "objective": "Speak with Neralis."
+    },
+    "survey": {
+      "location": "avelis:merath-settlement",
+      "room": "agriculture",
+      "objective": "Choose which freshwater sites to survey."
+    }
+  },
+  "outcomes": [
+    "declined",
+    "alternative",
+    "original"
+  ],
+  "outcomeSummaries": {
+    "declined": "Survey declined.",
+    "alternative": "Both freshwater sites documented for further study; no extraction or construction.",
+    "original": "Original freshwater source and habitat concerns documented; no extraction or construction."
+  },
+  "artwork": {
+    "offer": {
+      "kind": "facility",
+      "character": {
+        "name": "Neralis",
+        "species": "Velari",
+        "variant": 1,
+        "color": 2,
+        "outfit": "engineer"
+      }
+    },
+    "survey": {
+      "kind": "surface",
+      "config": {
+        "biome": "temperate",
+        "site": "wild",
+        "profile": "mixed",
+        "light": "day"
+      },
+      "character": {
+        "name": "Neralis",
+        "species": "Velari",
+        "variant": 1,
+        "color": 2,
+        "outfit": "engineer"
+      }
+    }
+  },
+  "effects": [
+    {
+      "id": "pay-alternative",
+      "outcome": "alternative",
+      "kind": "payment",
+      "amount": 150
+    },
+    {
+      "id": "survey-alternative",
+      "outcome": "alternative",
+      "kind": "discovery",
+      "item": "freshwater-survey",
+      "detail": "alternative"
+    },
+    {
+      "id": "pay-original",
+      "outcome": "original",
+      "kind": "payment",
+      "amount": 150
+    },
+    {
+      "id": "survey-original",
+      "outcome": "original",
+      "kind": "discovery",
+      "item": "freshwater-survey",
+      "detail": "original"
+    }
+  ]
+}

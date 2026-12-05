@@ -1,0 +1,92 @@
+{
+  "schema": 1,
+  "id": "the-last-contract",
+  "version": "1.0",
+  "title": "The Last Contract",
+  "location": "avelis:caldris-station",
+  "room": "commerce",
+  "contactLabel": "Brenna",
+  "stages": {
+    "offer": {
+      "location": "avelis:caldris-station",
+      "room": "commerce",
+      "objective": "Accept Brenna’s contract."
+    },
+    "delivery": {
+      "location": "avelis:kestrel-mining-base",
+      "room": "mining",
+      "objective": "Deliver industrial supplies to Tovan."
+    },
+    "farewell": {
+      "location": "avelis:kestrel-mining-base",
+      "room": "mining",
+      "objective": "Conclude the contract."
+    }
+  },
+  "outcomes": [
+    "declined",
+    "conversation",
+    "message",
+    "commercial"
+  ],
+  "outcomeSummaries": {
+    "declined": "Contract declined.",
+    "conversation": "Supplies delivered; Brenna and Tovan shared a farewell.",
+    "message": "Supplies delivered; Tovan’s message forwarded and acknowledged.",
+    "commercial": "Supplies delivered; Tovan intends to contact Brenna independently."
+  },
+  "artwork": {
+    "offer": {
+      "kind": "facility",
+      "character": {
+        "name": "Brenna",
+        "species": "Human",
+        "variant": 2,
+        "color": 1,
+        "outfit": "engineer"
+      }
+    },
+    "delivery": {
+      "kind": "facility",
+      "character": {
+        "name": "Tovan",
+        "species": "Tavren",
+        "variant": 1,
+        "color": 2,
+        "outfit": "engineer"
+      }
+    },
+    "farewell": {
+      "kind": "facility",
+      "character": {
+        "name": "Tovan",
+        "species": "Tavren",
+        "variant": 1,
+        "color": 2,
+        "outfit": "engineer"
+      }
+    }
+  },
+  "effects": [
+    {
+      "id": "load",
+      "stage": "delivery",
+      "kind": "cargo-load",
+      "item": "industrial-supplies",
+      "units": 2
+    },
+    {
+      "id": "unload",
+      "stage": "farewell",
+      "kind": "cargo-deliver",
+      "item": "industrial-supplies",
+      "units": 2
+    },
+    {
+      "id": "pay",
+      "stage": "farewell",
+      "kind": "payment",
+      "amount": 200
+    }
+  ]
+}
