@@ -23,4 +23,4 @@ for(const dir of fs.readdirSync(root,{withFileTypes:true}).filter(d=>d.isDirecto
 }
 fs.mkdirSync(output,{recursive:true});
 for(const p of packages)fs.writeFileSync(path.join(output,p.manifest.id+'.json'),JSON.stringify(p));
-fs.writeFileSync(path.join(output,'directory.json'),JSON.stringify({schema:1,entries:packages.map(p=>({id:p.manifest.id,version:p.manifest.version,file:p.manifest.id+'.json'}))}));
+fs.writeFileSync(path.join(output,'directory.json'),JSON.stringify({schema:1,entries:packages.filter(p=>p.manifest.id!=='verification').map(p=>({id:p.manifest.id,version:p.manifest.version,file:p.manifest.id+'.json'}))}));
