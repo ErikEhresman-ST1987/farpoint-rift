@@ -17,7 +17,7 @@ const shipDomain=spacecraftDomain(catalog([starterHull],standardEquipment));
 export function campaignRuntime(pkg,adventurePackages=[]){
  const defs=registry([pkg]),base=openingDomain(defs,shipDomain);
  const validatePhase=continuingDomain(base,shipDomain);
- const adventures=adventureRuntime(adventurePackages);
+ const adventures=adventureRuntime(adventurePackages,starterHull);
  const domain=d=>{validatePhase(d);adventures.validate(d);validateCharacter(d.captain);assert(d.captain.id===d.opening.captainId,'Captain mismatch');};
  const continuing=continuingReducer(openingReducer(defs,shipDomain),domain);
  return {defs,domain,adventures,reduce:(d,a)=>{if(!a.type.startsWith('adventure.'))return continuing(d,a);domain(d);adventures.reduce(d,a);domain(d);return d;}};

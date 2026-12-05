@@ -383,3 +383,6 @@ P03c-1 batch narrative approval complete; user approved shared capability assess
 
 ## P03c-2 implementation authorized
 User approved shared capability design, provisional compensation and native graphics additions. P03c-2a implements generated directory loading (compiler already generated directory), with required existing versions and regression tests. Remaining stage/effect/encounter/presentation work and nine story packages pending. World Bible confirms Orenna is a gas giant beyond Kestrel Belt in Avelis, not a current facility; exact optional waypoint route remains unresolved. No relocation authorized. CI/device verification pending.
+
+## P03c-2b accepted / P03c-2c implementation
+P03c-2b correction 0cc1f15 verified workflow 47476954700: 185/185, zero vulnerabilities, deploy success; user approved. P03c-2c adds allowlisted stage/outcome effects, cargo and passenger capacity, payment, contacts, discoveries and salvage, atomic draft application and effect receipts. Four new fixture tests; CI pending. Actual story manifests and player-facing assignment details pending batch integration. No new economy or Workshop changes.
