@@ -20,7 +20,7 @@ export function campaignRuntime(pkg,adventurePackages=[]){
  const adventures=adventureRuntime(adventurePackages,starterHull);
  const domain=d=>{validatePhase(d);adventures.validate(d);validateCharacter(d.captain);assert(d.captain.id===d.opening.captainId,'Captain mismatch');};
  const continuing=continuingReducer(openingReducer(defs,shipDomain),domain);
- return {defs,domain,adventures,reduce:(d,a)=>{if(!a.type.startsWith('adventure.'))return continuing(d,a);domain(d);adventures.reduce(d,a);domain(d);return d;}};
+ return {defs,domain,adventures,reduce:(d,a)=>{if(!a.type.startsWith('adventure.')){const result=continuing(d,a);if(a.type==='travel.engage'){adventures.selectEncounter(result);domain(result);}return result;}domain(d);adventures.reduce(d,a);domain(d);return d;}};
 }
 export function newCampaign(id,input,random=Math.random){
  const name=input.name.trim();assert(name.length>0&&name.length<=60&&species.includes(input.species)&&Number.isSafeInteger(input.age)&&input.age>=18&&input.age<=120,'Invalid captain details');

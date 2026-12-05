@@ -386,3 +386,6 @@ User approved shared capability design, provisional compensation and native grap
 
 ## P03c-2b accepted / P03c-2c implementation
 P03c-2b correction 0cc1f15 verified workflow 47476954700: 185/185, zero vulnerabilities, deploy success; user approved. P03c-2c adds allowlisted stage/outcome effects, cargo and passenger capacity, payment, contacts, discoveries and salvage, atomic draft application and effect receipts. Four new fixture tests; CI pending. Actual story manifests and player-facing assignment details pending batch integration. No new economy or Workshop changes.
+
+## P03c-2c accepted / P03c-2d implementation
+P03c-2c workflow 47478389844 verified 189/189, zero vulnerabilities and deployment; user accepted. P03c-2d adds manifest route matching, persisted encounter lock, bridge signal response, resume after reload, and arrival guard. Three fixture tests. No actual encounter packages yet; Orenna route unresolved. CI and device verification pending.

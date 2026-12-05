@@ -7,7 +7,7 @@ import {bridgeView,bridgeConsoles,bridgeLabels} from './campaign/bridge-view.js'
 import {sceneMarkup} from './scene-graphics.js';
 import './scene-gallery.css';
 import './bridge.css';
-export function mountBridge(section,s,{history,home,note,perform,journal=[]}){
+export function mountBridge(section,s,{history,home,note,perform,journal=[],opportunities=[],openAdventure}){
  const v=bridgeView(s);
  const el=(tag,text,cls)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n;};
  const button=(text,fn)=>{const b=el('button',text);b.type='button';b.onclick=fn;return b;};
@@ -76,12 +76,12 @@ export function mountBridge(section,s,{history,home,note,perform,journal=[]}){
  nav.append(button('Adventure Journal',showJournal),button('Review opening adventure',()=>{menu.close();history();}),button('Return to main menu',()=>{menu.close();home();}),button('Return to bridge',()=>menu.close()));
  menu.append(nav);
  const stage=el('div',undefined,'bridge-stage');stage.append(art);
- if(v.travel.pending){const target=v.destinations.find(f=>f.id===v.travel.pending.to);const overlay=el('div',undefined,'travel-overlay');overlay.setAttribute('role','status');overlay.append(el('p','Traveling to '+target.name+'…'));stage.append(overlay);art.classList.add('travel-active');if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){art.innerHTML=transitArtwork(target.id,'travel-sequence');setTimeout(()=>{if(stage.isConnected&&!acting)art.innerHTML=transitArtwork(target.id,'travel-approach',true);},1200);}}
+ if(v.travel.pending){const target=v.destinations.find(f=>f.id===v.travel.pending.to);const overlay=el('div',undefined,'travel-overlay');overlay.setAttribute('role','status');if(v.travel.pending.encounter){overlay.append(el('p','Incoming signal — journey suspended'));const o=opportunities.find(x=>x.id===v.travel.pending.encounter);if(o)overlay.append(button(o.resume?'Resume encounter':'Respond to signal',()=>openAdventure(o)));overlay.append(button('Return to main menu',home));}else overlay.append(el('p','Traveling to '+target.name+'…'));stage.append(overlay);art.classList.add('travel-active');if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){art.innerHTML=transitArtwork(target.id,'travel-sequence');setTimeout(()=>{if(stage.isConnected&&!acting)art.innerHTML=transitArtwork(target.id,'travel-approach',true);},1200);}}
 
 
  section.replaceChildren(header,stage,balance,panel,menu);
  note.textContent='Campaign saved.';
  heading.focus({preventScroll:true});window.scrollTo(0,0);
- if(v.travel.pending){const delay=window.matchMedia('(prefers-reduced-motion: reduce)').matches?0:2000;setTimeout(()=>{if(stage.isConnected)act('travel.arrive');},delay);}
+ if(v.travel.pending&&!v.travel.pending.encounter){const delay=window.matchMedia('(prefers-reduced-motion: reduce)').matches?0:2000;setTimeout(()=>{if(stage.isConnected)act('travel.arrive');},delay);}
 
 }

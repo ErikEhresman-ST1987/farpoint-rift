@@ -21,7 +21,7 @@ export function travelReduce(d,a){
  case 'travel.plot':assert(sites.some(f=>f.id===p.destination&&f.id!==ship.locationId),'Invalid destination');t.course=p.destination;break;
  case 'travel.depart':assert(c.scene.berth!=='free'&&t.course&&t.fuel>=5&&hullCondition(ship,c)>=.5&&c.credits>=10,'Departure unavailable');c.scene.berth='free';break;
  case 'travel.engage':assert(c.scene.berth==='free'&&t.course&&t.fuel>=5&&hullCondition(ship,c)>=.5&&c.credits>=10,'Engagement unavailable');assert(ship.equipment.some(e=>e.definitionId==='equipment:standard-propulsion'&&e.condition>0),'Propulsion unavailable');t.fuel-=5;t.hours+=2;if(t.halfWear){ship.condition--;t.halfWear=0;}else t.halfWear=1;t.pending={from:ship.locationId,to:t.course};break;
- case 'travel.arrive':assert(t.pending,'No pending journey');ship.locationId=t.pending.to;t.pending=null;t.course=null;break;
+ case 'travel.arrive':assert(t.pending,'No pending journey');assert(!t.pending.encounter,'Resolve incoming encounter before arrival');ship.locationId=t.pending.to;t.pending=null;t.course=null;break;
  case 'travel.berth':assert(c.scene.berth==='free'&&c.credits>=10,'Berthing unavailable');c.credits-=10;c.scene.berth=berthAt(ship.locationId);break;
  default:throw Error('Unknown travel action');
  }

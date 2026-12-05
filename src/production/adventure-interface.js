@@ -12,6 +12,6 @@ export function mountAdventure(section,s,view,{key,home,back,choose}){
  for(const line of view.lines)panel.append(el('p',line));
  const controls=el('div',undefined,'adventure-choices'),status=el('p',undefined,'bridge-status');status.setAttribute('role','status');let busy=false;
  for(const choice of view.choices)controls.append(button(choice.text,async()=>{if(busy)return;busy=true;for(const b of section.querySelectorAll('button'))b.disabled=true;try{await choose(choice.index);}catch(e){status.textContent=e.message;busy=false;for(const b of section.querySelectorAll('button'))b.disabled=false;}}));
- controls.append(button(view.complete?'Return to facility':'Leave conversation',back));
+ controls.append(button(view.complete?(c.travel?.pending?'Resume journey':'Return to facility'):'Leave conversation',back));
  panel.append(controls,status);stage.append(art,panel);section.replaceChildren(header,stage,el('p',view.complete?'Adventure concluded.':'Decisions are saved.','bridge-status'));heading.focus({preventScroll:true});
 }
