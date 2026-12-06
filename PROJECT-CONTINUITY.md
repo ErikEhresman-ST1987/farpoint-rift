@@ -444,3 +444,5 @@ VG03b accepted: implementation 97acd22a4bdb111ef53d18d6ec2ba76222d558fa, workflo
 VG04a implementation: shared facility front/side gradients, roof/base edge highlights, recessed windows, station ring trim, pod seams, core and docking highlights. Stable configurations, palettes, dimensions and motion retained. No new filters/dependencies. Species-specific new geometry not introduced; existing palette/config distinctions preserved. CI and visual verification pending.
 
 VG04a accepted: commit 7e3b54fa66d98372f118d95823532dfaf8820f04, workflow 47610578193, 274/274 tests, zero vulnerabilities, deployment successful. User overall visual acceptance 'Looks good'; individual checklist results not separately reported. VG04b spacecraft next.
+
+VG04b implementation: component-specific hull seams, cockpit reflections, engine housing trim and utility module edge highlights; refined metal/finish gradients. Existing exhaust geometry, animation, configurations and state unchanged. No filters or dependencies. Automated and visual verification pending.
