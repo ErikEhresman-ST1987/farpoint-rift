@@ -29,8 +29,24 @@ export function renderSurface(c,id){
  if(c.biome==='barren')s+=ellipse(230,545,105,25,'#66646a')+ellipse(230,541,83,17,'#99918a');
  if(c.biome==='volcanic')s+=path('M900 445L850 500 925 555 890 620 980 720','none','stroke="#b94f36" stroke-width="22"')+path('M900 445L850 500 925 555 890 620 980 720','none','stroke="#ffb05b" stroke-width="7"');
  }
+ if(c.biome==='temperate')s+=temperateDetail(id,dusk);
  if(c.site!=='wild'){s+=path('M530 490H660L850 720H350Z','#8d8d83','opacity=".65"');const names=sites[c.site];names.forEach((name,i)=>{const sample=structureSamples.find(v=>v.kind==='facility'&&v.name===name);if(!sample)throw Error('Missing facility '+name);const profile=c.profile==='mixed'?['velari','draketh','human'][i]:c.profile;const config={...sample.config,...profiles[profile]};const x=names.length===1?420:[120,440,760][i];const y=names.length===1?350:[335,370,335][i];s+='<g data-surface-target="facility-'+i+'" transform="translate('+x+' '+y+')">'+renderStructure('facility',config,id+'-facility-'+i).replace('<svg ','<svg width="300" height="220" ')+'</g>';});}
- for(const [i,x] of [35,105,220,1000,1100,1170].entries())s+=foreground(c.biome,x,650+(i%3)*25,.75+(i%3)*.35);
+ for(const [i,x] of [35,105,220,1000,1100,1170].entries())s+=c.biome==='temperate'?temperateTree(x,650+(i%3)*25,.75+(i%3)*.35,id):foreground(c.biome,x,650+(i%3)*25,.75+(i%3)*.35);
  if(dusk)s+='<rect width="1200" height="720" fill="#392b54" opacity=".16" pointer-events="none"/>';
  return s+'</svg>';
+}
+
+function temperateDetail(id,dusk){
+ const ref=k=>'url(#'+id+'-'+k+')';
+ let a='<g data-environment-detail="temperate" pointer-events="none"><defs><linearGradient id="'+id+'-meadow" x2=".2" y2="1"><stop stop-color="#8da67a"/><stop offset=".55" stop-color="#647f52"/><stop offset="1" stop-color="#a5a477"/></linearGradient><linearGradient id="'+id+'-ridge" x2=".2" y2="1"><stop stop-color="#a5b7b6"/><stop offset="1" stop-color="#536f76"/></linearGradient><radialGradient id="'+id+'-canopy" cx=".3" cy=".25"><stop stop-color="#a0b77b"/><stop offset=".6" stop-color="#537d52"/><stop offset="1" stop-color="#304f43"/></radialGradient><filter id="'+id+'-soil" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency=".065 .12" numOctaves="3" seed="731"/><feColorMatrix type="saturate" values="0"/></filter><clipPath id="'+id+'-meadow-clip"><path d="M0 435Q220 400 440 435T840 420T1200 440V720H0Z"/></clipPath></defs>';
+ a+='<path d="M0 355L95 240 155 275 265 155 360 245 435 205 560 340 690 220 775 275 905 160 1030 260 1200 210V365Q950 315 720 350T360 365T0 380Z" fill="'+ref('ridge')+'" opacity=".8"/>';
+ a+='<path d="M95 240L155 275 265 155 230 242 190 260 165 310Z M435 205L560 340 490 300 455 275Z M690 220L775 275 905 160 865 255 815 300Z M905 160L1030 260 975 242 940 220Z" fill="#d0d9d0" opacity=".28"/><path d="M0 380Q180 300 360 365T720 350T1200 370V440H0Z" fill="#72927b"/><path d="M0 407Q160 345 340 399T690 390T1200 405V460H0Z" fill="#527c62" opacity=".65"/>';
+ a+='<path d="M0 435Q220 400 440 435T840 420T1200 440V720H0Z" fill="'+ref('meadow')+'"/><g clip-path="'+ref('meadow-clip')+'"><rect x="0" y="400" width="1200" height="320" filter="'+ref('soil')+'" opacity=".14"/>';
+ for(let i=0;i<34;i++){const x=(i*197+43)%1200,y=455+(i*83)%255,w=18+(i*17)%65;a+='<path d="M'+x+' '+y+'q'+w/2+' -7 '+w+' 0" fill="none" stroke="'+(i%2?'#d2ca91':'#405e43')+'" stroke-width="'+(1+i%3)+'" opacity=".24"/>';}
+ a+='</g><path d="M0 345Q300 315 600 345T1200 335V385Q900 350 600 380T0 385Z" fill="#d9e5dc" opacity=".12"/>';
+ if(dusk)a+='<rect width="1200" height="720" fill="#8e5860" opacity=".09"/>';
+ return a+'</g>';
+}
+function temperateTree(x,y,k,id){
+ return '<g transform="translate('+x+' '+y+') scale('+k+')" pointer-events="none"><ellipse cx="9" cy="1" rx="30" ry="7" fill="#263d32" opacity=".28"/><path d="M-5 0L-3 -46 4 -48 7 0Z" fill="#655744"/><path d="M0 -15L-14 -39M2 -22L17 -48" stroke="#655744" stroke-width="4"/><path d="M-28 -36Q-39 -58 -20 -72Q-20 -91 2 -85Q24 -92 31 -70Q46 -53 27 -35Q14 -23 -1 -31Q-18 -23 -28 -36Z" fill="url(#'+id+'-canopy)"/><path d="M-23 -59Q-15 -77 2 -74M8 -66Q20 -70 25 -57" fill="none" stroke="#b7c990" stroke-width="3" opacity=".35"/></g>';
 }

@@ -419,3 +419,6 @@ Avelis is the reference system: refine and verify reusable gameplay before expan
 P03c-4b workflow 47483760800 verified 257/257 and deployed; device 6/7, Before the Storm screenshot showed floating feet and oversized outdoor figure. User approved shared placement refinement. P03c-4c uses species foot anchors and separate indoor/outdoor scale, adds five tests; CI/device pending.
 
 P03c-4c accepted: workflow 47532388423 verification and deployment successful; user confirms placement fix worked perfectly. Close character composition correction. Prior full batch checklist not individually confirmed; user reports stories working well. Next P04 detailed design.
+
+## VG01 — Merath environmental enhancement
+User approved first visual increment. Shared temperate renderer adds layered ridge and meadow geometry, bounded static seeded noise, canopy gradients, foreground tree shadows; narrative storm cloud gradient. Other biomes, building placement, interaction and character anchors retained. Module Library native-svg-css v1.1 environmental recipe applied; no dependencies or Workshop changes. Visual and target-device performance acceptance pending; no claim of measured improvement. Next VG02 subject to VG01 acceptance.
