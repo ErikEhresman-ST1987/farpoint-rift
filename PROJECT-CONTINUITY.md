@@ -448,3 +448,5 @@ VG04a accepted: commit 7e3b54fa66d98372f118d95823532dfaf8820f04, workflow 476105
 VG04b implementation: component-specific hull seams, cockpit reflections, engine housing trim and utility module edge highlights; refined metal/finish gradients. Existing exhaust geometry, animation, configurations and state unchanged. No filters or dependencies. Automated and visual verification pending.
 
 VG04b accepted: commit a36eb70733cdb0176827a3a73d9f154f0b78d668, workflow 47611157649, 275/275 tests, zero vulnerabilities, deployment successful. User overall visual acceptance: 'Everything looks great'. Individual device checks not separately reported. VG04c integrated exterior verification next.
+
+VG04c: added integrated exterior regression tests for actual station approaches, landing building controls, travel operation SVG paint references and serialized spacecraft configurations. Existing P02e campaign circuit remains part of full suite. No runtime or release label change; VG04b remains deployed visual baseline. CI pending.
