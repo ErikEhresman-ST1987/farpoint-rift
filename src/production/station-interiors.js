@@ -25,6 +25,7 @@ export function renderInterior(c,id){
  const p=profiles[c.profile],a=palettes[c.palette]??p.trim,ref=k=>'url(#'+id+'-'+k+')';
  let s='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" role="img" aria-label="'+rooms[c.room]+'"><defs><linearGradient id="'+id+'-wall" x2="0" y2="1"><stop stop-color="'+p.wall+'"/><stop offset="1" stop-color="#263742"/></linearGradient><linearGradient id="'+id+'-floor" x2="0" y2="1"><stop stop-color="#26343d"/><stop offset="1" stop-color="#647278"/></linearGradient><linearGradient id="'+id+'-door" x2="0" y2="1"><stop stop-color="#50636b"/><stop offset="1" stop-color="#182932"/></linearGradient></defs>';
  s+=rect(0,0,1200,720,ref('wall'))+'<path d="M0 0L185 125H1015L1200 0V440L1015 410H185L0 440Z" fill="#1d2c35" opacity=".35"/><path d="M0 440L185 410H1015L1200 440V720H0Z" fill="'+ref('floor')+'"/><path d="M185 410L0 720M400 410L260 720M600 410V720M800 410L940 720M1015 410L1200 720M0 540H1200M0 650H1200" fill="none" stroke="#a5b3b5" opacity=".22" stroke-width="2"/>';
+ s+=interiorDetail(c,id,p,a);
  s+='<path d="'+p.beam+'" fill="none" stroke="'+p.trim+'" stroke-width="'+(c.profile==='draketh'?28:15)+'" stroke-linejoin="round"/><path d="M220 125H980" stroke="'+p.light+'" stroke-width="8" stroke-linecap="round"/>';
  s+=group('door','<path d="'+p.door+'" fill="'+ref('door')+'" stroke="'+a+'" stroke-width="13" stroke-linejoin="round"/><path d="M600 270V430" stroke="#172630" stroke-width="3"/>'+rect(620,350,12,32,p.light,3)+rect(550,285,100,25,'#24343d',4)+label(600,303,'ACCESS',13));
  s+=rect(420,65,360,45,'#223640',6,'#77898e')+label(600,94,rooms[c.room].toUpperCase(),21);
@@ -37,3 +38,12 @@ export function renderInterior(c,id){
  return s+'</svg>';
 }
 export function interiorContact(appearance,id){return renderCharacter(appearance??samples[0],id,false);}
+
+function interiorDetail(c,id,p,a){
+ const ref=k=>'url(#'+id+'-'+k+')';
+ let s='<g data-interior-detail="true" pointer-events="none"><defs><linearGradient id="'+id+'-panel-depth" x2="0" y2="1"><stop stop-color="'+p.trim+'" stop-opacity=".24"/><stop offset="1" stop-color="#111f29" stop-opacity=".48"/></linearGradient><radialGradient id="'+id+'-floor-glow" cx=".5" cy="0" r=".85"><stop stop-color="'+p.light+'" stop-opacity=".22"/><stop offset="1" stop-color="'+p.light+'" stop-opacity="0"/></radialGradient><filter id="'+id+'-floor-grain" x="0%" y="0%" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".12 .22" numOctaves="3" seed="731"/><feColorMatrix type="saturate" values="0"/></filter><clipPath id="'+id+'-floor-clip"><path d="M0 440L185 410H1015L1200 440V720H0Z"/></clipPath></defs>';
+ s+='<g clip-path="'+ref('floor-clip')+'"><rect y="410" width="1200" height="310" fill="'+ref('floor-glow')+'"/><rect y="410" width="1200" height="310" filter="'+ref('floor-grain')+'" opacity=".08"/><path d="M185 410L0 720M1015 410L1200 720" stroke="'+a+'" stroke-width="5" opacity=".45" fill="none"/></g>';
+ for(const x of [22,390,750,1030]){s+='<rect x="'+x+'" y="145" width="145" height="255" rx="'+(c.profile==='velari'?25:6)+'" fill="'+ref('panel-depth')+'" stroke="'+p.trim+'" stroke-opacity=".3" stroke-width="2"/><path d="M'+(x+12)+' 160v225h121" fill="none" stroke="#162831" opacity=".5" stroke-width="3"/>';for(let i=0;i<4;i++)s+='<path d="M'+(x+20)+' '+(355+i*8)+'h35" stroke="'+p.trim+'" opacity=".32" stroke-width="2"/>';}
+ s+='<path d="M185 125L0 0M1015 125L1200 0M300 125L240 0M900 125L960 0" fill="none" stroke="'+p.trim+'" opacity=".4" stroke-width="6"/><path d="M220 125H980" stroke="'+p.light+'" opacity=".12" stroke-width="32" stroke-linecap="round"/>';
+ return s+'</g>';
+}
