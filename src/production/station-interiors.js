@@ -34,6 +34,7 @@ export function renderInterior(c,id){
  if(c.room==='administration'){s+=group('service-counter',consoleAt(145,340,150,a)+counter(95,405,310,a))+group('seating',bench(865,470,260,a))+group('records',rect(850,310,245,95,'#34454d',5,a)+label(972,345,'INFORMATION',17)+rect(875,365,195,8,p.light,3));}
  if(c.room==='commercial'){s+=group('shop-counter',counter(90,405,310,a)+consoleAt(160,330,130,a))+group('display',rect(865,310,250,220,'#2b414c',8,a)+rect(880,325,220,170,'#53727c',4)+[0,1,2].map(i=>rect(900+i*65,350,43,50,['#c3a27a','#7caaa5','#a6a6bb'][i],5)).join('')+rect(890,420,200,7,'#a7b5b5')+label(990,480,'SUPPLIES',18));}
  if(c.room==='engineering'){s+=group('workbench',counter(80,415,330,a)+consoleAt(125,340,180,a)+rect(320,365,60,22,'#b3a38b',4))+group('machinery',rect(875,305,240,235,'#45565c',8,a)+rect(890,320,210,55,'#213641',5)+rect(905,335,120,8,p.light,2)+[0,1,2].map(i=>rect(900+i*64,395,50,110,'#6c7b7e',5,'#a6b1af')).join(''));}
+ s+=roomDetail(c,a,p);
  if(c.furnishings==='standard')s+=group('storage',crate(35,575,85,70,a))+rect(1090,580,55,75,'#34464c',8)+ '<path d="M1118 585Q1080 550 1100 530Q1120 550 1118 585Q1155 540 1155 565Q1140 590 1118 585" fill="#819e78"/>';
  return s+'</svg>';
 }
@@ -45,5 +46,12 @@ function interiorDetail(c,id,p,a){
  s+='<g clip-path="'+ref('floor-clip')+'"><rect y="410" width="1200" height="310" fill="'+ref('floor-glow')+'"/><rect y="410" width="1200" height="310" filter="'+ref('floor-grain')+'" opacity=".08"/><path d="M185 410L0 720M1015 410L1200 720" stroke="'+a+'" stroke-width="5" opacity=".45" fill="none"/></g>';
  for(const x of [22,390,750,1030]){s+='<rect x="'+x+'" y="145" width="145" height="255" rx="'+(c.profile==='velari'?25:6)+'" fill="'+ref('panel-depth')+'" stroke="'+p.trim+'" stroke-opacity=".3" stroke-width="2"/><path d="M'+(x+12)+' 160v225h121" fill="none" stroke="#162831" opacity=".5" stroke-width="3"/>';for(let i=0;i<4;i++)s+='<path d="M'+(x+20)+' '+(355+i*8)+'h35" stroke="'+p.trim+'" opacity=".32" stroke-width="2"/>';}
  s+='<path d="M185 125L0 0M1015 125L1200 0M300 125L240 0M900 125L960 0" fill="none" stroke="'+p.trim+'" opacity=".4" stroke-width="6"/><path d="M220 125H980" stroke="'+p.light+'" opacity=".12" stroke-width="32" stroke-linecap="round"/>';
+ return s+'</g>';
+}
+
+function roomDetail(c,a,p){
+ let s='<g data-station-room-detail="'+c.room+'" pointer-events="none">';
+ if(c.room==='commercial')s+=rect(900,409,200,5,'#243943')+rect(913,363,17,24,'#e1c6a1',3)+rect(978,363,17,24,'#b4d7ce',3)+rect(1043,363,17,24,'#d3d4df',3)+rect(910,440,50,18,'#c5ad8c',3)+rect(975,440,45,18,'#91b7b1',3)+rect(1035,440,45,18,'#b0b5c4',3);
+ if(c.room==='engineering')s+='<path d="M900 305V290H1090V305M910 305V280H1080V305" fill="none" stroke="'+a+'" stroke-width="6"/>'+[0,1,2].map(i=>rect(909+i*64,412,32,5,p.light,2)+rect(909+i*64,475,32,4,'#35464c',2)).join('')+rect(320,392,55,7,'#b6b8ac',2);
  return s+'</g>';
 }
