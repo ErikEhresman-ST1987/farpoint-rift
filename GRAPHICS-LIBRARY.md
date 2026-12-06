@@ -125,3 +125,5 @@ VG04a implementation: shared facility front/side gradients, roof/base edge highl
 VG04a accepted: commit 7e3b54fa66d98372f118d95823532dfaf8820f04, workflow 47610578193, 274/274 tests, zero vulnerabilities, deployment successful. User overall visual acceptance 'Looks good'; individual checklist results not separately reported. VG04b spacecraft next.
 
 VG04b implementation: component-specific hull seams, cockpit reflections, engine housing trim and utility module edge highlights; refined metal/finish gradients. Existing exhaust geometry, animation, configurations and state unchanged. No filters or dependencies. Automated and visual verification pending.
+
+VG04b accepted: commit a36eb70733cdb0176827a3a73d9f154f0b78d668, workflow 47611157649, 275/275 tests, zero vulnerabilities, deployment successful. User overall visual acceptance: 'Everything looks great'. Individual device checks not separately reported. VG04c integrated exterior verification next.
