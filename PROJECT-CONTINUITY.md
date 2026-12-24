@@ -33,3 +33,6 @@ F01–F10 authoritative in Foundation. Key rejected alternatives: disconnected p
 D01 source implemented on redesign-d01; verify tests/build and establish safe preview delivery before player evaluation. No production replacement, migration or later stage authorized.
 
 D01 verification checkpoint: dedicated redesign-d01 push-only CI runs targeted tests, full regression and build, checks lab entry and packages dist as d01-preview. No Pages deployment permissions. Results pending; artifact is not a live preview URL. Existing production remains untouched.
+
+## D01a — approved visual refinement
+Dec 24 iPad Chrome screenshot confirms live D01 high-load completion (temperature 71, flow 70, output 72, stability 5/5). Operator found interaction nice, text readable but insufficient emphasis, graphics good with room for improvement. Preserve rules; refine contrast, machinery geometry, state indicators and direct pump/sensor inspection with keyboard and existing button alternatives. Native SVG/CSS per Module Library reference-informed construction and composition; no Workshop change. Target render and device acceptance pending.
