@@ -1,4 +1,8 @@
 # P03 — Independent adventures
+
+## Historical status — 2026-12-24
+Prior narrative-led design and implementation history retained. All old storylines retired for future creative use; Goal Box v2.0 supersedes this plan. No further batch integration authorized; existing runtime/source untouched. See STORY-REGISTER.md and PROJECT-CONTINUITY.md.
+
 2026-12-03 | Proposed design; no implementation authorization.
 Baseline P02e accepted: 167/167 CI, 11/11 iPad. Preserve campaign and opening archive.
 ## Objective

@@ -1,6 +1,6 @@
 # Farpoint Rift
 
-Personal, nonlethal, decision-driven space-frontier adventure. Explore, help others, build relationships and operate an independent starship in an evolving handcrafted universe.
+Personal, nonlethal, adventure-first space-frontier game: develop hands-on skills, help others, build relationships and make a lasting positive difference as an independent captain.
 
 ## Authoritative project documents
 - [Goal Box](GOAL-BOX.md): intended experience and protected gameplay direction.
@@ -14,4 +14,4 @@ Personal, nonlethal, decision-driven space-frontier adventure. Explore, help oth
 Read the relevant authoritative documents before development or narrative work. Current explicit human direction and approved amendments govern; resolve material conflicts rather than guessing. General development guides remain in project files. Earlier documents are historical, not competing requirements. Documentation approval is not implementation authorization.
 
 ## Status
-Active production work is on `production-p01`. Playable opening and continuing campaign increments have been verified; subsequent navigation, travel and graphics work have separate acceptance and verification states. Consult the latest entries in Project Continuity for the current checkpoint and outstanding tests. Narrative planning may use developed but not yet integrated resources under the Story Register policy.
+Creative reset approved 2026-12-24 on `production-p01`. Goal Box v2.0 is authoritative. Next: Foundation discovery/reconciliation. Prior stories retired for future creative use; previous runtime, sources, artwork and campaign data preserved. Prior production evidence and outstanding verification remain in Project Continuity; old roadmaps paused. No implementation authorized by this documentation update.

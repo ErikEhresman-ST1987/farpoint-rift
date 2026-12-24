@@ -1,4 +1,8 @@
 # Farpoint Rift — Project Foundation
+
+## Current authority — v2.0 creative reset (2026-12-24)
+Goal Box v2.0 supersedes conflicting creative requirements below. Foundation discovery/reconciliation is the next step, not completed detailed design. Retain verified technical evidence and evaluate native rendering, atomic campaign state, persistence, content and Ink runtime for reuse. Reassess story-first interaction, bridge-only emphasis, economic partnerships/returns, crew limits, expansion quantities and old roadmap against the new Goal Box. Skill-based gameplay, functional ship spaces, persistent visible outcomes and lightweight character continuity require representative design/proof. No new engine, dependencies, implementation or migration authorized. Read current Module Library START-HERE, principles and planning guidance; use purpose-driven complete increments and real player evaluation. All sections below are prior foundation records, not current execution instructions where conflicting.
+
 v1.26 | 2026-12-01
 GOAL-BOX.md governs creative direction. This document is research and planning, not implementation authorization.
 

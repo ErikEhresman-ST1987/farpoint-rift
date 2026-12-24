@@ -1,4 +1,8 @@
 # Batch adventure production — approved workflow v1.0
+
+## Historical workflow — 2026-12-24
+Paused/superseded for new creative work by Goal Box v2.0 and current OmniQuest Game Story Foundry. All prior stories retired for future creative use; preserve historical source and evidence. No new batch production authorized.
+
 2026-12-04. Applies to Farpoint Rift independent authored adventures.
 ## Purpose
 Batch content production, not repeated engine development. The director approves narratives together, shared capabilities together, and representative integrated device verification. No per-story implementation approval or separate preview unless a genuinely new capability or unresolved creative decision requires it.

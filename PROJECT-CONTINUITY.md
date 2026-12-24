@@ -1,4 +1,9 @@
 # Farpoint Rift — Project Continuity
+
+## CURRENT CHECKPOINT — approved creative reset (2026-12-24)
+Authoritative branch production-p01. User reports abandoning play: original stories thin, implausible, hard to interact with and not engaging. This is negative experiential evaluation despite prior technical/visual acceptance. All old authored storylines retired for future creative use; source/runtime and saves untouched. Goal Box v2.0 approved: adventure first, rescue/ingenuity primary, people secondary, exploration tertiary, mystery supporting; hands-on skill-based participation first, personal interaction second, preparation third, strategy fourth; situational urgency, organic opportunities, lasting positive impact, persistent/developing/selectively independent world, interactive ship/home/bridge, independent evolving crew, active economic independence and purposeful spending, recoverable/variable outcomes normally, significant consequences when warranted, permanent failure sparingly, high-quality native graphics and craftsmanship before expansion. See Goal Box for full principles.
+Previous production evidence remains historical: P02e accepted 167/167 automated and 11/11 iPad; P03 ten independent adventures implemented, user reported stories working at the time; VG04c recorded 279/279 automated, zero vulnerabilities and successful deployment, no repeat device test; VG05a implemented with verification outstanding in prior record. No fresh runtime or deployment verification in this documentation change. P04–P08 and VG expansion paused. Next action: Foundation discovery/reconciliation, then conditional focused research, representative art and skill-based proofs, integrated adventure and actual play evaluation. No gameplay implementation authorized. Preserve all historical records below; their next-action statements are superseded.
+
 2026-12-01
 
 ## Current checkpoint — P02e verification candidate (2026-12-03)

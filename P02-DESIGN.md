@@ -1,4 +1,8 @@
 # P02 — Spacecraft and local navigation
+
+## Historical status — 2026-12-24
+Prior production design and evidence retained. Goal Box v2.0 supersedes conflicting bridge-centric and opening assumptions; do not execute old increments. See PROJECT-CONTINUITY.md for current checkpoint. No runtime change.
+
 Status: detailed design accepted; P02a implementation authorized and committed, verification pending.
 Baseline: production-p01 commit 5e2f6101671f864112db98589ca7f2d56c722220; CI 47040961336 118/118, iPad 12/12. Preserve existing campaigns and opening outcomes.
 ## Objective

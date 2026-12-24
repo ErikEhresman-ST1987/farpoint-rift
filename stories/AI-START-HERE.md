@@ -1,4 +1,8 @@
 # Permanent narrative library — approved 2026-12-04
+
+## Current creative reset — 2026-12-24
+Read ../GOAL-BOX.md v2.0 and ../STORY-REGISTER.md current authority first. All old storylines retired for future creative use; preserve sources and historical statuses. Use current canonical OmniQuest Game Story Foundry from Module Library; Ink is optional, integration separate. Prior batch instructions are historical, not authorization. Source preservation and stable IDs remain applicable.
+
 The repository is authoritative, not chat history. Read ../STORY-REGISTER.md and the exact archived source before narrative work.
 ## Intake
 1. On receipt of any story or batch, archive the entire supplied narrative verbatim before review or implementation. Use stable story folders and source-vX.Y.md; preserve complete batch originals in stories/batches/ when supplied as a batch, including shared instructions. Do not invent missing versions; label unversioned sources explicitly.

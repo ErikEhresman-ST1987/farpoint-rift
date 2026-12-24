@@ -1,4 +1,8 @@
 # Production content organization — P01a-2
+
+## Status clarification — 2026-12-24
+The P01a-2 empty-content statement below describes the original scaffold, not current production. Consult current definitions and PROJECT-CONTINUITY.md for actual content and evidence. Goal Box v2.0 governs future design; no schema or content changes authorized here.
+
 No canonical content yet. Directory and shared definitions intentionally empty.
 - directory.json: schema 1, systems [{id,version,links}]. Links reciprocal, unique; system IDs lowercase slugs; shared is reserved.
 - shared/definitions.json: schema 1, definitions array. Shared reusable species, ship/equipment, character appearance, facility, environment, commodity definitions as needed.

@@ -1,4 +1,8 @@
 # Farpoint Rift — World Bible
+
+## Canon boundary — 2026-12-24 creative reset
+Goal Box v2.0 governs creative direction. Independent lore (Rift, species, societies, geography and institutions) remains established unless explicitly revised. All previous authored storylines are retired for future creative use. Opening/inheritance circumstances, story-dependent characters and events, starting conditions, numerical expansion/crew targets and narrative-first framing below require reconciliation; do not assume old story outcomes are new canon or erase existing campaign history. No replacement canon invented. Persistent accomplishments, community development and selective independent character/world activity are approved direction, not specific canonical events.
+
 Version 1.9 | 2026-12-01
 Consolidates November 8 v0.1 and November 9 addendum with revised Goal Box. Accepted direction below; proposals and open questions explicitly marked. Not implementation authorization.
 
