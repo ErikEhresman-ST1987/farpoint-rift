@@ -33,3 +33,5 @@ Conceptual Foundation approved and documentation consolidation authorized. Next:
 
 ## D01 preview exception — 2026-12-24
 Human approved publishing the isolated Graphics Lab as an additional Pages entry without replacing production. Redesign authority remains redesign-d01; see its Foundation v2.1 and Continuity. Source snapshot 48f57581e6d50c3bc3afaaf59fa4a07f37d82f0e; isolated CI run 51683004823 passed targeted tests, full regression and build. Preview uses session memory only, no campaign storage. Production deployment verification pending; no D02 or migration authorized.
+
+D01a preview promotion: operator approved visual refinement after successful D01 iPad Chrome high-load completion. Source fef21664a4eb79724b1130acc47a3c79c8dd4dd0 passed isolated CI run 51685514235. Four presentation files only; rules unchanged. Production publication and device acceptance pending.
