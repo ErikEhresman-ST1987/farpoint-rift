@@ -30,3 +30,6 @@ F01–F10 authoritative in Foundation. Key rejected alternatives: disconnected p
 
 ## CONTINUATION_CHECKPOINT
 Conceptual Foundation approved and documentation consolidation authorized. Next: focused research priorities above, then present representative proof scope for approval. Exact first ship/colony/activities, graphics hub URL, canon changes, schemas, migration and acceptance thresholds open. Do not resume old P/VG queues or draft replacement stories. No implementation, new art or Workshop enhancements authorized.
+
+## D01 preview exception — 2026-12-24
+Human approved publishing the isolated Graphics Lab as an additional Pages entry without replacing production. Redesign authority remains redesign-d01; see its Foundation v2.1 and Continuity. Source snapshot 48f57581e6d50c3bc3afaaf59fa4a07f37d82f0e; isolated CI run 51683004823 passed targeted tests, full regression and build. Preview uses session memory only, no campaign storage. Production deployment verification pending; no D02 or migration authorized.
