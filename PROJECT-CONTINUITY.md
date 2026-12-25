@@ -47,3 +47,6 @@ D02a CI run 51692651313: 288/288 tests passed; Vite build failed on top-level aw
 
 ## D02a verification and device checkpoint — 2026-12-24
 Corrected redesign run 51693639293 passed full tests/build/artifact; production preview b765f35b118524a2b5a0ad85cfcea5b69b8cc5a0 run 51693878951 passed audit, tests, build and Pages deployment. Operator iPad Chrome screenshots confirm live D02a Merath landed (95 fuel, 99.5 hull, 290 credits, 2 hours), course plotted to Kestrel, Kestrel docked (90 fuel, 99 hull, 280 credits, 4 hours), expected control availability and save acknowledgments. Reload durability, recovery, services, Safari/iPhone and offline remain unverified on device. Recommend reload checkpoint before D02b; no D02b implementation yet.
+
+## D02b approved implementation
+Operator reports D02a functions worked well, prefers graphical navigation. Reuse production chart and D01a workshop/rules; basic native bridge shell with navigation and engineering controls. Optional thermal state in existing captain envelope, same database, no reset/migration. One standard-load onboard repair, saved component condition, spares and completion; no travel gating or reward economy yet. Existing travel rules unchanged. New bridge shell is provisional, no location-specific exterior yet. Tests authored; build/device verification pending. No Workshop change.
