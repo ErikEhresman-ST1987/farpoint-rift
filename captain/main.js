@@ -4,13 +4,15 @@ import {chartMarkup} from '../src/production/navigation-chart.js';
 import {workshop} from '../graphics-lab/visual.js';
 import {readings,configs,ready} from '../graphics-lab/rules.js';
 import {haldenWork,workRecord,workUnit,atWorkSite,workGuidance} from './opportunities.js';
+import {atMerath,ashore,community,areas,residents,waterReadings,waterReady,inRange,merathService,residentDialogue} from './community.js';
+import {communityScene,residentFigure} from './community-visual.js';
 import {sites,initial,domain,reduce,thermal,navigationGuidance} from './domain.js';
 const $=id=>document.getElementById(id);let db,s,busy=false,room='bridge',pendingCourse=null,clock=0,suspendPending=false;
 const isWorkshop=()=>room==='engineering'||room==='facility';
 const activeUnit=()=>room==='facility'?workUnit(s.data):thermal(s.data);
 const operationType=()=>room==='facility'?'work.thermal':'thermal';
 const status=m=>$('status').textContent=m;
-function render(){const d=s.data;if(room==='facility'&&(!workRecord(d)||!atWorkSite(d)))room='work';$('rooms').hidden=false;$('bridge').hidden=room!=='bridge';$('engineering').hidden=!isWorkshop();$('work').hidden=room!=='work';$('location').textContent=sites.find(x=>x.id===d.ship.location).name+' · '+({dock:'Docked',land:'Landed',free:'In space'}[d.berth]);$('gauges').replaceChildren(...[['Fuel',d.fuel+'%'],['Hull',d.hullHalf/2+'%'],['Credits',d.credits],['Ship time',d.hours+' h']].map(([k,v])=>{let e=document.createElement('div'),n=document.createElement('strong');e.textContent=k;n.textContent=v;e.append(n);return e}));const active=document.activeElement?.dataset.destination;
+function render(){const d=s.data;if(ashore(d))room='community';else if(room==='community')room='bridge';if(room==='facility'&&(!workRecord(d)||!atWorkSite(d)))room='work';$('rooms').hidden=ashore(d);$('community').hidden=room!=='community';$('pageTitle').textContent=ashore(d)?'Merath settlement':"Captain's bridge";$('bridge').hidden=room!=='bridge';$('engineering').hidden=!isWorkshop();$('work').hidden=room!=='work';$('location').textContent=sites.find(x=>x.id===d.ship.location).name+' · '+({dock:'Docked',land:'Landed',free:'In space'}[d.berth]);$('gauges').replaceChildren(...[['Fuel',d.fuel+'%'],['Hull',d.hullHalf/2+'%'],['Credits',d.credits],['Ship time',d.hours+' h']].map(([k,v])=>{let e=document.createElement('div'),n=document.createElement('strong');e.textContent=k;n.textContent=v;e.append(n);return e}));const active=document.activeElement?.dataset.destination;
 const target=pendingCourse??d.course;
 const select=$('destination');
 select.replaceChildren(new Option('Choose destination…',''),...sites.filter(x=>x.id!==d.ship.location).map(x=>new Option(x.name,x.id)));
@@ -25,8 +27,8 @@ for(const e of document.querySelectorAll('#actions button')){
  e.classList.toggle('next-action',isNext);
  e.textContent=cue.labels[action]+(isNext?' · Next':'');
 }
-drawChart(active);drawWork();drawThermal();}
-async function send(type,operation){if(busy||!s)return;if(type==='plot')pendingCourse=operation;busy=true;render();try{const a={id:crypto.randomUUID(),revision:s.revision,type,...(['thermal','work.thermal'].includes(type)?{operation}:{}),...(type.startsWith('work.')?{opportunity:haldenWork.id}:{}),...(type==='plot'?{destination:operation}:{})};const p=await commitAction(db,a,reduce,domain);s=p.state;status(type==='work.thermal'&&workRecord(s.data)?.accomplishment?'Saved · facility restored and payment received':'Saved · '+type+' complete');return true;}catch(e){status((type==='plot'?'Course not saved · ':'')+e.message+' — reload to refresh saved state.');return false;}finally{pendingCourse=null;busy=false;render()}}
+drawChart(active);drawWork();drawThermal();drawCommunity();}
+async function send(type,operation){if(busy||!s)return;if(type==='plot')pendingCourse=operation;busy=true;render();try{const a={id:crypto.randomUUID(),revision:s.revision,type,...(['thermal','work.thermal'].includes(type)||type.startsWith('community.')&&operation!==undefined?{operation}:{}),...(type.startsWith('work.')?{opportunity:haldenWork.id}:{}),...(type==='plot'?{destination:operation}:{})};const p=await commitAction(db,a,reduce,domain);s=p.state;status(type==='community.verify'&&community(s.data)?.accomplishment?'Saved · water service restored and 60 credits paid':type==='work.thermal'&&workRecord(s.data)?.accomplishment?'Saved · facility restored and payment received':'Saved · '+type+' complete');return true;}catch(e){status((type==='plot'?'Course not saved · ':'')+e.message+' — reload to refresh saved state.');return false;}finally{pendingCourse=null;busy=false;render()}}
 for(const e of document.querySelectorAll('button[data-action]'))e.addEventListener('click',()=>send(e.dataset.action));
 $('recover').onclick=async()=>{if(!confirm('Restore the previous valid checkpoint?'))return;try{await recoverCampaign(db,domain);s=validate(await readCampaign(db),domain);$('recover').hidden=true;render();status('Previous checkpoint restored.')}catch(e){status(e.message)}};
 async function startup(){try{db=await openCampaign('farpoint-rift-redesign-captain-v1');s=await initializeCampaign(db,initial(),domain);if(thermal(s.data).stable&&!thermal(s.data).done){const p=await commitAction(db,{id:crypto.randomUUID(),revision:s.revision,type:'thermal',operation:{type:'suspend'}},reduce,domain);s=p.state;}if(workUnit(s.data)?.stable&&!workUnit(s.data).done&&atWorkSite(s.data)){const p=await commitAction(db,{id:crypto.randomUUID(),revision:s.revision,type:'work.thermal',opportunity:haldenWork.id,operation:{type:'suspend'}},reduce,domain);s=p.state;}render();status('Campaign ready · saved locally');}catch(e){status('Campaign unavailable: '+e.message);if(db)$('recover').hidden=false}}
@@ -53,7 +55,7 @@ $('destination').onchange=()=>chooseDestination($('destination').value);
 $('bridgeArt').innerHTML='<svg viewBox="0 0 800 190" aria-label="Utility vessel bridge"><defs><linearGradient id="cbmetal" x2="0" y2="1"><stop stop-color="#8396a0"/><stop offset="1" stop-color="#253b49"/></linearGradient></defs><rect width="800" height="190" fill="url(#cbmetal)"/><path d="M65 15H735L775 112H25Z" fill="#091c2a" stroke="#9ab1bd" stroke-width="5"/>'+Array.from({length:48},(_,i)=>'<circle cx="'+(70+i*97%660)+'" cy="'+(22+i*31%80)+'" r="1" fill="#d4e8f2"/>').join('')+'<path d="M0 112L800 112V190H0Z" fill="#344d5b"/><g role="button" tabindex="0" data-room="nav" aria-label="Navigation console"><rect x="40" y="120" width="320" height="60" rx="7" fill="#102c3b" stroke="#8cb8c5"/><text x="200" y="155" fill="#b6e4df" text-anchor="middle" font-size="22">NAVIGATION</text></g><g role="button" tabindex="0" data-room="engineering" aria-label="Engineering bay"><rect x="440" y="120" width="320" height="60" rx="7" fill="#102c3b" stroke="#8cb8c5"/><text x="600" y="155" fill="#b6e4df" text-anchor="middle" font-size="22">ENGINEERING →</text></g></svg>';
 $('scene').innerHTML=workshop('captainThermal');
 async function changeRoom(next){
- if(busy||!s||next===room)return;
+ if(busy||!s||next===room||ashore(s.data))return;
  if(next==='facility'&&(!workRecord(s.data)||!atWorkSite(s.data)))return;
  if(isWorkshop()&&!activeUnit().done&&!(await send(operationType(),{type:'suspend'})))return;
  room=next;clock=performance.now();suspendPending=false;render();
@@ -122,3 +124,81 @@ function drawFacilityCue(t,facility){
  $('facilityNext').textContent=busy?'Saving — please wait…':text;
  if(button&&!busy)button.classList.add('next-action');
 }
+
+let conversationId=null,sceneKey='',figureKey='';
+function drawCommunity(){
+ const d=s.data,r=community(d);
+ $('merathAccess').hidden=!atMerath(d)||ashore(d);
+ $('merathAccessText').textContent=r?.accomplishment?'Merath · Water service restored':'Merath settlement · Visit the community';
+ $('disembark').disabled=busy;
+ $('disembark').classList.toggle('next-action',!d.course);
+ $('disembark').textContent=d.course?'Disembark':'Disembark · Next';
+ if(!ashore(d))return;
+ const area=r.area,person=residents.find(n=>n.area===area),done=!!r.accomplishment;
+ $('communityTitle').textContent=areas[area];
+ $('communityStatus').textContent=busy?'Saving — please wait…':done?'Water distribution restored · 60 credits received':r.accepted?'Service accepted · Visit the water facility to balance distribution.':'Explore the settlement, or speak with Sorell about the water service.';
+ $('communityStatus').classList.toggle('restored',done);
+ $('returnShip').disabled=busy;
+ const k=JSON.stringify([area,done,r.supply,r.allocation,busy]);
+ if(k!==sceneKey){
+  const active=document.activeElement?.dataset.communityArea;
+  $('communityScene').innerHTML=communityScene(r,busy);
+  for(const e of $('communityScene').querySelectorAll('[data-community-area]')){
+   const go=()=>{if(!busy&&e.getAttribute('aria-disabled')==='false')visitArea(e.dataset.communityArea);};
+   e.onclick=go;e.onkeydown=ev=>{if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();go();}};
+   if(active===e.dataset.communityArea&&!busy)e.focus({preventScroll:true});
+  }
+  sceneKey=k;
+ }
+ for(const e of $('communityAreas').querySelectorAll('[data-area]')){
+  const selected=e.dataset.area===area;
+  e.disabled=busy||selected;e.setAttribute('aria-current',selected?'location':'false');
+  e.classList.toggle('next-action',!busy&&r.accepted&&!done&&e.dataset.area==='water'&&!selected);
+ }
+ const fig=person.id+done;
+ if(fig!==figureKey){$('residentArt').innerHTML=residentFigure(person,r);figureKey=fig;}
+ $('residentName').textContent=person.name;
+ $('residentRole').textContent=person.role+' · '+person.appearance.species+(r.met.includes(person.id)?' · Met':'');
+ $('talkResident').textContent='Speak with '+person.name;
+ $('talkResident').disabled=busy;
+ $('talkResident').classList.toggle('next-action',!busy&&!r.accepted&&area==='gathering'&&!r.met.includes(person.id));
+ const show=conversationId===person.id&&r.met.includes(person.id);
+ $('residentDialogue').hidden=!show;
+ $('residentDialogue').textContent=show?residentDialogue(person,r):'';
+ $('acceptMerath').hidden=area!=='gathering'||!show||r.accepted;
+ $('acceptMerath').disabled=busy;
+ $('acceptMerath').classList.add('next-action');
+ $('waterPanel').hidden=area!=='water';
+ if(area!=='water')return;
+ const v=waterReadings(r),ready=waterReady(r);
+ $('waterGuidance').textContent=busy?'Saving — please wait…':done?'Verified: water supply restored to both branches.':!r.accepted?'Speak with Sorell in the gathering area to accept the service.':ready?'All readings within range. Verify distribution to complete the service.':'Set reservoir supply and greenhouse share until every reading is within range. Adjust freely; there is no timer.';
+ $('waterGuidance').classList.toggle('restored',done||ready);
+ $('waterMeters').innerHTML=[['Supply','supply'],['Greenhouse','greenhouse'],['Settlement','settlement']].map(([label,key])=>'<div><small>'+label+'</small><strong class="'+(inRange(v[key],merathService[key])?'good':'warn')+'">'+v[key]+'</strong><small>Target '+merathService[key].join('–')+' flow units</small></div>').join('');
+ $('waterSupply').value=r.supply;$('waterAllocation').value=r.allocation;
+ $('supplyValue').textContent=r.supply;$('allocationValue').textContent=r.allocation+'%';
+ $('waterSupply').disabled=$('waterAllocation').disabled=busy||!r.accepted||done;
+ $('waterVerify').disabled=busy||!r.accepted||done||!ready;
+ $('waterVerify').textContent=done?'Distribution verified':'Verify distribution'+(ready&&r.accepted?' · Next':'');
+ $('waterVerify').classList.toggle('next-action',ready&&!done&&r.accepted);
+ $('waterPayment').textContent=done?'Accomplishment recorded · 60 credits paid · Ship hour '+r.accomplishment.hours:'Compensation: 60 credits on verified completion.';
+}
+async function visitArea(area){
+ if(!s||busy||!ashore(s.data)||community(s.data).area===area)return;
+ conversationId=null;
+ if(await send('community.move',{area}))$('communityTitle').scrollIntoView({block:'nearest'});
+}
+$('disembark').onclick=async()=>{conversationId=null;if(await send('community.enter'))$('communityTitle').scrollIntoView({block:'nearest'});};
+$('returnShip').onclick=async()=>{conversationId=null;if(await send('community.leave'))$('location').scrollIntoView({block:'nearest'});};
+for(const e of $('communityAreas').querySelectorAll('[data-area]'))e.onclick=()=>visitArea(e.dataset.area);
+$('talkResident').onclick=async()=>{
+ if(!s||busy||!ashore(s.data))return;
+ const p=residents.find(n=>n.area===community(s.data).area);
+ conversationId=p.id;
+ await send('community.talk',{resident:p.id});
+};
+$('acceptMerath').onclick=()=>send('community.accept');
+for(const [id,key,out] of [['waterSupply','supply','supplyValue'],['waterAllocation','allocation','allocationValue']]){
+ $(id).oninput=e=>$(out).textContent=e.target.value+(key==='allocation'?'%':'');
+ $(id).onchange=e=>send('community.adjust',{key,value:+e.target.value});
+}
+$('waterVerify').onclick=()=>send('community.verify');
