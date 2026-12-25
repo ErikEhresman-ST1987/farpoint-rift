@@ -12,3 +12,17 @@ body{color:#f1f7fa}.scene{background:#182a36}.scene svg{max-height:440px}.panel{
 #nextAction{background:#152b35;border-left:4px solid #8fe0b6;padding:12px;font-weight:650;color:#e1f5ed}
 #nextAction.caution{border-color:#ffcf85;color:#ffcf85}
 #chart [aria-disabled=true]{cursor:default}
+
+/* D02c: distinct professional opportunity and equipment ownership, existing art reused. */
+.work-teaser,.work-card{background:#142b38;border:1px solid #587c8d;border-radius:10px;padding:14px;margin:14px 0}
+.work-teaser{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.work-teaser p{margin:0;font-weight:650;color:#e4f4f5}
+#workStatus{padding:12px;border-left:4px solid #81bad7;background:#10232e}
+#workStatus.work-complete{border-color:#a6efd0;color:#a6efd0}
+#workOutcome{color:#a6efd0;padding:8px 0;font-weight:650}
+#workAction.next-action:enabled{background:#176a4c;border:2px solid #a6efd0;color:#fff;font-weight:750}
+#engOwner{font-weight:650;color:#a6d6e3}
+#rooms{flex-wrap:wrap}
+
+#facilityNext{background:#132e30;color:#d7f3e8;border-left:4px solid #8fe0b6;padding:12px;font-weight:650}
+#engineering button.next-action:enabled{background:#176a4c;border:2px solid #a6efd0;color:#fff;font-weight:750}
