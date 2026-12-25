@@ -26,3 +26,28 @@ body{color:#f1f7fa}.scene{background:#182a36}.scene svg{max-height:440px}.panel{
 
 #facilityNext{background:#132e30;color:#d7f3e8;border-left:4px solid #8fe0b6;padding:12px;font-weight:650}
 #engineering button.next-action:enabled{background:#176a4c;border:2px solid #a6efd0;color:#fff;font-weight:750}
+
+/* D03: state-bound settlement, readable residents and water controls. */
+#merathAccess button.next-action:enabled,#community button.next-action:enabled{background:#176a4c;border:2px solid #a6efd0;color:#fff;font-weight:750}
+#community button:disabled{background:#34434d;border-color:#56646c;color:#aeb9be;opacity:1}
+#community button:enabled:not(.next-action),#merathAccess button:enabled:not(.next-action){background:#285b80;border-color:#87b7df;color:#f1f7ff}
+.community-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.community-heading h2{margin:4px 0}
+.community-scene{padding:0;margin:12px 0;border:1px solid #526976;border-radius:12px;overflow:hidden;background:#182a36}
+.community-scene>svg{display:block;width:100%;height:auto;max-height:none}
+.community-target{cursor:pointer;outline:none}
+.community-target .area-hit{fill:transparent;stroke:#c8e7d9;stroke-width:3;stroke-dasharray:7 6}
+.community-target:focus-visible .area-hit,.community-target:hover .area-hit{stroke:#ffd17c;stroke-width:7}
+.community-target[aria-disabled=true]{cursor:default;pointer-events:none}
+#communityAreas{display:flex;flex-wrap:wrap;gap:6px;justify-content:space-between}
+#communityAreas button{flex:1;min-width:125px}
+#communityAreas [aria-current=location]{border:2px solid #90c8ba}
+#communityStatus,#waterGuidance,#residentDialogue{background:#142c36;border-left:4px solid #8fc0df;padding:12px;font-weight:600}
+#communityStatus.restored,#waterGuidance.restored{border-color:#9ee9bf;color:#b5efd0}
+.resident-panel{display:grid;grid-template-columns:minmax(140px,34%) 1fr;align-items:center;gap:18px;background:#142b38;border:1px solid #587c8d;border-radius:12px;margin-top:16px;padding:12px}
+.resident-art{background:#243e48;border-radius:10px;overflow:hidden}
+.resident-art>svg{display:block;width:100%;height:auto}
+.resident-panel h3{margin:4px 0;font-size:23px}
+#residentRole{color:#b6dae1}
+#waterPayment{font-weight:700;color:#a8e9ca}
+@media(max-width:500px){#community{padding:10px}.resident-panel{grid-template-columns:minmax(96px,32%) 1fr;gap:9px;padding:8px}.resident-panel h3{font-size:18px}#communityAreas button{min-width:100px;padding:8px}#communityScene{margin:8px 0}}

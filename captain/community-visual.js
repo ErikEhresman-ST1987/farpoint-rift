@@ -1,0 +1,37 @@
+import {renderSurface} from '../src/production/planetary-surfaces.js';
+import {renderStructure,structureSamples} from '../src/production/facility-graphics.js';
+import {renderCharacter} from '../src/production/characters.js';
+import {areas,residents,waterReadings,merathService,inRange} from './community.js';
+
+const svg=(label,body)=>'<svg viewBox="0 0 1200 720" xmlns="http://www.w3.org/2000/svg" aria-label="'+label+'">'+body+'</svg>';
+const target=(area,x,y,w,h,body,disabled)=>'<g class="community-target" role="button" tabindex="'+(disabled?-1:0)+'" aria-disabled="'+disabled+'" aria-label="'+areas[area]+'" data-community-area="'+area+'">'+body+'<rect class="area-hit" x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="20"/><rect x="'+x+'" y="'+(y+h-60)+'" width="'+w+'" height="60" rx="10" fill="#102b36" opacity=".94"/><text x="'+(x+w/2)+'" y="'+(y+h-22)+'" text-anchor="middle" font-size="25" fill="#fff">'+areas[area]+'</text></g>';
+const structure=(name,id,x,y,w,h)=>'<g transform="translate('+x+' '+y+')">'+renderStructure('facility',structureSamples.find(v=>v.kind==='facility'&&v.name===name).config,id).replace('<svg ','<svg width="'+w+'" height="'+h+'" ')+'</g>';
+const house=(done)=>'<g transform="translate(432 338)"><ellipse cx="166" cy="186" rx="170" ry="15" fill="#294337" opacity=".45"/><path d="M12 180V83Q12 0 166 0Q320 0 320 83V180Z" fill="#a9d5d3" fill-opacity=".85" stroke="#e7ede6" stroke-width="7"/><path d="M12 84Q166 28 320 84M93 15V180M166 3V180M239 15V180" fill="none" stroke="#467e88" stroke-width="5"/><path d="M30 153H290V178H30Z" fill="'+(done?'#478853':'#ad8c59')+'"/>'+Array.from({length:8},(_,i)=>'<path d="M'+(43+i*34)+' 155q-15 -22 0 -35q15 13 0 35" fill="'+(done?'#2f8051':'#afad77')+'"/>').join('')+'<path d="M133 180V98H199V180Z" fill="#426674" stroke="#cde8e1" stroke-width="5"/></g>';
+function overview(r,busy){
+ const done=!!r.accomplishment;
+ const ground=renderSurface({biome:'temperate',site:'wild',profile:'mixed',light:'day'},'merath-landscape').replace('viewBox=','width="1200" height="720" viewBox=');
+ return svg('Merath settlement — choose a place',ground+'<path d="M130 580Q600 540 1070 580L1150 680H50Z" fill="#a1a99a" opacity=".9"/>'+
+ target('gathering',74,310,326,314,structure('Commercial center','merath-hall',65,320,345,230),true)+
+ target('greenhouse',425,310,350,314,house(done),busy)+
+ target('water',800,310,326,314,structure('Engineering workshop','merath-water-building',790,320,350,230),busy)+
+ '<text x="600" y="680" text-anchor="middle" font-size="26" fill="#fff" stroke="#354a43" stroke-width="5" paint-order="stroke">'+(done?'Water service restored':'Community water service restricted')+'</text>');
+}
+function greenhouse(r){
+ const done=!!r.accomplishment;
+ let beds='';
+ for(let row=0;row<2;row++)for(let i=0;i<6;i++){
+  const x=210+i*142,y=425+row*104;
+  beds+='<g transform="translate('+x+' '+y+')"><path d="M-55 32L-42 -10H42L55 32Z" fill="#715a43" stroke="#a58c6c" stroke-width="3"/><path d="M0 10V'+(done?-48:-14)+'" stroke="'+(done?'#7cc774':'#a8a36a')+'" stroke-width="6"/><path d="M0 -8Q-38 -22 -36 '+(done?-56:-20)+'Q-10 -48 0 -8M0 -8Q38 -22 36 '+(done?-56:-20)+'Q10 -48 0 -8" fill="'+(done?'#50a66a':'#b1a674')+'"/></g>';
+ }
+ return svg('Greenhouse — '+(done?'irrigation restored and healthy crops':'restricted irrigation and sparse crops'),'<defs><linearGradient id="greenhouse-glass" x2="0" y2="1"><stop stop-color="#b6e4e5"/><stop offset="1" stop-color="#527e79"/></linearGradient></defs><rect width="1200" height="720" fill="#213d40"/><path d="M0 360V160Q600 -120 1200 160V360Z" fill="url(#greenhouse-glass)"/><path d="M0 360Q600 215 1200 360V390H0Z" fill="#6d9c73"/><path d="M0 160Q600 -120 1200 160M0 255Q600 25 1200 255M250 73V365M600 30V365M950 73V365" fill="none" stroke="#dcece6" stroke-width="13"/><path d="M0 385H1200V720H0Z" fill="#6a807a"/><path d="M600 385L420 720H790Z" fill="#a5a89a"/><path d="M110 400H1090M110 506H1090" stroke="#334e53" stroke-width="14"/><path d="M110 400H1090M110 506H1090" stroke="'+(done?'#65e3cf':'#74827e')+'" stroke-width="6" stroke-dasharray="18 14"/>'+beds+'<rect x="45" y="38" width="525" height="63" rx="12" fill="#19343e"/><text x="71" y="80" fill="'+(done?'#9df0bf':'#ffd28a')+'" font-size="29">'+(done?'IRRIGATION RESTORED':'IRRIGATION RESTRICTED')+'</text>');
+}
+function water(r){
+ const v=waterReadings(r),done=!!r.accomplishment;
+ const line=(key,path)=>'<path d="'+path+'" fill="none" stroke="#486a76" stroke-width="24" stroke-linejoin="round"/><path d="'+path+'" fill="none" stroke="'+(inRange(v[key],merathService[key])?'#80e4c3':'#f3be73')+'" stroke-width="'+(8+Math.min(12,v[key]/9))+'" stroke-linejoin="round" stroke-dasharray="25 14"/>';
+ const valve=(x,y)=>'<g transform="translate('+x+' '+y+')"><circle r="36" fill="#233e4a" stroke="#95b9bc" stroke-width="7"/><path d="M-22 -20L22 20M22 -20L-22 20" stroke="#adced0" stroke-width="8" stroke-linecap="round"/></g>';
+ return svg('Water distributor — '+(done?'verified':'adjustable flow readings'),'<defs><linearGradient id="water-metal" x2="1" y2=".2"><stop stop-color="#4b6a75"/><stop offset=".4" stop-color="#b1c7c6"/><stop offset="1" stop-color="#3a5661"/></linearGradient></defs><rect width="1200" height="720" fill="#213b48"/><path d="M0 500H1200L1100 720H100Z" fill="#192d36"/><path d="M35 80H1165M35 150H1165M35 470H1165" stroke="#314e5c" stroke-width="5"/><rect x="448" y="55" width="304" height="224" rx="37" fill="url(#water-metal)" stroke="#192c35" stroke-width="8"/><rect x="489" y="103" width="222" height="124" rx="12" fill="#102d3a"/><rect x="505" y="'+(211-v.supply)+'" width="190" height="'+v.supply+'" rx="5" fill="#4daeb7"/><text x="600" y="96" text-anchor="middle" fill="#183340" font-size="25" font-weight="bold">RESERVOIR</text>'+line('supply','M600 279V352')+line('greenhouse','M600 352H275V552')+line('settlement','M600 352H925V552')+valve(600,305)+valve(275,410)+valve(925,410)+'<rect x="95" y="542" width="360" height="125" rx="17" fill="#163743" stroke="#7497a0" stroke-width="4"/><rect x="745" y="542" width="360" height="125" rx="17" fill="#163743" stroke="#7497a0" stroke-width="4"/><g fill="#e3f2ee" font-size="31" text-anchor="middle"><text x="275" y="585">GREENHOUSE</text><text x="925" y="585">SETTLEMENT</text><text x="275" y="634">'+v.greenhouse+' flow units</text><text x="925" y="634">'+v.settlement+' flow units</text></g><rect x="35" y="35" width="345" height="80" rx="12" fill="#112b35"/><text x="58" y="87" font-size="31" fill="'+(done?'#9de6b9':'#ffca80')+'">'+(done?'VERIFIED':'CALIBRATION')+'</text>');
+}
+export const communityScene=(r,busy=false)=>r.area==='gathering'?overview(r,busy):r.area==='greenhouse'?greenhouse(r):water(r);
+export function residentFigure(person,r){
+ return '<svg viewBox="0 0 480 520" xmlns="http://www.w3.org/2000/svg" aria-label="'+person.name+' — '+person.role+'"><defs><linearGradient id="resident-wall" x2="0" y2="1"><stop stop-color="#375a60"/><stop offset="1" stop-color="#18313c"/></linearGradient></defs><rect width="480" height="520" fill="url(#resident-wall)"/><path d="M0 375H480V520H0Z" fill="#34505a"/><path d="M0 375H480M75 520L190 375M405 520L290 375" stroke="#658287" stroke-width="3"/><ellipse cx="240" cy="465" rx="105" ry="16" fill="#102a32" opacity=".65"/>'+renderCharacter({...person.appearance,expression:r.accomplishment?'friendly':'neutral'},'merath-resident-'+person.id).replace('<svg ','<svg x="100" y="12" width="280" height="450" ')+'</svg>';
+}
