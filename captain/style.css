@@ -4,3 +4,11 @@
 body{color:#f1f7fa}.scene{background:#182a36}.scene svg{max-height:440px}.panel{padding:16px}.toolbar,.controls,.meters{gap:12px}.meters{align-items:stretch;margin:12px 0}.meters div{border:1px solid #4a6474;padding:12px}.meters small{color:#c5d6df;font-size:14px}.meters strong{font-size:clamp(30px,4vw,42px);font-variant-numeric:tabular-nums;line-height:1.25}.controls{margin:12px 0}.controls label{font-weight:650;border:1px solid #4a6474}.controls output{color:#a9f0d2}#engStatus{background:#142731;border-left:4px solid #f4c477;padding:12px;font-size:18px;font-weight:600;min-height:0}#engStatus.verified{border-color:#8fe0b6;color:#a9f0d2}#progress{font-size:18px;color:#f0f7fa}.hint{color:#c5d6df}.component{cursor:pointer;outline:none}.component .hit{fill:transparent;stroke:#9bb9c5;stroke-dasharray:4 3;stroke-width:1.5}.component:focus-visible .hit,.component:hover .hit{stroke:#ffd17c;stroke-width:3}.component text{fill:#e5f5f8;font-size:10px;font-weight:700;pointer-events:none}.component[aria-disabled=true]{cursor:default}.flow{opacity:.18}.running .flow{opacity:1}@media(max-width:500px){main{padding:10px}.meters div{min-width:85px;padding:8px}.meters small{font-size:12px}.controls label{min-width:120px}.toolbar button{flex:1}}
 
 #chart svg,#bridgeArt svg{display:block;width:100%;height:auto}#chart [role=button],#bridgeArt [role=button]{cursor:pointer}svg [role=button]:focus-visible{outline:3px solid #ffd17c}#rooms{display:flex;gap:8px}#chart{max-width:780px;margin:auto}#bridgeArt{overflow:hidden;border-radius:8px}#engineering .panel{margin-top:10px}#bridge[hidden],#engineering[hidden],#rooms[hidden]{display:none!important}
+
+/* D02b-1: explicit action hierarchy, no new motion or artwork. */
+#actions button:enabled{background:#285b80;border-color:#87b7df;color:#f1f7ff}
+#actions button.next-action:enabled{background:#176a4c;border:2px solid #a6efd0;color:#fff;font-weight:750}
+#actions button:disabled{background:#34434d;border-color:#56646c;color:#aeb9be;opacity:1}
+#nextAction{background:#152b35;border-left:4px solid #8fe0b6;padding:12px;font-weight:650;color:#e1f5ed}
+#nextAction.caution{border-color:#ffcf85;color:#ffcf85}
+#chart [aria-disabled=true]{cursor:default}
