@@ -42,3 +42,5 @@ Production preview revision 94cf6899f7c4d3b752f32b5b70e2ebb4ad062453, run 516864
 
 ## D02a implementation — approved
 Separate captain preview, reuse existing storage/envelope and destination/travel constants; new narrative-independent reducer. Provisional Halden start, 300 credits, full fuel/hull, immediate atomic travel rather than animated pending journey. Separate database farpoint-rift-redesign-captain-v1. Basic semantic bridge controls, no new artwork; engineering and useful work deferred to D02b/c. Existing production unchanged. Tests authored; CI and device persistence/recovery pending. No legacy migration.
+
+D02a CI run 51692651313: 288/288 tests passed; Vite build failed on top-level await in captain startup. Wrapped initialization in async function without changing target or rules. Repeat CI required before publication.

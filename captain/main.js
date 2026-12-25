@@ -8,4 +8,5 @@ function render(){const d=s.data;$('bridge').hidden=false;$('location').textCont
 async function send(type){if(busy||!s)return;busy=true;render();try{const a={id:crypto.randomUUID(),revision:s.revision,type,...(type==='plot'?{destination:$('destination').value}:{})};const p=await commitAction(db,a,reduce,domain);s=p.state;status('Saved · '+type+' complete');}catch(e){status(e.message+' — reload to refresh saved state.');}finally{busy=false;render()}}
 for(const e of document.querySelectorAll('[data-action]'))e.addEventListener('click',()=>send(e.dataset.action));
 $('recover').onclick=async()=>{if(!confirm('Restore the previous valid checkpoint?'))return;try{await recoverCampaign(db,domain);s=validate(await readCampaign(db),domain);$('recover').hidden=true;render();status('Previous checkpoint restored.')}catch(e){status(e.message)}};
-try{db=await openCampaign('farpoint-rift-redesign-captain-v1');s=await initializeCampaign(db,initial(),domain);render();status('Campaign ready · saved locally');}catch(e){status('Campaign unavailable: '+e.message);if(db)$('recover').hidden=false}
+async function startup(){try{db=await openCampaign('farpoint-rift-redesign-captain-v1');s=await initializeCampaign(db,initial(),domain);render();status('Campaign ready · saved locally');}catch(e){status('Campaign unavailable: '+e.message);if(db)$('recover').hidden=false}}
+startup();
