@@ -31,7 +31,7 @@ drawChart(active);drawWork();drawThermal();drawCommunity();}
 async function send(type,operation){if(busy||!s)return;if(type==='plot')pendingCourse=operation;busy=true;render();try{const a={id:crypto.randomUUID(),revision:s.revision,type,...(['thermal','work.thermal'].includes(type)||type.startsWith('community.')&&operation!==undefined?{operation}:{}),...(type.startsWith('work.')?{opportunity:haldenWork.id}:{}),...(type==='plot'?{destination:operation}:{})};const p=await commitAction(db,a,reduce,domain);s=p.state;status(type==='community.verify'&&community(s.data)?.accomplishment?'Saved · water service restored and 60 credits paid':type==='work.thermal'&&workRecord(s.data)?.accomplishment?'Saved · facility restored and payment received':'Saved · '+type+' complete');return true;}catch(e){status((type==='plot'?'Course not saved · ':'')+e.message+' — reload to refresh saved state.');return false;}finally{pendingCourse=null;busy=false;render()}}
 for(const e of document.querySelectorAll('button[data-action]'))e.addEventListener('click',()=>send(e.dataset.action));
 $('recover').onclick=async()=>{if(!confirm('Restore the previous valid checkpoint?'))return;try{await recoverCampaign(db,domain);s=validate(await readCampaign(db),domain);$('recover').hidden=true;render();status('Previous checkpoint restored.')}catch(e){status(e.message)}};
-async function startup(){try{db=await openCampaign('farpoint-rift-redesign-captain-v1');s=await initializeCampaign(db,initial(),domain);if(thermal(s.data).stable&&!thermal(s.data).done){const p=await commitAction(db,{id:crypto.randomUUID(),revision:s.revision,type:'thermal',operation:{type:'suspend'}},reduce,domain);s=p.state;}if(workUnit(s.data)?.stable&&!workUnit(s.data).done&&atWorkSite(s.data)){const p=await commitAction(db,{id:crypto.randomUUID(),revision:s.revision,type:'work.thermal',opportunity:haldenWork.id,operation:{type:'suspend'}},reduce,domain);s=p.state;}render();status('Campaign ready · saved locally');}catch(e){status('Campaign unavailable: '+e.message);if(db)$('recover').hidden=false}}
+async function startup(){try{db=await openCampaign('farpoint-rift-redesign-captain-v1');s=await initializeCampaign(db,initial(),domain);if(!ashore(s.data)&&thermal(s.data).stable&&!thermal(s.data).done){const p=await commitAction(db,{id:crypto.randomUUID(),revision:s.revision,type:'thermal',operation:{type:'suspend'}},reduce,domain);s=p.state;}if(workUnit(s.data)?.stable&&!workUnit(s.data).done&&atWorkSite(s.data)){const p=await commitAction(db,{id:crypto.randomUUID(),revision:s.revision,type:'work.thermal',opportunity:haldenWork.id,operation:{type:'suspend'}},reduce,domain);s=p.state;}render();status('Campaign ready · saved locally');}catch(e){status('Campaign unavailable: '+e.message);if(db)$('recover').hidden=false}}
 startup();
 
 function chooseDestination(id){
@@ -136,7 +136,7 @@ function drawCommunity(){
  if(!ashore(d))return;
  const area=r.area,person=residents.find(n=>n.area===area),done=!!r.accomplishment;
  $('communityTitle').textContent=areas[area];
- $('communityStatus').textContent=busy?'Saving — please wait…':done?'Water distribution restored · 60 credits received':r.accepted?'Service accepted · Visit the water facility to balance distribution.':'Explore the settlement, or speak with Sorell about the water service.';
+ $('communityStatus').textContent=busy?'Saving — please wait…':done?'Water distribution restored · 60 credits received':r.accepted?(area==='water'?'Service accepted · Balance water distribution.':'Service accepted · Visit the water facility to balance distribution.'):'Explore the settlement, or speak with Sorell about the water service.';
  $('communityStatus').classList.toggle('restored',done);
  $('returnShip').disabled=busy;
  const k=JSON.stringify([area,done,r.supply,r.allocation,busy]);
@@ -185,10 +185,10 @@ function drawCommunity(){
 async function visitArea(area){
  if(!s||busy||!ashore(s.data)||community(s.data).area===area)return;
  conversationId=null;
- if(await send('community.move',{area}))$('communityTitle').scrollIntoView({block:'nearest'});
+ if(await send('community.move',{area}))$('communityTitle').focus();
 }
-$('disembark').onclick=async()=>{conversationId=null;if(await send('community.enter'))$('communityTitle').scrollIntoView({block:'nearest'});};
-$('returnShip').onclick=async()=>{conversationId=null;if(await send('community.leave'))$('location').scrollIntoView({block:'nearest'});};
+$('disembark').onclick=async()=>{conversationId=null;if(await send('community.enter'))$('communityTitle').focus();};
+$('returnShip').onclick=async()=>{conversationId=null;if(await send('community.leave'))$('location').focus();};
 for(const e of $('communityAreas').querySelectorAll('[data-area]'))e.onclick=()=>visitArea(e.dataset.area);
 $('talkResident').onclick=async()=>{
  if(!s||busy||!ashore(s.data))return;

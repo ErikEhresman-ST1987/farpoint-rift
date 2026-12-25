@@ -56,3 +56,9 @@ test('fixed resident appearances and scene bindings are deterministic and improv
  for(const n of residents){assert.equal(residentFigure(n,r),residentFigure(n,r));assert.match(residentFigure(n,r),new RegExp(n.name));}
  tune(q);assert.match(communityScene({...q.data.merath,area:'greenhouse'}),/IRRIGATION RESTRICTED/);q.c('verify');const after=communityScene({...q.data.merath,area:'greenhouse'});assert.match(after,/IRRIGATION RESTORED/);assert.notEqual(before,after);assert.match(communityScene(q.data.merath),/VERIFIED/);
 });
+test('disembarking suspends only incomplete ship verification; stored settings remain',()=>{
+ const q=session();land(q);const op=operation=>q.go('thermal',{operation});
+ op({type:'test',part:'pump'});op({type:'replace',part:'pump'});op({type:'adjust',key:'power',value:66});op({type:'adjust',key:'cooling',value:59});op({type:'toggle'});op({type:'tick'});
+ assert.equal(q.data.thermal.stable,1);const ship=structuredClone(q.data.thermal);q.c('enter');assert.deepEqual(q.data.thermal,{...ship,stable:0});q.reload();assert.equal(q.data.merath.area,'gathering');
+ q.c('leave');assert.equal(q.data.thermal.power,66);assert.equal(q.data.thermal.spares,1);
+});
