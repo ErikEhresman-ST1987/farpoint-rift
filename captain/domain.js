@@ -14,3 +14,26 @@ case 'berth':assert(d.berth==='free'&&berthAt(d.ship.location)!=='free'&&d.credi
 case 'refuel':assert(d.berth!=='free'&&sites.find(s=>s.id===d.ship.location).services?.some(s=>s.type==='supplies'&&s.status==='available'),'Supplies unavailable');{const n=Math.min(100-d.fuel,Math.floor(d.credits/E.refuel));assert(n>0,'No fuel purchase available');d.fuel+=n;d.credits-=n*E.refuel;}break;
 case 'repair':assert(d.berth!=='free'&&d.ship.location==='avelis:halden-works','Repair unavailable');{const n=Math.min(200-d.hullHalf,Math.floor(d.credits/E.repair)*2);assert(n>0,'No repair available');d.hullHalf+=n;d.credits-=Math.ceil(n/2)*E.repair;}break;
 default:throw Error('Unknown action')}return domain(d)}
+
+ // Presentation guidance only: eligibility remains enforced by reduce().
+export function navigationGuidance(d){
+ const destination=sites.find(x=>x.id===d.ship.location), type=berthAt(d.ship.location);
+ const ready=d.fuel>=E.fuel&&d.hullHalf>=E.wearHalf;
+ const allowed={
+  depart:!!(d.berth!=='free'&&d.course&&ready),
+  travel:!!(d.berth==='free'&&d.course&&ready),
+  berth:d.berth==='free'&&type!=='free'&&d.credits>=E.docking,
+  refuel:d.berth!=='free'&&!!destination.services?.some(x=>x.type==='supplies'&&x.status==='available')&&d.fuel<100&&d.credits>=E.refuel,
+  repair:d.berth!=='free'&&d.ship.location==='avelis:halden-works'&&d.hullHalf<200&&d.credits>=E.repair
+ };
+ const labels={depart:'Depart berth',travel:'Engage drive',berth:type==='land'?'Land':type==='dock'?'Dock':'Dock / land',refuel:'Buy fuel (2 credits/unit)',repair:'Repair hull (5 credits/point)'};
+ let next=null,message='',caution=false;
+ if(d.course){
+  if(!ready){caution=true;message='Travel requires '+E.fuel+' fuel and 0.5% hull. '+(allowed.refuel?'Buy fuel if needed. ': '')+(allowed.repair?'Repair hull if needed. ': '')+(allowed.berth?'Berth here to access available services.':'');}
+  else {next=allowed.depart?'depart':'travel';message='Next: '+labels[next]+'.';}
+ }else if(allowed.berth){next='berth';message='Next: '+labels.berth+' or select another destination.';}
+ else if(d.berth==='free'&&type!=='free'){caution=true;message='Berthing requires '+E.docking+' credits. Select another destination to continue.';}
+ else if(d.berth==='free'){message='Arrival complete · no berth at this waypoint. Select your next destination.';}
+ else {message='Select a destination to plot your course.';}
+ return {allowed,labels,next,message,caution};
+}
