@@ -37,3 +37,5 @@ Human approved publishing the isolated Graphics Lab as an additional Pages entry
 D01a preview promotion: operator approved visual refinement after successful D01 iPad Chrome high-load completion. Source fef21664a4eb79724b1130acc47a3c79c8dd4dd0 passed isolated CI run 51685514235. Four presentation files only; rules unchanged. Production publication and device acceptance pending.
 
 D02a approved isolated captain preview publication: source fb2e6d5fa523b27546e94b8b70f687bbb400cfdf verified by run 51693639293 (tests/build/artifact passed). Separate database, no legacy migration. Initial build failed on top-level await, corrected with async startup. Production publication and device checks pending. Existing game and Graphics Lab preserved.
+
+D02a reload verified by operator iPad Chrome screenshot: Kestrel docked, 90 fuel, 99 hull, 280 credits, 4 hours. D02b source 1796df6fea2d6439ba8f96cbfd5ae4f638949969 verified by run 51695440428; publish isolated captain upgrade, existing database retained. Device rendering and upgraded persistence pending.
