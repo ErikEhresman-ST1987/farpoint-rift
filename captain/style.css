@@ -51,3 +51,18 @@ body{color:#f1f7fa}.scene{background:#182a36}.scene svg{max-height:440px}.panel{
 #residentRole{color:#b6dae1}
 #waterPayment{font-weight:700;color:#a8e9ca}
 @media(max-width:500px){#community{padding:10px}.resident-panel{grid-template-columns:minmax(96px,32%) 1fr;gap:9px;padding:8px}.resident-panel h3{font-size:18px}#communityAreas button{min-width:100px;padding:8px}#communityScene{margin:8px 0}}
+
+
+/* D04: one grounded story panel and two equally valid recommendations. */
+#adventurePanel {border-color:#7396a2;background:#19333e}
+#adventureStatus,#adventureDialogue,#decisionLines {background:#102832;border-left:4px solid #8fc0df;padding:12px;margin:10px 0}
+#adventureDialogue p,#decisionLines p {margin:0 0 10px;line-height:1.5;color:#e4f3f5}
+#adventureDialogue p:last-child,#decisionLines p:last-child {margin-bottom:0}
+#decisionLines {border-color:#a6efd0}
+#adventureResult {font-weight:700;color:#a6efd0}
+.choice-grid {display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.choice-grid button {text-align:left;line-height:1.35;min-height:86px}
+.choice-grid small {display:block;margin-top:8px;color:#d1e5ed;line-height:1.4}
+@media(max-width:550px){.choice-grid{grid-template-columns:1fr}}
+
+#adventureDialogue .story-observation{font-style:italic;color:#a9bdc6}
