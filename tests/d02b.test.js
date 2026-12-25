@@ -3,7 +3,7 @@ test('legacy captain data accepted and thermal work persists without changing tr
 test('chart uses saved location and course',()=>{let d=initial().data;let svg=chartMarkup(sites.map(x=>({...x,current:x.id===d.ship.location})),'avelis:orenna');assert.match(svg,/YOU ARE HERE/);assert.match(svg,/aria-pressed="true"/);});
 
 test('saved selection guides explicit departure, travel and arrival with unchanged costs',()=>{
- let s=initial();const act=(type,destination)=>{s=prepare(s,{id:'nav'+s.revision,revision:s.revision,type,destination},reduce,domain).state};
+ let s=initial();const act=(type,destination)=>{s=prepare(s,{id:'nav'+s.revision,revision:s.revision,type,...(type==='plot'?{destination}:{})},reduce,domain).state};
  assert.equal(navigationGuidance(s.data).next,null);
  act('plot','avelis:merath-settlement');assert.equal(s.data.berth,'dock');assert.equal(s.data.fuel,100);assert.equal(s.data.hours,0);
  assert.equal(navigationGuidance(s.data).next,'depart');
